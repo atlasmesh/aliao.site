@@ -3,7 +3,10 @@
   const header = document.querySelector("#siteHeader");
   const menuToggle = document.querySelector(".menu-toggle");
   const mobileNav = document.querySelector("#mobileNav");
+  const languageToggle = document.querySelector(".language-toggle");
+  const languageMenu = document.querySelector("#languageMenu");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const t = (value) => window.AliaoI18n?.t(value) || value;
 
   if (window.lucide) {
     window.lucide.createIcons({ attrs: { "aria-hidden": "true" } });
@@ -16,7 +19,7 @@
   const closeMenu = () => {
     if (!menuToggle || !mobileNav) return;
     menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Open navigation");
+    menuToggle.setAttribute("aria-label", t("Open navigation"));
     mobileNav.hidden = true;
     body.classList.remove("menu-open");
   };
@@ -24,7 +27,7 @@
   menuToggle?.addEventListener("click", () => {
     const open = menuToggle.getAttribute("aria-expanded") !== "true";
     menuToggle.setAttribute("aria-expanded", String(open));
-    menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    menuToggle.setAttribute("aria-label", open ? t("Close navigation") : t("Open navigation"));
     mobileNav.hidden = !open;
     body.classList.toggle("menu-open", open);
   });
@@ -32,6 +35,23 @@
   mobileNav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
   document.addEventListener("keydown", (event) => event.key === "Escape" && closeMenu());
   window.addEventListener("resize", () => window.innerWidth > 1120 && closeMenu());
+
+  const closeLanguageMenu = () => {
+    if (!languageToggle || !languageMenu) return;
+    languageToggle.setAttribute("aria-expanded", "false");
+    languageMenu.hidden = true;
+  };
+
+  languageToggle?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const open = languageToggle.getAttribute("aria-expanded") !== "true";
+    languageToggle.setAttribute("aria-expanded", String(open));
+    languageMenu.hidden = !open;
+  });
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".language-switcher")) closeLanguageMenu();
+  });
+  document.addEventListener("keydown", (event) => event.key === "Escape" && closeLanguageMenu());
 
   const revealItems = document.querySelectorAll(".reveal");
   if (reducedMotion || !("IntersectionObserver" in window)) {

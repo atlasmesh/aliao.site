@@ -1,5 +1,7 @@
 # loc|rel_path|changefreq|priority
 https://aliao.site/|index.html|daily|1.0
+https://aliao.site/zh/|zh/index.html|daily|1.0
+https://aliao.site/ar/|ar/index.html|daily|1.0
 https://aliao.site/pricing.html|pricing.html|weekly|0.8
 https://aliao.site/download.html|download.html|weekly|0.8
 https://aliao.site/compare/|compare/index.html|weekly|0.8

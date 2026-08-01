@@ -29,6 +29,7 @@ run_step() {
   echo "OK: $CURRENT_STEP"
 }
 
+run_step "Generate language pages" "./scripts/generate-language-pages.mjs"
 run_step "Generate sitemap" "./scripts/generate-sitemap.sh"
 run_step "SEO checks" "./scripts/check-seo.sh"
 run_step "Pricing structure checks" "./scripts/check-pricing.sh"

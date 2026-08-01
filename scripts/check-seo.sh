@@ -69,6 +69,14 @@ for rel_path in "${indexable_paths[@]}"; do
   must_have "$file" 'type="application/ld\+json"' "JSON-LD"
 done
 
+echo "Checking multilingual homepage routes..."
+must_have "$ROOT_DIR/index.html" 'lang="en" dir="ltr"' "English locale metadata"
+must_have "$ROOT_DIR/zh/index.html" 'lang="zh-CN" dir="ltr"' "Chinese locale metadata"
+must_have "$ROOT_DIR/ar/index.html" 'lang="ar-AE" dir="rtl"' "Arabic RTL metadata"
+must_have "$ROOT_DIR/index.html" 'hreflang="ar-AE"' 'hreflang="ar-AE"'
+must_have "$ROOT_DIR/zh/index.html" 'https://aliao.site/zh/' "Chinese canonical URL"
+must_have "$ROOT_DIR/ar/index.html" 'https://aliao.site/ar/' "Arabic canonical URL"
+
 if [[ ! -f "$SITEMAP_FILE" ]]; then
   error "Missing sitemap: $SITEMAP_FILE"
 else
