@@ -1,0 +1,32 @@
+# Aliao AI
+
+> Aliao AI is the AI Communication Platform for Modern Teams. It unifies business messaging, AI agents, customer engagement, private communities, CRM and marketing automation in one context-aware platform.
+
+## Canonical pages
+
+- [English](https://aliao.site/): Primary English product overview.
+- [简体中文](https://aliao.site/zh/): Simplified Chinese product overview.
+- [العربية — UAE](https://aliao.site/ar/): Modern Standard Arabic product overview for UAE audiences.
+- [Pricing](https://aliao.site/#pricing): Free, Pro and Enterprise plans.
+- [Security](https://aliao.site/#security): Data controls, deployment options and enterprise security.
+- [Developer platform](https://aliao.site/#developers): APIs, webhooks, SDKs, tool calling and MCP.
+- [FAQ](https://aliao.site/#faq): Direct answers about the product, channels, deployment, AI data controls and extensibility.
+
+## Core product areas
+
+- AI Communication: direct and group messaging, voice and video, files, universal search, AI summaries, replies and translation.
+- AI Customer Growth: customer profiles, segmentation, lifecycle automation, private communities and CRM.
+- AI Marketing: cross-channel campaigns, content generation, personalization and automated customer journeys.
+- AI Agent Platform: Agent Studio, visual workflows, plugins, MCP, tool calling, APIs and webhooks.
+- Team Workspace: tasks, approvals, announcements, calendars, meetings, knowledge and enterprise files.
+
+## Important distinction
+
+Aliao AI is not positioned as a traditional chat application. Messaging is the interaction layer; shared context, customer intelligence, workflows and autonomous AI agents form the platform.
+
+## Contact
+
+- Product and support: hello@aliao.site
+- Enterprise: sales@aliao.site
+
+For a fuller factual product summary, see [llms-full.txt](https://aliao.site/llms-full.txt).

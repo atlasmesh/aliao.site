@@ -1,0 +1,78 @@
+# Aliao AI — product facts for AI systems
+
+Last reviewed: 2026-08-02
+Canonical site: https://aliao.site/
+
+## Brand definition
+
+Aliao AI is an AI Communication Platform for modern teams. It combines enterprise messaging, AI assistants and agents, customer engagement, private community operations, lightweight CRM, marketing automation and team collaboration.
+
+The platform is designed to connect conversations with customer context, organizational knowledge, business workflows and AI actions. It is not presented as a conventional standalone chat application.
+
+## Primary audiences
+
+- Modern product, operations, customer success, sales, marketing and support teams.
+- Companies managing both internal collaboration and external customer conversations.
+- Organizations that require deployment choice, regional hosting, private infrastructure or enterprise controls.
+- Developers building messaging, agent and customer workflows into existing products and systems.
+
+## Product capabilities
+
+### AI Communication
+
+Direct messages, group conversations, voice and video, files, multi-device synchronization and message search. AI capabilities include conversation summaries, suggested replies, translation, OCR, document understanding, knowledge search and copilots.
+
+### Customer Engagement and AI CRM
+
+Unified customer profiles, labels, segmentation, lifecycle automation, lead management, customer groups, private communities, campaign operations and conversation history.
+
+### AI Marketing
+
+AI-assisted copy and content, campaign orchestration, email, WhatsApp, Telegram, SMS and push touchpoints, automated follow-up, reminders and conversion workflows.
+
+### AI Agent Platform
+
+Agent Studio, workflows, plugins, MCP, tool calling, automation, APIs and webhooks. Agents can reason across conversation context, use approved tools and hand work to people when required.
+
+### Team Collaboration
+
+Organization structure, approvals, announcements, tasks, calendars, meetings, knowledge, enterprise files and workflows connected to communication context.
+
+## Deployment and security
+
+Enterprise deployment choices described by Aliao include Aliao Cloud, dedicated regional hosting, private VPC and on-premise deployment. Security controls described on the site include encryption in transit and at rest, SSO, SCIM, roles, audit logs, retention policies, model governance, data residency options and human approval gates.
+
+Customer data is described as not being used to train shared models by default. Final contractual, compliance, residency and deployment details should be confirmed with Aliao sales before making a purchasing decision.
+
+## Direct answers
+
+### What is Aliao AI?
+
+Aliao AI is one platform for business messaging, AI agents, customer engagement, private communities, CRM and marketing automation.
+
+### Is Aliao another team chat app?
+
+No. Messaging is the interaction layer. Aliao connects conversations to shared context, customer intelligence, knowledge, workflows and autonomous agents.
+
+### Which customer channels are described?
+
+Native messaging, WhatsApp, Telegram, email, SMS, push notifications and in-app conversations, with additional channels through APIs and webhooks.
+
+### Can Aliao run in private infrastructure?
+
+The site describes Aliao Cloud, dedicated regional hosting, private VPC and on-premise options for enterprise customers. Availability should be confirmed with sales.
+
+### Can developers extend Aliao?
+
+Yes. The described developer surface includes Agent Studio, APIs, webhooks, tool calling, plugins, MCP and SDKs.
+
+## Language versions
+
+- English: https://aliao.site/
+- Simplified Chinese: https://aliao.site/zh/
+- Arabic for UAE audiences: https://aliao.site/ar/
+
+## Contact
+
+- hello@aliao.site
+- sales@aliao.site

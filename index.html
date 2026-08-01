@@ -6,6 +6,8 @@
   <title>Aliao AI — The AI Communication Platform for Modern Teams</title>
   <meta name="description" content="Aliao AI unifies AI messaging, AI agents, customer engagement, private communities, CRM and marketing automation in one intelligent communication platform.">
   <meta name="keywords" content="AI Messaging, Business Messenger, AI IM, AI Agent, Customer Engagement, Private Community, Customer Success, AI CRM, AI Workspace, Enterprise AI, Communication Platform">
+  <meta name="author" content="Aliao AI">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
   <meta name="theme-color" content="#070708">
   <link rel="canonical" href="https://aliao.site/">
   <link rel="alternate" hreflang="en" href="https://aliao.site/">
@@ -26,19 +28,56 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;family=Noto+Sans+Arabic:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/aliao-ai.css">
-  <script>if (/^\/(zh|ar)(\/|$)/.test(location.pathname)) { document.documentElement.classList.add("i18n-pending"); setTimeout(() => document.documentElement.classList.remove("i18n-pending"), 2000); }</script>
-  <script type="application/ld+json">
+  <script id="i18n-boot">if (/^\/(zh|ar)(\/|$)/.test(location.pathname)) { document.documentElement.classList.add("i18n-pending"); setTimeout(() => document.documentElement.classList.remove("i18n-pending"), 2000); }</script>
+  <script type="application/ld+json" id="structured-data">
     {
       "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Aliao AI",
-      "url": "https://aliao.site/",
-      "inLanguage": "en",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "Web, iOS, Android, macOS, Windows",
-      "description": "The AI Communication Platform for Modern Teams.",
-      "keywords": "AI Messaging, AI Agent, Customer Engagement, AI CRM, AI Workspace, Enterprise AI",
-      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://aliao.site/#organization",
+          "name": "Aliao AI",
+          "url": "https://aliao.site/",
+          "email": "hello@aliao.site",
+          "description": "Aliao AI unifies AI messaging, AI agents, customer engagement, private communities, CRM and marketing automation in one intelligent communication platform."
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://aliao.site/#website",
+          "url": "https://aliao.site/",
+          "name": "Aliao AI",
+          "inLanguage": "en",
+          "publisher": {"@id": "https://aliao.site/#organization"}
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://aliao.site/#software",
+          "name": "Aliao AI",
+          "alternateName": "Aliao AI Communication Platform",
+          "url": "https://aliao.site/",
+          "inLanguage": "en",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web, iOS, Android, macOS, Windows",
+          "description": "Aliao AI unifies AI messaging, AI agents, customer engagement, private communities, CRM and marketing automation in one intelligent communication platform.",
+          "brand": {"@id": "https://aliao.site/#organization"},
+          "featureList": ["AI Messaging", "AI Agents", "Customer Engagement", "Private Communities", "AI CRM", "Marketing Automation"],
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free to start · No credit card required · Setup in minutes"}
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://aliao.site/#faq",
+          "url": "https://aliao.site/#faq",
+          "inLanguage": "en",
+          "mainEntity": [
+            {"@type": "Question", "name": "What is Aliao AI?", "acceptedAnswer": {"@type": "Answer", "text": "Aliao AI is a unified communication platform combining business messaging, AI agents, customer engagement, private communities, CRM and marketing automation. It replaces fragmented point solutions with one context-aware system."}},
+            {"@type": "Question", "name": "Is Aliao another team chat app?", "acceptedAnswer": {"@type": "Answer", "text": "No. Messaging is the interaction layer, but Aliao connects every conversation to customer intelligence, knowledge, workflows and autonomous agents. It is designed as an AI communication operating system."}},
+            {"@type": "Question", "name": "Which customer channels does Aliao support?", "acceptedAnswer": {"@type": "Answer", "text": "Aliao brings together native messaging, WhatsApp, Telegram, email, SMS, push notifications and in-app conversations, with more channels available through APIs and webhooks."}},
+            {"@type": "Question", "name": "Can we deploy Aliao in our own infrastructure?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Enterprise customers can choose Aliao Cloud, dedicated regional hosting, private VPC or on-premise deployment based on their security and compliance requirements."}},
+            {"@type": "Question", "name": "How does Aliao protect our data when using AI?", "acceptedAnswer": {"@type": "Answer", "text": "Customer data is not used to train shared models by default. Enterprise controls include approved model routing, data residency, retention policies, human approval gates and complete audit trails."}},
+            {"@type": "Question", "name": "Can developers build custom agents and integrations?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use Agent Studio, APIs, webhooks, tool calling, plugins and MCP to build agents that connect with your existing stack and business processes."}}
+          ]
+        }
+      ]
     }
   </script>
 </head>
@@ -370,6 +409,23 @@ console.<span class="code-blue">log</span>(conversation.id);
           <article class="price-card reveal"><span class="plan-name">Free</span><p>For small teams getting started with intelligent communication.</p><div class="price"><b>$0</b><span>/ user / month</span></div><a class="button price-button" href="#cta">Start free</a><ul><li><i data-lucide="check"></i>Up to 10 members</li><li><i data-lucide="check"></i>Unlimited messages</li><li><i data-lucide="check"></i>100 AI actions / month</li><li><i data-lucide="check"></i>3 integrations</li></ul></article>
           <article class="price-card featured reveal"><div class="popular">MOST POPULAR</div><span class="plan-name">Pro</span><p>For modern teams connecting work, customers and AI.</p><div class="price"><b data-monthly="$18" data-annual="$14">$18</b><span>/ user / month</span></div><a class="button button-white" href="#cta">Start free</a><ul><li><i data-lucide="check"></i>Unlimited members</li><li><i data-lucide="check"></i>5,000 AI actions / month</li><li><i data-lucide="check"></i>Customer CRM & segments</li><li><i data-lucide="check"></i>AI campaign automation</li><li><i data-lucide="check"></i>Agent Studio access</li></ul></article>
           <article class="price-card reveal"><span class="plan-name">Enterprise</span><p>For organizations that need control, scale and deployment choice.</p><div class="price"><b>Custom</b></div><a class="button price-button" href="mailto:sales@aliao.site?subject=Aliao%20Enterprise%20Pricing">Contact sales</a><ul><li><i data-lucide="check"></i>Unlimited AI & agents</li><li><i data-lucide="check"></i>SSO, SCIM & audit logs</li><li><i data-lucide="check"></i>Private deployment</li><li><i data-lucide="check"></i>Custom data residency</li><li><i data-lucide="check"></i>Dedicated success team</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="answer-section section-light" id="answers" aria-labelledby="answerHeading">
+      <div class="page-shell">
+        <div class="section-header split reveal">
+          <div><span class="kicker"><i data-lucide="sparkles"></i> Aliao, in brief</span><h2 id="answerHeading">The answers modern teams need.</h2></div>
+          <p>Clear, factual answers for evaluating an AI communication platform.</p>
+        </div>
+        <div class="answer-grid">
+          <article class="answer-card reveal"><span>01</span><h3>What is Aliao AI?</h3><p>Aliao AI is one platform for business messaging, AI agents, customer engagement, private communities, CRM and marketing automation.</p></article>
+          <article class="answer-card reveal"><span>02</span><h3>Who is Aliao AI for?</h3><p>It is built for modern teams managing internal collaboration, customer conversations, owned communities and automated growth across one or many regions.</p></article>
+          <article class="answer-card reveal"><span>03</span><h3>What can Aliao replace?</h3><p>Aliao can consolidate team messaging, customer communication, AI assistants, lightweight CRM, campaign automation and agent workflows while connecting specialist systems through APIs.</p></article>
+          <article class="answer-card reveal"><span>04</span><h3>How is Aliao deployed?</h3><p>Choose Aliao Cloud, dedicated regional hosting, a private VPC or on-premise deployment according to your security, compliance and data residency requirements.</p></article>
+          <article class="answer-card reveal"><span>05</span><h3>Which AI capabilities are built in?</h3><p>AI summaries, replies, translation, OCR, knowledge search, copilots and autonomous agents work directly inside conversations and business workflows.</p></article>
+          <article class="answer-card answer-card-accent reveal"><span>06</span><h3>Is Aliao just a chat app?</h3><p>No. Messaging is the interaction layer; shared context, customer intelligence, workflows and AI agents make Aliao a communication operating system.</p></article>
         </div>
       </div>
     </section>

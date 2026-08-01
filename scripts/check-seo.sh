@@ -76,6 +76,20 @@ must_have "$ROOT_DIR/ar/index.html" 'lang="ar-AE" dir="rtl"' "Arabic RTL metadat
 must_have "$ROOT_DIR/index.html" 'hreflang="ar-AE"' 'hreflang="ar-AE"'
 must_have "$ROOT_DIR/zh/index.html" 'https://aliao.site/zh/' "Chinese canonical URL"
 must_have "$ROOT_DIR/ar/index.html" 'https://aliao.site/ar/' "Arabic canonical URL"
+must_have "$ROOT_DIR/zh/index.html" '现代团队需要的清晰答案' "static Chinese answer content"
+must_have "$ROOT_DIR/ar/index.html" 'إجابات واضحة للفرق الحديثة' "static Arabic answer content"
+must_have "$ROOT_DIR/index.html" '"@type": "Organization"' "Organization schema"
+must_have "$ROOT_DIR/index.html" '"@type": "WebSite"' "WebSite schema"
+must_have "$ROOT_DIR/index.html" '"@type": "FAQPage"' "FAQPage schema"
+
+echo "Checking AI discovery files and crawlers..."
+must_have "$ROOT_DIR/robots.txt" 'User-agent: OAI-SearchBot' "OAI-SearchBot rule"
+must_have "$ROOT_DIR/robots.txt" 'User-agent: Claude-SearchBot' "Claude-SearchBot rule"
+must_have "$ROOT_DIR/robots.txt" 'User-agent: PerplexityBot' "PerplexityBot rule"
+must_have "$ROOT_DIR/llms.txt" '^# Aliao AI' "llms.txt brand heading"
+must_have "$ROOT_DIR/llms-full.txt" 'AI Communication Platform' "full AI-readable product definition"
+
+node "$ROOT_DIR/scripts/check-seo-geo.mjs" || errors=$((errors + 1))
 
 if [[ ! -f "$SITEMAP_FILE" ]]; then
   error "Missing sitemap: $SITEMAP_FILE"
