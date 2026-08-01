@@ -25,11 +25,11 @@ run_step() {
   CURRENT_STEP="$step_name"
   CURRENT_SCRIPT="$script_path"
   echo "==> $CURRENT_STEP"
-  "$script_path"
+  bash -lc "$script_path"
   echo "OK: $CURRENT_STEP"
 }
 
-run_step "Generate language pages" "./scripts/generate-language-pages.mjs"
+run_step "Generate language pages" "node ./scripts/generate-language-pages.mjs"
 run_step "Generate sitemap" "./scripts/generate-sitemap.sh"
 run_step "SEO checks" "./scripts/check-seo.sh"
 run_step "Pricing structure checks" "./scripts/check-pricing.sh"

@@ -2,7 +2,15 @@
 https://aliao.site/|index.html|daily|1.0
 https://aliao.site/zh/|zh/index.html|daily|1.0
 https://aliao.site/ar/|ar/index.html|daily|1.0
+https://aliao.site/features.html|features.html|weekly|0.8
+https://aliao.site/faq.html|faq.html|weekly|0.7
 https://aliao.site/pricing.html|pricing.html|weekly|0.8
+https://aliao.site/zh/features.html|zh/features.html|weekly|0.8
+https://aliao.site/zh/faq.html|zh/faq.html|weekly|0.7
+https://aliao.site/zh/pricing.html|zh/pricing.html|weekly|0.8
+https://aliao.site/ar/features.html|ar/features.html|weekly|0.8
+https://aliao.site/ar/faq.html|ar/faq.html|weekly|0.7
+https://aliao.site/ar/pricing.html|ar/pricing.html|weekly|0.8
 https://aliao.site/download.html|download.html|weekly|0.8
 https://aliao.site/compare/|compare/index.html|weekly|0.8
 https://aliao.site/compare/blu-ying-rongyun-huanxin.html|compare/blu-ying-rongyun-huanxin.html|monthly|0.7

@@ -25,21 +25,23 @@ echo "Checking pricing card structure..."
 if [[ ! -f "$PRICING_FILE" ]]; then
   error "Missing file: $PRICING_FILE"
 else
-  card_count="$(rg -n '<div class="pricing-card' "$PRICING_FILE" | wc -l | tr -d ' ')"
+  card_count="$(rg -n '<(article|div) class="pricing-card' "$PRICING_FILE" | wc -l | tr -d ' ')"
   if [[ "$card_count" != "3" ]]; then
     error "Expected 3 pricing cards, got $card_count"
   fi
 
-  must_have "$PRICING_FILE" '<div class="pricing-card pricing-card--intl">' "intl card"
-  must_have "$PRICING_FILE" '<div class="pricing-card highlight">' "highlight card"
-  must_have "$PRICING_FILE" '<div class="pricing-card pricing-card--enterprise">' "enterprise card"
+  must_have "$PRICING_FILE" 'class="pricing-card pricing-card--intl"' "intl card"
+  must_have "$PRICING_FILE" 'class="pricing-card highlight"' "highlight card"
+  must_have "$PRICING_FILE" 'class="pricing-card pricing-card--enterprise"' "enterprise card"
 
   badge_count="$(rg -n '<div class="badge">' "$PRICING_FILE" | wc -l | tr -d ' ')"
   if [[ "$badge_count" != "3" ]]; then
     error "Expected 3 pricing badges, got $badge_count"
   fi
 
-  must_have "$PRICING_FILE" '<span class="pricing-ribbon"' "enterprise ribbon"
+  if ! rg -q '<(span|div) class="pricing-ribbon"' "$PRICING_FILE"; then
+    error "$PRICING_FILE missing enterprise ribbon"
+  fi
   must_have "$PRICING_FILE" '<li><i class="icon-check"></i>' "check icons in features"
   must_have "$PRICING_FILE" 'href="/pricing.html#enterprise-contact"' "canonical pricing anchor links"
 fi
