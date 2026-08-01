@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>客户案例｜企业即时通讯私有化部署实践 - Aliao AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aliao AI客户案例：企业即时通讯系统私有化部署、容量扩展、风控审计与跨区域协同的真实项目实践，也可回到对比中心继续选型。">
+  <meta name="keywords" content="企业即时通讯案例,私有化部署案例,IM项目案例,高并发IM实践,Aliao AI案例">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="客户案例｜企业即时通讯私有化部署实践 - Aliao AI">
+  <meta property="og:description" content="Aliao AI客户案例：企业即时通讯系统私有化部署、容量扩展、风控审计与跨区域协同的真实项目实践，也可回到对比中心继续选型。">
+  <meta property="og:url" content="https://aliao.site/cases/">
+  <meta property="og:image" content="https://aliao.site/imges/icon_512x512.png">
+  <meta property="og:site_name" content="Aliao AI">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="客户案例｜企业即时通讯私有化部署实践 - Aliao AI">
+  <meta name="twitter:description" content="Aliao AI客户案例：企业即时通讯系统私有化部署、容量扩展、风控审计与跨区域协同的真实项目实践，也可回到对比中心继续选型。">
+  <meta name="twitter:image" content="https://aliao.site/imges/icon_512x512.png">
+  <link rel="canonical" href="https://aliao.site/cases/">
+  <link rel="alternate" hreflang="zh-CN" href="https://aliao.site/cases/">
+  <link rel="alternate" hreflang="x-default" href="https://aliao.site/cases/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/imges/icon_32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/imges/icon_96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/imges/icon_192x192.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/imges/icon_180x180.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/page-nav-enhance.css">
+  <style>
+    body.cases-enterprise {
+      background:
+        radial-gradient(1100px 460px at 86% -10%, rgba(56, 189, 248, 0.14), transparent 64%),
+        radial-gradient(900px 420px at 0% 12%, rgba(30, 64, 175, 0.14), transparent 60%),
+        #060b15;
+      color: #dbe7ff;
+    }
+
+    body.cases-enterprise section {
+      padding: 92px 0;
+      border-top: 1px solid rgba(148, 163, 184, 0.08);
+    }
+
+    body.cases-enterprise .container {
+      max-width: 1200px;
+    }
+
+    body.cases-enterprise .header {
+      background: rgba(7, 12, 24, 0.84);
+      border-bottom-color: rgba(148, 163, 184, 0.18);
+    }
+
+    body.cases-enterprise .header.scrolled {
+      background: rgba(7, 12, 24, 0.94);
+      box-shadow: 0 8px 22px rgba(2, 6, 23, 0.45);
+    }
+
+    body.cases-enterprise .brand,
+    body.cases-enterprise .nav a {
+      color: #e6efff;
+    }
+
+    body.cases-enterprise .nav a:hover,
+    body.cases-enterprise .nav a[aria-current="page"] {
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    body.cases-enterprise .pricing-hero,
+    body.cases-enterprise .pricing {
+      background: transparent;
+    }
+
+    body.cases-enterprise .section-head h1,
+    body.cases-enterprise .section-head h2,
+    body.cases-enterprise .pricing-card h3 {
+      color: #f8fbff;
+      letter-spacing: -0.02em;
+    }
+
+    body.cases-enterprise .pricing-hero h1 {
+      font-family: "Space Grotesk", "Noto Sans SC", sans-serif;
+      font-size: clamp(34px, 4.4vw, 58px);
+      line-height: 1.08;
+    }
+
+    body.cases-enterprise .section-desc,
+    body.cases-enterprise .price-desc,
+    body.cases-enterprise .pricing-features li {
+      color: #9fb0cd;
+    }
+
+    body.cases-enterprise .btn.btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.34);
+    }
+
+    body.cases-enterprise .btn.btn-outline,
+    body.cases-enterprise .btn.btn-outline-light {
+      border: 1px solid rgba(148, 163, 184, 0.42);
+      background: rgba(15, 23, 42, 0.44);
+      color: #e6efff;
+    }
+
+    body.cases-enterprise .pricing-card {
+      border-color: rgba(148, 163, 184, 0.24);
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.78), rgba(10, 16, 30, 0.86));
+      box-shadow: 0 16px 34px rgba(2, 6, 23, 0.34);
+    }
+
+    .cases-section {
+      background: rgba(7, 12, 24, 0.82);
+    }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .cases-card {
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 16px;
+      padding: 20px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.8), rgba(9, 14, 27, 0.88));
+    }
+
+    .cases-card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #f8fbff;
+    }
+
+    .cases-card p {
+      margin: 0;
+      color: #9fb0cd;
+      line-height: 1.75;
+      font-size: 14px;
+    }
+
+    .cases-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .cases-compare-col {
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 16px;
+      padding: 20px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.8), rgba(9, 14, 27, 0.88));
+    }
+
+    .cases-compare-col h3 {
+      font-size: 18px;
+      margin-bottom: 12px;
+      color: #f8fbff;
+    }
+
+    .cases-compare-col ul {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      color: #9fb0cd;
+      font-size: 14px;
+    }
+
+    .cases-compare-col--risk h3 { color: #fca5a5; }
+    .cases-compare-col--safe h3 { color: #86efac; }
+
+    .cases-mid-cta {
+      margin-top: 20px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(14, 116, 255, 0.16), rgba(56, 189, 248, 0.1));
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cases-mid-cta p {
+      margin: 0;
+      color: #d7ebff;
+      font-size: 14px;
+    }
+
+    .cases-mid-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cases-mid-actions .btn,
+    .cta-actions .btn {
+      min-width: 148px;
+      justify-content: center;
+    }
+
+    .cta-actions .btn.btn-lg {
+      min-width: 176px;
+    }
+
+    .cases-capability-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .cases-capability-item {
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 16px;
+      padding: 20px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.8), rgba(9, 14, 27, 0.88));
+    }
+
+    .cases-capability-item h3 {
+      margin-bottom: 8px;
+      color: #f8fbff;
+      font-size: 18px;
+    }
+
+    .cases-capability-item p {
+      margin: 0;
+      color: #9fb0cd;
+      line-height: 1.75;
+      font-size: 14px;
+    }
+
+    .nav-actions .btn {
+      min-width: 118px;
+      justify-content: center;
+    }
+
+    .cases-final-cta {
+      background: linear-gradient(135deg, #0b1223 0%, #0b1b36 50%, #0a2747 100%);
+      padding: 84px 0;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .cases-final-cta .cta-inner {
+      text-align: center;
+    }
+
+    .cases-final-cta h2 {
+      color: #f8fbff;
+      font-size: clamp(28px, 3.2vw, 42px);
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .cases-final-cta .cta-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    body.cases-enterprise .footer {
+      background: linear-gradient(180deg, #070d18 0%, #050913 100%);
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .insight-toolbar {
+      margin: 0 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .insight-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .insight-chip {
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.46);
+      color: #cfe4ff;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+
+    .insight-chip:hover {
+      border-color: rgba(56, 189, 248, 0.56);
+      background: rgba(14, 116, 255, 0.18);
+      color: #e8f4ff;
+      transform: translateY(-1px);
+    }
+
+    .insight-chip.is-active {
+      border-color: rgba(56, 189, 248, 0.72);
+      background: linear-gradient(135deg, rgba(14, 116, 255, 0.34), rgba(56, 189, 248, 0.22));
+      color: #e8f4ff;
+    }
+
+    .insight-count {
+      margin: 0;
+      color: #9fb0cd;
+      font-size: 13px;
+    }
+
+    .pricing-card.is-hidden {
+      display: none;
+    }
+
+    .insight-empty {
+      margin-top: 10px;
+      border: 1px dashed rgba(148, 163, 184, 0.36);
+      border-radius: 14px;
+      padding: 16px;
+      color: #9fb0cd;
+      font-size: 14px;
+      display: none;
+      background: rgba(15, 23, 42, 0.36);
+    }
+
+    .insight-empty.is-visible {
+      display: block;
+    }
+
+    @media (max-width: 1024px) {
+      .cases-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      body.cases-enterprise section {
+        padding: 60px 0;
+      }
+
+      body.cases-enterprise .pricing-hero {
+        padding: 84px 0 44px;
+      }
+
+      body.cases-enterprise .section-head {
+        margin-bottom: 24px;
+      }
+
+      body.cases-enterprise .section-head h1,
+      body.cases-enterprise .section-head h2 {
+        font-size: clamp(24px, 7vw, 32px);
+        line-height: 1.18;
+      }
+
+      body.cases-enterprise .section-desc {
+        font-size: 14px;
+        line-height: 1.62;
+      }
+
+      .cases-grid,
+      .cases-compare,
+      .cases-capability-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .cases-card,
+      .cases-compare-col,
+      .cases-capability-item {
+        padding: 14px 14px 13px;
+      }
+
+      .cases-card h3,
+      .cases-compare-col h3,
+      .cases-capability-item h3 {
+        font-size: 16px;
+        margin-bottom: 6px;
+      }
+
+      .cases-card p,
+      .cases-compare-col ul,
+      .cases-capability-item p {
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .insight-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .cases-mid-cta,
+      .cases-final-cta .cta-actions {
+        align-items: stretch;
+      }
+
+      .cases-mid-cta {
+        margin-top: 14px;
+        padding: 14px;
+        gap: 8px;
+      }
+
+      .cases-mid-actions,
+      .cases-final-cta .cta-actions {
+        width: 100%;
+        flex-direction: column;
+      }
+
+      .cases-mid-actions .btn,
+      .cases-final-cta .cta-actions .btn {
+        width: 100%;
+        min-width: 0;
+        min-height: 46px;
+        padding: 12px 16px;
+        border-radius: 12px;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "name": "客户案例｜企业即时通讯私有化部署实践 - Aliao AI",
+          "url": "https://aliao.site/cases/",
+          "inLanguage": "zh-CN",
+          "description": "Aliao AI客户案例：企业即时通讯系统私有化部署、容量扩展、风控审计与跨区域协同的真实项目实践。",
+          "breadcrumb": {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://aliao.site/"},
+              {"@type": "ListItem", "position": 2, "name": "客户案例", "item": "https://aliao.site/cases/"},
+              {"@type": "ListItem", "position": 3, "name": "客户案例", "item": "https://aliao.site/cases/"}
+            ]
+          }
+        },
+        {
+          "@type": "ItemList",
+          "name": "Aliao AI 客户案例列表",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "区域平台：多租户消息基础设施重构",
+              "url": "https://aliao.site/cases/regional-platform.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "企业客服：会话系统私有化替换",
+              "url": "https://aliao.site/cases/customer-service.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "集团协同：组织权限与审计体系升级",
+              "url": "https://aliao.site/cases/group-collaboration.html"
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+  <script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?2c12e796e943c7a64d54380c1d2eee99";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+</head>
+<body class="cases-enterprise">
+<div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" data-scroll-progress-bar></div></div>
+<div id="sharedHeaderMount"></div>
+<nav class="compare-breadcrumbs" aria-label="面包屑" style="padding:18px 0 0;">
+  <div class="container" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;line-height:1.5;color:var(--text-muted);">
+    <a href="/">首页</a>
+    <span aria-hidden="true">/</span>
+    <a href="https://aliao.site/cases/">客户案例</a>
+    <span aria-hidden="true">/</span>
+    <span>客户案例</span>
+  </div>
+</nav>
+
+<section class="pricing-hero">
+  <div class="container">
+    <div class="section-head">
+      <h1>客户案例</h1>
+      <div class="head-line"></div>
+      <p class="section-desc">基于真实交付结果，帮助企业快速判断方案与业务匹配度。</p>
+    </div>
+  </div>
+</section>
+
+<div id="sharedSubtabsMount"></div>
+
+<section class="hero-quicknav-wrap" aria-label="快速决策导航">
+  <div class="container">
+    <nav class="hero-quicknav" data-quicknav>
+      <a href="#cases-data-control">数据控制</a>
+      <a href="#cases-risk-compare">风险对比</a>
+      <a href="#cases-capability">集成能力</a>
+      <a href="#cases-compliance">合规部署</a>
+      <a href="#cases-contact">立即咨询</a>
+    </nav>
+  </div>
+</section>
+
+<section class="cases-section" id="cases-compare-entry">
+  <div class="container">
+    <div class="section-head">
+      <h2>案例之外，也看对比中心</h2>
+      <div class="head-line"></div>
+      <p class="section-desc">如果你正在做选型，可以先回到对比中心，再看真实交付案例会更容易形成判断。</p>
+    </div>
+    <div class="cases-grid">
+      <article class="cases-card">
+        <h3>企业IM竞品对比中心</h3>
+        <p>先看数据控制权、可控性与风控、迁移连续性，再进入具体品牌页。</p>
+        <p style="margin-top:14px"><a href="/compare/">进入对比中心</a></p>
+      </article>
+      <article class="cases-card">
+        <h3>客户消息迁移专题</h3>
+        <p>适合关注客户会话资产、迁移接续和替换风险的团队。</p>
+        <p style="margin-top:14px"><a href="/compare/customer-message-migration.html">查看专题</a></p>
+      </article>
+      <article class="cases-card">
+        <h3>客户客服替换案例</h3>
+        <p>如果你要看真实改造路径，这个案例能先帮助你建立预期。</p>
+        <p style="margin-top:14px"><a href="/cases/customer-service.html">查看案例</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cases-section" id="cases-data-control">
+  <div class="container">
+    <div class="section-head">
+      <h2>数据控制权在真实项目中的价值</h2>
+      <div class="head-line"></div>
+      <p class="section-desc">这些案例的共同结论是：只有数据归属企业，沟通系统才能成为长期可运营资产。</p>
+    </div>
+    <div class="cases-grid">
+      <article class="cases-card">
+        <h3>聊天记录可控</h3>
+        <p>案例中的企业都把留存、审计、删除策略收回到内部，保障运营与合规一致性。</p>
+      </article>
+      <article class="cases-card">
+        <h3>客户数据归属企业</h3>
+        <p>账号、会话关系、客户标签沉淀在企业域，避免关键客户资产外流和平台锁定。</p>
+      </article>
+      <article class="cases-card">
+        <h3>商机数据持续沉淀</h3>
+        <p>会话过程可复盘、可分析、可复用，支持销售和客服的持续转化优化。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cases-section" id="cases-risk-compare">
+  <div class="container">
+    <div class="section-head">
+      <h2>第三方平台风险 vs 自建系统稳定性</h2>
+      <div class="head-line"></div>
+      <p class="section-desc">案例项目普遍从“被动依赖外部平台”转向“可控自建”，以降低关键业务风险。</p>
+    </div>
+    <div class="cases-compare">
+      <article class="cases-compare-col cases-compare-col--risk">
+        <h3>第三方平台常见风险</h3>
+        <ul>
+          <li>账号、群组封禁带来业务中断</li>
+          <li>API 策略变化影响自动化流程</li>
+          <li>审计与数据权限不完整</li>
+          <li>关键客户资产沉淀在外部平台</li>
+        </ul>
+      </article>
+      <article class="cases-compare-col cases-compare-col--safe">
+        <h3>自建系统获得的稳定性</h3>
+        <ul>
+          <li>账号、权限、风控策略统一治理</li>
+          <li>接口与流程可持续演进</li>
+          <li>审计链路完整，合规能力可验证</li>
+          <li>数据在企业域内持续沉淀</li>
+        </ul>
+      </article>
+    </div>
+    <div class="cases-mid-cta">
+      <p>若你正在评估替换外部平台，可先基于案例方法完成现网风险诊断。</p>
+      <div class="cases-mid-actions">
+        <button class="btn btn-primary" data-action="sales" data-modal-id="idx_header_custom">立即咨询</button>
+        <button class="btn btn-outline" data-action="trial" data-modal-id="idx_header_trial">获取方案</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cases-section" id="cases-capability">
+  <div class="container">
+    <div class="section-head">
+      <h2>IM 作为业务能力入口</h2>
+      <div class="head-line"></div>
+      <p class="section-desc">案例显示，IM 与 CRM、AI、自动化和数据分析打通后，才能稳定驱动业务增长。</p>
+    </div>
+    <div class="cases-capability-grid">
+      <article class="cases-capability-item">
+        <h3>IM + CRM</h3>
+        <p>客户会话和线索状态统一，降低销售协同成本，减少信息断层。</p>
+      </article>
+      <article class="cases-capability-item">
+        <h3>IM + AI 客服</h3>
+        <p>结合知识库和意图识别提升首响与问题解决效率，缩短服务路径。</p>
+      </article>
+      <article class="cases-capability-item">
+        <h3>IM + 自动营销</h3>
+        <p>对会话行为自动触发跟进任务，形成可复制的运营流程。</p>
+      </article>
+      <article class="cases-capability-item">
+        <h3>IM + 数据分析</h3>
+        <p>会话数据进入分析体系，支持转化复盘、团队评估与策略优化。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="cases-projects">
+  <div class="container">
+    <div class="insight-toolbar" aria-label="案例筛选">
+      <div class="insight-chips" id="casesInsightChips">
+        <button class="insight-chip is-active" type="button" data-filter="all">全部</button>
+        <button class="insight-chip" type="button" data-filter="deploy">私有部署</button>
+        <button class="insight-chip" type="button" data-filter="risk">风险治理</button>
+        <button class="insight-chip" type="button" data-filter="integrate">集成协同</button>
+        <button class="insight-chip" type="button" data-filter="compliance">合规审计</button>
+      </div>
+      <p class="insight-count">当前显示 <span id="casesInsightCount">3</span> 个案例</p>
+    </div>
+    <div class="pricing-grid" id="casesInsightGrid">
+    <article class="pricing-card" data-tags="deploy,risk,integrate,compliance">
+      <h3>区域平台：多租户消息基础设施重构</h3>
+      <p class="price-desc">目标：降低消息延迟并提升跨地域可用性。</p>
+      <ul class="pricing-features">
+        <li>交付周期：6 周</li>
+        <li>核心结果：链路延迟下降 37%</li>
+        <li>方案关键词：多集群、灰度升级、审计追踪</li>
+      </ul>
+      <a class="btn btn-primary btn-full" href="./regional-platform.html">查看案例详情</a>
+    </article>
+    <article class="pricing-card" data-tags="deploy,integrate,risk">
+      <h3>企业客服：会话系统私有化替换</h3>
+      <p class="price-desc">目标：统一客服入口，降低外部平台依赖。</p>
+      <ul class="pricing-features">
+        <li>交付周期：4 周</li>
+        <li>核心结果：会话稳定性显著提升</li>
+        <li>方案关键词：私有云部署、SLA、告警治理</li>
+      </ul>
+      <a class="btn btn-primary btn-full" href="./customer-service.html">查看案例详情</a>
+    </article>
+    <article class="pricing-card" data-tags="compliance,risk,integrate,deploy">
+      <h3>集团协同：组织权限与审计体系升级</h3>
+      <p class="price-desc">目标：满足多部门分权与日志留痕要求。</p>
+      <ul class="pricing-features">
+        <li>交付周期：8 周</li>
+        <li>核心结果：权限冲突问题明显减少</li>
+        <li>方案关键词：RBAC、审计链路、升级窗口</li>
+      </ul>
+      <a class="btn btn-primary btn-full" href="./group-collaboration.html">查看案例详情</a>
+    </article>
+    </div>
+    <div class="insight-empty" id="casesInsightEmpty">当前筛选下暂无案例，建议切换“全部”查看完整案例列表。</div>
+  </div>
+</section>
+
+<section class="cases-section" id="cases-compliance">
+  <div class="container">
+    <div class="section-head">
+      <h2>合规与私有部署能力</h2>
+      <div class="head-line"></div>
+      <p class="section-desc">金融、医疗、政企项目普遍将部署、审计、隔离能力作为上线前置条件。</p>
+    </div>
+    <div class="cases-grid">
+      <article class="cases-card">
+        <h3>私有部署</h3>
+        <p>支持本地机房、私有云与混合架构，核心数据不出企业控制域。</p>
+      </article>
+      <article class="cases-card">
+        <h3>多节点架构</h3>
+        <p>按业务增长逐步扩容，降低单点风险，提升整体可用性。</p>
+      </article>
+      <article class="cases-card">
+        <h3>数据隔离与审计</h3>
+        <p>按组织、租户、业务线分层治理，保障审计追溯与权限边界清晰。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cases-final-cta" id="cases-contact">
+  <div class="container cta-inner">
+    <h2>想看最接近你业务场景的案例落地路径？</h2>
+    <div class="cta-actions">
+      <button class="btn btn-primary btn-lg" data-action="sales" data-modal-id="idx_header_custom">立即咨询</button>
+      <button class="btn btn-outline-light btn-lg" data-action="trial" data-modal-id="idx_header_trial">获取方案</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container footer-inner"><div class="footer-copy">&copy; 2026 Aliao AI</div></div></footer>
+<script src="../js/shared-header.js?v=20260609-3"></script>
+<script src="../js/page-nav-enhance.js"></script>
+<script src="../js/main.js?v=20260609-2"></script>
+<script>
+  (function () {
+    var chipsWrap = document.getElementById("casesInsightChips");
+    var countEl = document.getElementById("casesInsightCount");
+    var emptyEl = document.getElementById("casesInsightEmpty");
+    var cards = Array.prototype.slice.call(document.querySelectorAll("#casesInsightGrid .pricing-card"));
+    if (!chipsWrap || !countEl || !emptyEl || !cards.length) return;
+
+    function applyFilter(filter) {
+      var visible = 0;
+      cards.forEach(function (card) {
+        var tags = (card.getAttribute("data-tags") || "").split(",");
+        var matched = filter === "all" || tags.indexOf(filter) !== -1;
+        card.classList.toggle("is-hidden", !matched);
+        if (matched) visible += 1;
+      });
+      countEl.textContent = String(visible);
+      emptyEl.classList.toggle("is-visible", visible === 0);
+    }
+
+    chipsWrap.addEventListener("click", function (event) {
+      var target = event.target;
+      if (!target || !target.matches(".insight-chip")) return;
+      var filter = target.getAttribute("data-filter") || "all";
+      Array.prototype.forEach.call(chipsWrap.querySelectorAll(".insight-chip"), function (chip) {
+        chip.classList.toggle("is-active", chip === target);
+      });
+      applyFilter(filter);
+    });
+
+    applyFilter("all");
+  })();
+</script>
+</body>
+</html>

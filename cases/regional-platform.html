@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>区域平台案例｜多租户IM基础设施重构 - Aliao AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="区域平台客户案例：多租户IM基础设施重构，支持跨地域部署、容量扩展与稳定升级。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="区域平台案例｜多租户IM基础设施重构 - Aliao AI">
+  <meta property="og:description" content="区域平台客户案例：多租户IM基础设施重构，支持跨地域部署、容量扩展与稳定升级。">
+  <meta property="og:url" content="https://aliao.site/cases/regional-platform.html">
+  <meta property="og:image" content="https://aliao.site/imges/icon_512x512.png">
+  <meta property="og:site_name" content="Aliao AI">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="区域平台案例｜多租户IM基础设施重构 - Aliao AI">
+  <meta name="twitter:description" content="区域平台客户案例：多租户IM基础设施重构，支持跨地域部署、容量扩展与稳定升级。">
+  <meta name="twitter:image" content="https://aliao.site/imges/icon_512x512.png">
+  <link rel="canonical" href="https://aliao.site/cases/regional-platform.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://aliao.site/cases/regional-platform.html">
+  <link rel="alternate" hreflang="x-default" href="https://aliao.site/cases/regional-platform.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/imges/icon_32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/imges/icon_96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/imges/icon_192x192.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/imges/icon_180x180.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/page-nav-enhance.css">
+  <style>
+    body.case-article-enterprise{background:radial-gradient(980px 420px at 88% -10%,rgba(56,189,248,.14),transparent 66%),radial-gradient(860px 360px at 0% 12%,rgba(30,64,175,.14),transparent 60%),#060b15;color:#dbe7ff}
+    body.case-article-enterprise section{padding:92px 0;border-top:1px solid rgba(148,163,184,.08)}
+    body.case-article-enterprise .container{max-width:1200px}
+    body.case-article-enterprise .pricing-hero,body.case-article-enterprise .pricing-private{background:transparent}
+    body.case-article-enterprise .section-head h1,body.case-article-enterprise .section-head h2,body.case-article-enterprise .private-item h4,body.case-article-enterprise .cta h2{color:#f8fbff;letter-spacing:-.02em}
+    body.case-article-enterprise .pricing-hero h1{font-family:"Space Grotesk","Noto Sans SC",sans-serif;font-size:clamp(34px,4vw,54px);line-height:1.1;max-width:920px;margin:0 auto}
+    body.case-article-enterprise .section-desc,body.case-article-enterprise .private-item p{color:#9fb0cd}
+    body.case-article-enterprise .btn.btn-primary{background:linear-gradient(135deg,#0ea5e9,#2563eb);box-shadow:0 12px 30px rgba(37,99,235,.34)}
+    body.case-article-enterprise .btn.btn-outline,body.case-article-enterprise .btn.btn-outline-light{border:1px solid rgba(148,163,184,.42);background:rgba(15,23,42,.44);color:#e6efff}
+    body.case-article-enterprise .private-item{border-color:rgba(148,163,184,.24);background:linear-gradient(180deg,rgba(15,23,42,.78),rgba(10,16,30,.86));box-shadow:0 16px 34px rgba(2,6,23,.34)}
+    .case-kicker{display:inline-flex;align-items:center;gap:8px;border-radius:999px;border:1px solid rgba(56,189,248,.4);color:#7dd3fc;background:rgba(56,189,248,.1);padding:7px 12px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:14px}
+    .case-context{background:rgba(7,12,24,.82)}
+    .case-context-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+    .case-context-item{border:1px solid rgba(148,163,184,.24);border-radius:16px;padding:20px;background:linear-gradient(180deg,rgba(15,23,42,.8),rgba(9,14,27,.88))}
+    .case-context-item h3{margin-bottom:10px;color:#f8fbff;font-size:18px}
+    .case-context-item p{margin:0;color:#9fb0cd;line-height:1.75;font-size:14px}
+    .case-mid-cta{margin-top:22px;border:1px solid rgba(56,189,248,.35);border-radius:16px;background:linear-gradient(135deg,rgba(14,116,255,.16),rgba(56,189,248,.1));padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .case-mid-cta p{margin:0;color:#d7ebff;font-size:14px}
+    .case-mid-actions{display:flex;gap:10px;flex-wrap:wrap}
+    @media (max-width:1024px){.case-context-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:768px){.case-context-grid{grid-template-columns:1fr}}
+    body.case-article-enterprise .footer{background:linear-gradient(180deg,#070d18 0%,#050913 100%);border-top:1px solid rgba(148,163,184,.18)}
+  </style>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CaseStudy",
+      "name": "区域平台：多租户消息基础设施重构",
+      "description": "区域平台客户案例：多租户IM基础设施重构，支持跨地域部署、容量扩展与稳定升级。",
+      "inLanguage": "zh-CN",
+      "mainEntityOfPage": "https://aliao.site/cases/regional-platform.html",
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://aliao.site/"},
+          {"@type": "ListItem", "position": 2, "name": "客户案例", "item": "https://aliao.site/cases/"},
+          {"@type": "ListItem", "position": 3, "name": "区域平台：多租户消息基础设施重构", "item": "https://aliao.site/cases/regional-platform.html"}
+        ]
+      },
+      "datePublished": "2026-03-10",
+      "dateModified": "2026-03-10",
+      "author": {
+        "@type": "Organization",
+        "name": "Aliao AI"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Aliao AI",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://aliao.site/imges/icon_512x512.png"
+        }
+      }
+    }
+  </script>
+  <script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?2c12e796e943c7a64d54380c1d2eee99";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+</head>
+<body class="case-article-enterprise">
+<div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" data-scroll-progress-bar></div></div>
+<div id="sharedHeaderMount"></div>
+<nav class="compare-breadcrumbs" aria-label="面包屑" style="padding:18px 0 0;">
+  <div class="container" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;line-height:1.5;color:var(--text-muted);">
+    <a href="/">首页</a>
+    <span aria-hidden="true">/</span>
+    <a href="/cases/">客户案例</a>
+    <span aria-hidden="true">/</span>
+    <span>区域平台：多租户消息基础设施重构</span>
+  </div>
+</nav>
+<section class="pricing-hero"><div class="container"><div class="section-head"><span class="case-kicker">Case Study</span><h1>区域平台：多租户消息基础设施重构</h1><div class="head-line"></div><p class="section-desc">区域平台 · 多租户IM架构实践</p></div></div></section>
+<div id="sharedSubtabsMount"></div>
+<section class="hero-quicknav-wrap" aria-label="快速决策导航">
+  <div class="container">
+    <nav class="hero-quicknav" data-quicknav>
+      <a href="#case-context" data-target-id="case-context">决策价值</a>
+      <a href="#case-delivery" data-target-id="case-delivery">交付细节</a>
+      <a href="#case-contact" data-target-id="case-contact">立即咨询</a>
+    </nav>
+  </div>
+</section>
+<section class="case-context" id="case-context"><div class="container"><div class="section-head"><h2>这个案例的决策价值</h2><div class="head-line"></div><p class="section-desc">从多租户架构重构中看清：数据控制、风险治理与扩容节奏如何落地。</p></div><div class="case-context-grid"><article class="case-context-item"><h3>数据控制权</h3><p>消息链路与审计能力统一到企业控制域，跨区域部署策略可持续演进。</p></article><article class="case-context-item"><h3>风险对比清晰</h3><p>通过灰度迁移替代一次性切换，显著降低上线中断和回滚风险。</p></article><article class="case-context-item"><h3>容量可规划</h3><p>基于压测数据建立扩容基线，避免过度投入和高峰拥塞。</p></article></div><div class="case-mid-cta"><p>如果你也在做多区域架构升级，这个案例路径可直接复用。</p><div class="case-mid-actions"><button class="btn btn-primary" data-action="sales" data-modal-id="idx_header_custom">立即咨询</button><button class="btn btn-outline" data-action="trial" data-modal-id="idx_header_trial">获取方案</button></div></div></div></section>
+<section class="pricing-private" id="case-delivery"><div class="container"><div class="private-grid"><div class="private-item"><h4>项目背景</h4><p>平台业务跨多个区域运行，旧系统在高峰时段出现延迟抖动与运维复杂度上升。</p></div><div class="private-item"><h4>目标范围</h4><p>完成多集群切分、消息链路隔离、审计日志统一与升级窗口机制落地。</p></div><div class="private-item"><h4>实施路径</h4><p>先做架构评估，再分阶段迁移流量，最后进行压测验证与SLA签署。</p></div><div class="private-item"><h4>交付结果</h4><p>消息延迟下降 37%，故障定位时长下降 42%，发布可回滚能力完善。</p></div></div></div></section>
+<section class="cta" id="case-contact"><div class="container cta-inner"><h2>需要类似架构升级路径？</h2><div class="cta-actions"><button class="btn btn-primary btn-lg" data-action="sales" data-modal-id="idx_header_custom">立即咨询</button><button class="btn btn-outline-light btn-lg" data-action="trial" data-modal-id="idx_header_trial">获取方案</button></div></div></section>
+<footer class="footer"><div class="container footer-inner"><div class="footer-copy">&copy; 2026 Aliao AI</div></div></footer>
+<script src="../js/shared-header.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/page-nav-enhance.js"></script>
+</body>
+</html>
