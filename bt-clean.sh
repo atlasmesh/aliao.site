@@ -1,0 +1,451 @@
+#!/usr/bin/env bash
+#
+# 宝塔 Linux 日志一键清理
+# 适用于 BT Panel / CentOS / Rocky / AlmaLinux / Debian / Ubuntu
+#
+# 特点：
+#   1. 不备份
+#   2. 当前日志使用 truncate 清空，不直接 rm，避免服务仍持有旧文件句柄
+#   3. 删除历史轮转/压缩日志
+#   4. 自动跳过不存在的目录
+#   5. 不删除网站文件、数据库文件、配置文件
+#   6. 不直接修改宝塔 default.db
+#
+# 建议以 root 执行
+#
+
+set -u
+
+# ============================================================
+# 基础配置
+# ============================================================
+
+BT_ROOT="/www"
+WWW_LOGS="/www/wwwlogs"
+PANEL_LOGS="/www/server/panel/logs"
+CRON_LOGS="/www/server/cron"
+
+TOTAL_FILES=0
+
+echo
+echo "============================================================"
+echo " 宝塔日志一键清理"
+echo "============================================================"
+echo
+echo "开始时间：$(date '+%Y-%m-%d %H:%M:%S')"
+echo
+
+# ============================================================
+# 权限检查
+# ============================================================
+
+if [ "$(id -u)" -ne 0 ]; then
+    echo "[ERROR] 请使用 root 用户执行。"
+    exit 1
+fi
+
+# ============================================================
+# 宝塔环境检查
+# ============================================================
+
+if [ ! -d "/www/server/panel" ]; then
+    echo "[WARN] 未检测到标准宝塔目录：/www/server/panel"
+    echo "[WARN] 将继续处理系统中存在的日志目录。"
+    echo
+fi
+
+# ============================================================
+# 工具函数
+# ============================================================
+
+truncate_file() {
+
+    local file="$1"
+
+    [ -f "$file" ] || return 0
+    [ -L "$file" ] && return 0
+
+    size=$(stat -c %s "$file" 2>/dev/null || echo 0)
+
+    if [ "$size" -gt 0 ]; then
+        printf "  清空 %-70s %s\n" "$file" "$(numfmt --to=iec "$size" 2>/dev/null || echo "${size}B")"
+        truncate -s 0 "$file" 2>/dev/null || true
+        TOTAL_FILES=$((TOTAL_FILES + 1))
+    fi
+}
+
+delete_file() {
+
+    local file="$1"
+
+    [ -f "$file" ] || return 0
+
+    printf "  删除 %s\n" "$file"
+
+    rm -f -- "$file" 2>/dev/null || true
+
+    TOTAL_FILES=$((TOTAL_FILES + 1))
+}
+
+section() {
+    echo
+    echo "------------------------------------------------------------"
+    echo "$1"
+    echo "------------------------------------------------------------"
+}
+
+# ============================================================
+# 显示清理前磁盘空间
+# ============================================================
+
+section "[0/8] 清理前磁盘使用情况"
+
+df -h / 2>/dev/null || true
+
+echo
+echo "/www 当前占用："
+
+du -sh /www 2>/dev/null || true
+
+if [ -d "$WWW_LOGS" ]; then
+    echo
+    echo "网站日志："
+    du -sh "$WWW_LOGS" 2>/dev/null || true
+fi
+
+if [ -d "$PANEL_LOGS" ]; then
+    echo
+    echo "面板日志："
+    du -sh "$PANEL_LOGS" 2>/dev/null || true
+fi
+
+
+# ============================================================
+# 1. 网站日志
+# ============================================================
+
+section "[1/8] 清理网站日志 /www/wwwlogs"
+
+if [ -d "$WWW_LOGS" ]; then
+
+    #
+    # 当前正在写入的网站日志
+    #
+    while IFS= read -r -d '' file; do
+        truncate_file "$file"
+    done < <(
+        find "$WWW_LOGS" \
+        -maxdepth 1 \
+        -type f \
+        \( \
+            -name "*.log" \
+            -o -name "*access*" \
+            -o -name "*error*" \
+        \) \
+        -print0 2>/dev/null
+    )
+
+    #
+    # 删除历史轮转日志
+    #
+    while IFS= read -r -d '' file; do
+        delete_file "$file"
+    done < <(
+        find "$WWW_LOGS" \
+        -maxdepth 1 \
+        -type f \
+        \( \
+            -name "*.gz" \
+            -o -name "*.zip" \
+            -o -name "*.log.[0-9]*" \
+            -o -name "*.log-*" \
+            -o -name "*.log_*" \
+            -o -name "*.bak" \
+        \) \
+        -print0 2>/dev/null
+    )
+
+else
+    echo "  未发现网站日志目录。"
+fi
+
+
+# ============================================================
+# 2. 宝塔网站历史备份日志
+# ============================================================
+
+section "[2/8] 清理网站历史轮转日志"
+
+HISTORY_DIR="/www/wwwlogs/history_backups"
+
+if [ -d "$HISTORY_DIR" ]; then
+
+    while IFS= read -r -d '' file; do
+        delete_file "$file"
+    done < <(
+        find "$HISTORY_DIR" \
+        -type f \
+        -print0 2>/dev/null
+    )
+
+    #
+    # 删除空目录，但保留 history_backups 本身
+    #
+    find "$HISTORY_DIR" \
+        -mindepth 1 \
+        -type d \
+        -empty \
+        -delete 2>/dev/null || true
+
+else
+    echo "  未发现 history_backups。"
+fi
+
+
+# ============================================================
+# 3. 宝塔面板运行日志
+# ============================================================
+
+section "[3/8] 清理宝塔面板运行日志"
+
+if [ -d "$PANEL_LOGS" ]; then
+
+    #
+    # /www/server/panel/logs 专门用于面板运行日志，
+    # 因此直接清空其中普通文件。
+    #
+    # 不删除目录本身。
+    #
+
+    while IFS= read -r -d '' file; do
+        truncate_file "$file"
+    done < <(
+        find "$PANEL_LOGS" \
+        -type f \
+        ! -name "*.db" \
+        ! -name "*.sqlite" \
+        ! -name "*.sqlite3" \
+        -print0 2>/dev/null
+    )
+
+    #
+    # 清理空目录
+    #
+    find "$PANEL_LOGS" \
+        -mindepth 1 \
+        -type d \
+        -empty \
+        -delete 2>/dev/null || true
+
+else
+    echo "  未发现面板日志目录。"
+fi
+
+
+# ============================================================
+# 4. 宝塔计划任务日志
+# ============================================================
+
+section "[4/8] 清理宝塔计划任务日志"
+
+if [ -d "$CRON_LOGS" ]; then
+
+    while IFS= read -r -d '' file; do
+        truncate_file "$file"
+    done < <(
+        find "$CRON_LOGS" \
+        -maxdepth 1 \
+        -type f \
+        -name "*.log" \
+        -print0 2>/dev/null
+    )
+
+else
+    echo "  未发现宝塔计划任务日志目录。"
+fi
+
+
+# ============================================================
+# 5. Nginx / Apache 软件日志
+# ============================================================
+
+section "[5/8] 清理 Web 服务软件日志"
+
+WEB_LOG_DIRS=(
+    "/www/server/nginx/logs"
+    "/www/server/apache/logs"
+)
+
+for logdir in "${WEB_LOG_DIRS[@]}"; do
+
+    [ -d "$logdir" ] || continue
+
+    echo
+    echo "目录：$logdir"
+
+    while IFS= read -r -d '' file; do
+        truncate_file "$file"
+    done < <(
+        find "$logdir" \
+        -maxdepth 1 \
+        -type f \
+        \( \
+            -name "*.log" \
+            -o -name "*error*" \
+            -o -name "*access*" \
+        \) \
+        -print0 2>/dev/null
+    )
+
+    while IFS= read -r -d '' file; do
+        delete_file "$file"
+    done < <(
+        find "$logdir" \
+        -maxdepth 1 \
+        -type f \
+        \( \
+            -name "*.gz" \
+            -o -name "*.log.[0-9]*" \
+            -o -name "*.log-*" \
+        \) \
+        -print0 2>/dev/null
+    )
+
+done
+
+
+# ============================================================
+# 6. PHP 日志
+# ============================================================
+
+section "[6/8] 清理 PHP 日志"
+
+if [ -d "/www/server/php" ]; then
+
+    while IFS= read -r -d '' file; do
+        truncate_file "$file"
+    done < <(
+        find /www/server/php \
+        -type f \
+        \( \
+            -name "*.log" \
+            -o -name "php-fpm.log" \
+            -o -name "slow.log" \
+        \) \
+        -print0 2>/dev/null
+    )
+
+else
+    echo "  未发现 PHP 安装目录。"
+fi
+
+
+# ============================================================
+# 7. MySQL / MariaDB / Redis 常规运行日志
+# ============================================================
+
+section "[7/8] 清理数据库软件运行日志"
+
+#
+# MySQL / MariaDB
+#
+# 注意：
+# 只处理明确的日志文件。
+# 不删除 ibdata、binlog、数据库目录等业务数据。
+#
+
+if [ -d "/www/server/data" ]; then
+
+    while IFS= read -r -d '' file; do
+        truncate_file "$file"
+    done < <(
+        find /www/server/data \
+        -maxdepth 1 \
+        -type f \
+        \( \
+            -name "*.err" \
+            -o -name "*slow*.log" \
+            -o -name "mysql*.log" \
+            -o -name "mariadb*.log" \
+        \) \
+        -print0 2>/dev/null
+    )
+
+fi
+
+
+#
+# Redis
+#
+
+REDIS_LOGS=(
+    "/www/server/redis/redis.log"
+    "/www/server/redis/logs/redis.log"
+)
+
+for file in "${REDIS_LOGS[@]}"; do
+    [ -f "$file" ] && truncate_file "$file"
+done
+
+
+# ============================================================
+# 8. Docker JSON 日志
+# ============================================================
+
+section "[8/8] 清理 Docker 容器日志"
+
+if [ -d "/var/lib/docker/containers" ]; then
+
+    while IFS= read -r -d '' file; do
+        truncate_file "$file"
+    done < <(
+        find /var/lib/docker/containers \
+        -type f \
+        -name "*-json.log" \
+        -print0 2>/dev/null
+    )
+
+else
+    echo "  未发现 Docker containers 日志目录。"
+fi
+
+
+# ============================================================
+# 刷新磁盘
+# ============================================================
+
+sync 2>/dev/null || true
+
+
+# ============================================================
+# 最终结果
+# ============================================================
+
+section "清理完成"
+
+echo "处理文件数量：$TOTAL_FILES"
+echo
+echo "完成时间：$(date '+%Y-%m-%d %H:%M:%S')"
+echo
+
+echo "清理后磁盘："
+df -h / 2>/dev/null || true
+
+echo
+
+if [ -d "$WWW_LOGS" ]; then
+    echo "网站日志当前占用："
+    du -sh "$WWW_LOGS" 2>/dev/null || true
+fi
+
+if [ -d "$PANEL_LOGS" ]; then
+    echo
+    echo "面板运行日志当前占用："
+    du -sh "$PANEL_LOGS" 2>/dev/null || true
+fi
+
+echo
+echo "============================================================"
+echo " 宝塔日志清理完成"
+echo "============================================================"
+echo
