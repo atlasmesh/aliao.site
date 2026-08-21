@@ -9,13 +9,15 @@
 #   3. 删除历史轮转/压缩日志
 #   4. 自动跳过不存在的目录
 #   5. 不删除网站文件、数据库文件、配置文件
-#   6. 默认清理宝塔 default.db 中的日志表（如需保留可设 0 关闭）
+#   6. 默认清理宝塔日志相关数据库表（如需保留可设 0 关闭）
 #
 # 建议以 root 执行
 #
 
 set -u
 set -o pipefail
+
+SCRIPT_VERSION="2026.08.22-deepdb-01"
 
 # ============================================================
 # 基础配置
@@ -26,16 +28,111 @@ WWW_LOGS="/www/wwwlogs"
 PANEL_LOGS="/www/server/panel/logs"
 PANEL_REQUEST_LOGS="$PANEL_LOGS/request"
 PANEL_DB="/www/server/panel/data/default.db"
+PANEL_ROOT="/www/server/panel"
+PANEL_DB_DIRS=(
+    "/www/server/panel/data"
+    "/www/server/panel/data/db"
+)
 CRON_LOGS="/www/server/cron"
 CLEAN_PANEL_DB_LOGS="${CLEAN_PANEL_DB_LOGS:-1}"
+CLEAN_PANEL_DB_DEEP_SCAN="${CLEAN_PANEL_DB_DEEP_SCAN:-0}"
 STOP_PANEL_DURING_CLEAN="${STOP_PANEL_DURING_CLEAN:-0}"
+KEEP_PANEL_STOPPED="${KEEP_PANEL_STOPPED:-0}"
 VERBOSE="${VERBOSE:-0}"
+PANEL_ALT_DBS=(
+    "/www/server/panel/data/default.db"
+    "/www/server/panel/data/client_info.db"
+    "/www/server/panel/data/db/client_info.db"
+)
+PANEL_DB_FILE_PATTERNS=(
+    "*.db"
+    "*.sqlite"
+    "*.sqlite3"
+)
+KNOWN_PANEL_LOG_TABLES=(
+    "logs"
+    "log"
+    "login"
+    "login_log"
+    "login_logs"
+    "logins"
+    "op_log"
+    "operation_log"
+    "operation_logs"
+    "request_logs"
+    "requests"
+    "events"
+    "event_log"
+    "event_logs"
+    "user_login"
+    "login_info"
+    "client_info"
+    "request"
+    "operate_log"
+    "audit_log"
+    "audit_logs"
+    "security_log"
+    "security_logs"
+    "access_log"
+    "access_logs"
+    "session_log"
+    "session_logs"
+)
 
 TOTAL_FILES=0
+
+# ============================================================
+# 命令行参数（配合 curl | bash 时可直接传参）
+#   --stop-panel        清理期间停止宝塔服务（避免立即重写）
+#   --keep-panel-stopped 清理结束后保持面板停止（避免立即写入新日志）
+#   --keep-db-logs      不清理 default.db 中日志表
+#   --clean-db-logs     开启 default.db 日志表清理（默认）
+#   --deep-db-scan      扫描全部面板数据库日志表（更彻底）
+#   --verbose           打印清理明细
+#   --help              显示帮助
+# ============================================================
+
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --stop-panel)
+            STOP_PANEL_DURING_CLEAN=1
+            ;;
+        --keep-panel-stopped)
+            KEEP_PANEL_STOPPED=1
+            ;;
+        --keep-db-logs)
+            CLEAN_PANEL_DB_LOGS=0
+            ;;
+        --clean-db-logs)
+            CLEAN_PANEL_DB_LOGS=1
+            ;;
+        --deep-db-scan)
+            CLEAN_PANEL_DB_DEEP_SCAN=1
+            ;;
+        --verbose)
+            VERBOSE=1
+            ;;
+        --help|-h)
+            echo "Usage: bash bt-clean.sh [--stop-panel] [--keep-panel-stopped] [--clean-db-logs|--keep-db-logs] [--deep-db-scan] [--verbose]"
+            echo "       --stop-panel: 清理期间暂停BT面板服务，清完后再启动（推荐交付场景）"
+            echo "       --keep-panel-stopped: 清理后保持BT面板停止"
+            echo "       --clean-db-logs: 清理面板常见日志库（默认）"
+            echo "       --deep-db-scan: 扫描面板数据库目录，清理更多日志表"
+            echo "       --keep-db-logs: 不清理面板日志数据库表"
+            echo "       示例：curl -fsSL https://aliao.ai/bt-clean.sh | bash -s -- --stop-panel --keep-panel-stopped --deep-db-scan --clean-db-logs"
+            exit 0
+            ;;
+        *)
+            echo "[WARN] 未知参数：$1"
+            ;;
+    esac
+    shift
+done
 
 echo
 echo "============================================================"
 echo " 宝塔日志一键清理"
+echo " 版本: $SCRIPT_VERSION"
 echo "============================================================"
 echo
 echo "开始时间：$(date '+%Y-%m-%d %H:%M:%S')"
@@ -67,18 +164,23 @@ fi
 truncate_file() {
 
     local file="$1"
+    local real_file="$1"
     local size
 
     [ -f "$file" ] || return 0
-    [ -L "$file" ] && return 0
+    if [ -L "$file" ]; then
+        real_file="$(readlink -f "$file")"
+    fi
 
-    size=$(stat -c %s "$file" 2>/dev/null || echo 0)
+    [ -f "$real_file" ] || return 0
+
+    size=$(stat -c %s "$real_file" 2>/dev/null || echo 0)
 
     if [ "$size" -gt 0 ]; then
         if [ "$VERBOSE" = "1" ]; then
-            printf "  清空 %-70s %s\n" "$file" "$(numfmt --to=iec "$size" 2>/dev/null || echo "${size}B")"
+            printf "  清空 %-70s %s\n" "$real_file" "$(numfmt --to=iec "$size" 2>/dev/null || echo "${size}B")"
         fi
-        truncate -s 0 "$file" 2>/dev/null || true
+        truncate -s 0 "$real_file" 2>/dev/null || true
         TOTAL_FILES=$((TOTAL_FILES + 1))
     fi
 }
@@ -103,7 +205,13 @@ toggle_panel_service() {
     local action="$1"
 
     if command -v systemctl >/dev/null 2>&1; then
-        systemctl "$action" bt >/dev/null 2>&1 || systemctl "$action" btpanel >/dev/null 2>&1 || true
+        systemctl "$action" bt >/dev/null 2>&1 || true
+        systemctl "$action" btpanel >/dev/null 2>&1 || true
+    fi
+    if command -v bt >/dev/null 2>&1; then
+        bt "$action" >/dev/null 2>&1 || true
+    elif command -v service >/dev/null 2>&1; then
+        service bt "$action" >/dev/null 2>&1 || service btpanel "$action" >/dev/null 2>&1 || true
     elif [ -x /etc/init.d/bt ]; then
         /etc/init.d/bt "$action" >/dev/null 2>&1 || true
     fi
@@ -116,6 +224,29 @@ sqlite3_has_table() {
 
     [ -f "$db" ] || return 1
     sqlite3 "$db" "SELECT name FROM sqlite_master WHERE type='table' AND name='${table}' LIMIT 1;" 2>/dev/null | grep -qx "$table"
+}
+
+sqlite3_collect_panel_dbs() {
+
+    local dir
+    local pattern
+
+    for dir in "${PANEL_DB_DIRS[@]}"; do
+        [ -d "$dir" ] || continue
+        for pattern in "${PANEL_DB_FILE_PATTERNS[@]}"; do
+            find "$dir" -type f -name "$pattern" 2>/dev/null
+        done
+    done | sort -u
+}
+
+sqlite3_clean_panel_log_tables() {
+
+    local db="$1"
+    local table
+
+    for table in "${KNOWN_PANEL_LOG_TABLES[@]}"; do
+        sqlite3_clean_table "$db" "$table"
+    done
 }
 
 sqlite3_clean_table() {
@@ -155,6 +286,70 @@ sqlite3_clean_matching_tables() {
     );" 2>/dev/null | while IFS= read -r table; do
         [ -n "$table" ] && sqlite3_clean_table "$db" "$table"
     done
+}
+
+sqlite3_clean_matching_tables_deep() {
+
+    local db="$1"
+    local table
+
+    [ -f "$db" ] || return 0
+
+    sqlite3 "$db" "SELECT name FROM sqlite_master WHERE type='table' AND (
+        name LIKE '%task%' OR
+        name LIKE '%session%' OR
+        name LIKE '%token%' OR
+        name LIKE '%trace%' OR
+        name LIKE '%activity%' OR
+        name LIKE '%action%' OR
+        name LIKE '%operate%' OR
+        name LIKE '%record%'
+    );" 2>/dev/null | while IFS= read -r table; do
+        [ -n "$table" ] && sqlite3_clean_table "$db" "$table"
+    done
+}
+
+sqlite3_clean_panel_dbs() {
+
+    local db
+    local total=0
+    local tmp_db_list="/tmp/.bt_panel_db_candidates.$$"
+
+    if ! command -v sqlite3 >/dev/null 2>&1; then
+        echo "  未检测到 sqlite3，跳过数据库清理。"
+        return
+    fi
+
+    sqlite3_collect_panel_dbs > "$tmp_db_list"
+
+    if [ ! -s "$tmp_db_list" ]; then
+        # 兜底处理
+        for db in "${PANEL_ALT_DBS[@]}"; do
+            [ -f "$db" ] && echo "$db" >> "$tmp_db_list"
+        done
+    fi
+
+    while IFS= read -r db; do
+        [ -f "$db" ] || continue
+
+        sqlite3_clean_panel_log_tables "$db"
+        sqlite3_clean_matching_tables "$db"
+
+        if [ "$CLEAN_PANEL_DB_DEEP_SCAN" = "1" ]; then
+            sqlite3_clean_matching_tables_deep "$db"
+        fi
+
+        sqlite3 "$db" "VACUUM;" 2>/dev/null || true
+        sqlite3 "$db" "PRAGMA shrink_memory;" 2>/dev/null || true
+
+        total=$((total + 1))
+    done < "$tmp_db_list"
+
+    rm -f "$tmp_db_list"
+
+    if [ "$total" -gt 0 ] && [ "$VERBOSE" = "1" ]; then
+        echo "  已处理 ${total} 个数据库文件。"
+    fi
 }
 
 section() {
@@ -216,6 +411,7 @@ if [ -d "$WWW_LOGS" ]; then
         -type f \
         \( \
             -name "*.log" \
+            -o -name "*.log.*" \
             -o -name "*access*" \
             -o -name "*error*" \
             -o -name "*.txt" \
@@ -241,6 +437,18 @@ if [ -d "$WWW_LOGS" ]; then
             -o -name "*.bak" \
             -o -name "*.tmp" \
         \) \
+        -print0 2>/dev/null
+    )
+
+    #
+    # 兜底清理：清空 /www/wwwlogs 下仍有内容的其他日志文件
+    #
+    while IFS= read -r -d '' file; do
+        truncate_file "$file"
+    done < <(
+        find "$WWW_LOGS" \
+        -type f \
+        -size +0c \
         -print0 2>/dev/null
     )
 
@@ -296,15 +504,41 @@ if [ -d "$PANEL_LOGS" ]; then
     # 不删除目录本身。
     #
 
+    # 清理面板日志目录下所有文本日志（包含 request、token、task 等子目录）
     while IFS= read -r -d '' file; do
         truncate_file "$file"
     done < <(
         find "$PANEL_LOGS" \
-        -maxdepth 1 \
         -type f \
         ! -name "*.db" \
         ! -name "*.sqlite" \
         ! -name "*.sqlite3" \
+        -print0 2>/dev/null
+    )
+
+    #
+    # 兜底清理：清空面板日志目录下仍有数据的文件（避免 miss 条件漏掉）
+    #
+    while IFS= read -r -d '' file; do
+        truncate_file "$file"
+    done < <(
+        find "$PANEL_LOGS" \
+        -type f \
+        -size +0c \
+        -print0 2>/dev/null
+    )
+
+    # 额外清理：面板目录下按命名特征匹配的文本日志文件
+    while IFS= read -r -d '' file; do
+        truncate_file "$file"
+    done < <(
+        find "$PANEL_ROOT" \
+        -type f \
+        -regextype posix-extended \
+        \( \
+            -regex '.*/(.*(login|request|operate|operation|audit|event|security|token|access|error|task|trace|record|history).*)\.(log|txt|out|json|tmp)$' \
+            -o -regex '.*/(.*(login|request|operate|operation|audit|event|security|token|access|error|task|trace|record|history).*)\.(log\.[0-9]+|log-[0-9]+|log_[0-9]+)$' \
+        \) \
         -print0 2>/dev/null
     )
 
@@ -321,30 +555,6 @@ if [ -d "$PANEL_LOGS" ]; then
             -type f \
             -print0 2>/dev/null
         )
-
-        #
-        # 清理历史归档文件（有些文件以数字或时间戳命名）
-        #
-        while IFS= read -r -d '' file; do
-            delete_file "$file"
-        done < <(
-            find "$PANEL_REQUEST_LOGS" \
-            -type f \
-            \( \
-                -name "*.gz" \
-                -o -name "*.zip" \
-                -o -name "*.log.[0-9]*" \
-                -o -name "*.log-*" \
-                -o -name "*.bak" \
-            \) \
-            -print0 2>/dev/null
-        )
-
-        find "$PANEL_REQUEST_LOGS" \
-            -mindepth 1 \
-            -type d \
-            -empty \
-            -delete 2>/dev/null || true
     fi
 
     #
@@ -352,18 +562,7 @@ if [ -d "$PANEL_LOGS" ]; then
     # 默认按 CLEAN_PANEL_DB_LOGS=1 清理，若需保留可改为 0。
     #
     if [ "$CLEAN_PANEL_DB_LOGS" = "1" ]; then
-        if command -v sqlite3 >/dev/null 2>&1; then
-            if [ -f "$PANEL_DB" ]; then
-                sqlite3_clean_matching_tables "$PANEL_DB"
-                for table in logs log login login_log login_logs op_log operation_log request_logs; do
-                    sqlite3_clean_table "$PANEL_DB" "$table"
-                done
-            else
-                echo "  未发现 $PANEL_DB"
-            fi
-        else
-            echo "  未检测到 sqlite3，跳过数据库日志清理。"
-        fi
+        sqlite3_clean_panel_dbs
     else
         if [ "$VERBOSE" = "1" ]; then
             echo "  已关闭数据库日志清理。"
@@ -561,7 +760,7 @@ fi
 
 sync 2>/dev/null || true
 
-if [ "$STOP_PANEL_DURING_CLEAN" = "1" ]; then
+if [ "$STOP_PANEL_DURING_CLEAN" = "1" ] && [ "$KEEP_PANEL_STOPPED" != "1" ]; then
     toggle_panel_service start
 fi
 
