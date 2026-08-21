@@ -38,6 +38,7 @@ CLEAN_PANEL_DB_LOGS="${CLEAN_PANEL_DB_LOGS:-1}"
 CLEAN_PANEL_DB_DEEP_SCAN="${CLEAN_PANEL_DB_DEEP_SCAN:-0}"
 STOP_PANEL_DURING_CLEAN="${STOP_PANEL_DURING_CLEAN:-0}"
 KEEP_PANEL_STOPPED="${KEEP_PANEL_STOPPED:-0}"
+POST_CHECK="${POST_CHECK:-0}"
 VERBOSE="${VERBOSE:-0}"
 PANEL_ALT_DBS=(
     "/www/server/panel/data/default.db"
@@ -77,6 +78,10 @@ KNOWN_PANEL_LOG_TABLES=(
     "access_logs"
     "session_log"
     "session_logs"
+    "task"
+    "tasks"
+    "task_log"
+    "task_logs"
 )
 
 TOTAL_FILES=0
@@ -88,6 +93,7 @@ TOTAL_FILES=0
 #   --keep-db-logs      不清理 default.db 中日志表
 #   --clean-db-logs     开启 default.db 日志表清理（默认）
 #   --deep-db-scan      扫描全部面板数据库日志表（更彻底）
+#   --post-check        清理完成后打印剩余日志表行数（用于核验）
 #   --verbose           打印清理明细
 #   --help              显示帮助
 # ============================================================
@@ -109,15 +115,19 @@ while [ $# -gt 0 ]; do
         --deep-db-scan)
             CLEAN_PANEL_DB_DEEP_SCAN=1
             ;;
+        --post-check)
+            POST_CHECK=1
+            ;;
         --verbose)
             VERBOSE=1
             ;;
         --help|-h)
-            echo "Usage: bash bt-clean.sh [--stop-panel] [--keep-panel-stopped] [--clean-db-logs|--keep-db-logs] [--deep-db-scan] [--verbose]"
+            echo "Usage: bash bt-clean.sh [--stop-panel] [--keep-panel-stopped] [--clean-db-logs|--keep-db-logs] [--deep-db-scan] [--post-check] [--verbose]"
             echo "       --stop-panel: 清理期间暂停BT面板服务，清完后再启动（推荐交付场景）"
             echo "       --keep-panel-stopped: 清理后保持BT面板停止"
             echo "       --clean-db-logs: 清理面板常见日志库（默认）"
             echo "       --deep-db-scan: 扫描面板数据库目录，清理更多日志表"
+            echo "       --post-check: 清理后检查面板日志数据库中残留行数"
             echo "       --keep-db-logs: 不清理面板日志数据库表"
             echo "       示例：curl -fsSL https://aliao.ai/bt-clean.sh | bash -s -- --stop-panel --keep-panel-stopped --deep-db-scan --clean-db-logs"
             exit 0
@@ -797,3 +807,30 @@ echo "============================================================"
 echo " 宝塔日志清理完成"
 echo "============================================================"
 echo
+
+if [ "$POST_CHECK" = "1" ] && [ "$CLEAN_PANEL_DB_LOGS" = "1" ]; then
+    echo "数据库残留核验（>0 行）："
+    sqlite3_collect_panel_dbs | while IFS= read -r db; do
+        sqlite3 "$db" "SELECT name FROM sqlite_master WHERE type='table' AND (
+            name LIKE '%log%' OR
+            name LIKE '%login%' OR
+            name LIKE '%history%' OR
+            name LIKE '%operate%' OR
+            name LIKE '%operation%' OR
+            name LIKE '%event%' OR
+            name LIKE '%request%' OR
+            name LIKE '%audit%' OR
+            name LIKE '%task%' OR
+            name LIKE '%session%' OR
+            name LIKE '%token%' OR
+            name LIKE '%action%'
+        );" 2>/dev/null | while IFS= read -r table; do
+            [ -z "$table" ] && continue
+            cnt=$(sqlite3 "$db" "SELECT COUNT(1) FROM \"$table\";" 2>/dev/null || echo 0)
+            if [ "${cnt:-0}" -gt 0 ]; then
+                printf "  %s => %s: %s\n" "$db" "$table" "$cnt"
+            fi
+        done
+    done
+    echo
+fi
