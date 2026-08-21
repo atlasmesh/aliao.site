@@ -28,6 +28,7 @@ PANEL_REQUEST_LOGS="$PANEL_LOGS/request"
 PANEL_DB="/www/server/panel/data/default.db"
 CRON_LOGS="/www/server/cron"
 CLEAN_PANEL_DB_LOGS="${CLEAN_PANEL_DB_LOGS:-1}"
+STOP_PANEL_DURING_CLEAN="${STOP_PANEL_DURING_CLEAN:-0}"
 VERBOSE="${VERBOSE:-0}"
 
 TOTAL_FILES=0
@@ -97,6 +98,17 @@ delete_file() {
     TOTAL_FILES=$((TOTAL_FILES + 1))
 }
 
+toggle_panel_service() {
+
+    local action="$1"
+
+    if command -v systemctl >/dev/null 2>&1; then
+        systemctl "$action" bt >/dev/null 2>&1 || systemctl "$action" btpanel >/dev/null 2>&1 || true
+    elif [ -x /etc/init.d/bt ]; then
+        /etc/init.d/bt "$action" >/dev/null 2>&1 || true
+    fi
+}
+
 sqlite3_has_table() {
 
     local db="$1"
@@ -124,12 +136,41 @@ sqlite3_clean_table() {
     fi
 }
 
+sqlite3_clean_matching_tables() {
+
+    local db="$1"
+    local table
+
+    [ -f "$db" ] || return 0
+
+    sqlite3 "$db" "SELECT name FROM sqlite_master WHERE type='table' AND (
+        name LIKE '%log%' OR
+        name LIKE '%login%' OR
+        name LIKE '%history%' OR
+        name LIKE '%operate%' OR
+        name LIKE '%operation%' OR
+        name LIKE '%event%' OR
+        name LIKE '%request%' OR
+        name LIKE '%audit%'
+    );" 2>/dev/null | while IFS= read -r table; do
+        [ -n "$table" ] && sqlite3_clean_table "$db" "$table"
+    done
+}
+
 section() {
     echo
     echo "------------------------------------------------------------"
     echo "$1"
     echo "------------------------------------------------------------"
 }
+
+# ============================================================
+# 0. 面板服务停启（可选）
+# ============================================================
+
+if [ "$STOP_PANEL_DURING_CLEAN" = "1" ]; then
+    toggle_panel_service stop
+fi
 
 # ============================================================
 # 显示清理前磁盘空间
@@ -172,12 +213,13 @@ if [ -d "$WWW_LOGS" ]; then
         truncate_file "$file"
     done < <(
         find "$WWW_LOGS" \
-        -maxdepth 1 \
         -type f \
         \( \
             -name "*.log" \
             -o -name "*access*" \
             -o -name "*error*" \
+            -o -name "*.txt" \
+            -o -name "*.out" \
         \) \
         -print0 2>/dev/null
     )
@@ -189,7 +231,6 @@ if [ -d "$WWW_LOGS" ]; then
         delete_file "$file"
     done < <(
         find "$WWW_LOGS" \
-        -maxdepth 1 \
         -type f \
         \( \
             -name "*.gz" \
@@ -198,6 +239,7 @@ if [ -d "$WWW_LOGS" ]; then
             -o -name "*.log-*" \
             -o -name "*.log_*" \
             -o -name "*.bak" \
+            -o -name "*.tmp" \
         \) \
         -print0 2>/dev/null
     )
@@ -312,6 +354,7 @@ if [ -d "$PANEL_LOGS" ]; then
     if [ "$CLEAN_PANEL_DB_LOGS" = "1" ]; then
         if command -v sqlite3 >/dev/null 2>&1; then
             if [ -f "$PANEL_DB" ]; then
+                sqlite3_clean_matching_tables "$PANEL_DB"
                 for table in logs log login login_log login_logs op_log operation_log request_logs; do
                     sqlite3_clean_table "$PANEL_DB" "$table"
                 done
@@ -386,12 +429,13 @@ for logdir in "${WEB_LOG_DIRS[@]}"; do
         truncate_file "$file"
     done < <(
         find "$logdir" \
-        -maxdepth 1 \
         -type f \
         \( \
             -name "*.log" \
             -o -name "*error*" \
             -o -name "*access*" \
+            -o -name "*.txt" \
+            -o -name "*.out" \
         \) \
         -print0 2>/dev/null
     )
@@ -400,12 +444,14 @@ for logdir in "${WEB_LOG_DIRS[@]}"; do
         delete_file "$file"
     done < <(
         find "$logdir" \
-        -maxdepth 1 \
         -type f \
         \( \
             -name "*.gz" \
             -o -name "*.log.[0-9]*" \
             -o -name "*.log-*" \
+            -o -name "*.log_*" \
+            -o -name "*.zip" \
+            -o -name "*.bak" \
         \) \
         -print0 2>/dev/null
     )
@@ -514,6 +560,10 @@ fi
 # ============================================================
 
 sync 2>/dev/null || true
+
+if [ "$STOP_PANEL_DURING_CLEAN" = "1" ]; then
+    toggle_panel_service start
+fi
 
 
 # ============================================================
