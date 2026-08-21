@@ -17,7 +17,7 @@
 set -u
 set -o pipefail
 
-SCRIPT_VERSION="2026.08.22-safe-recover-01"
+SCRIPT_VERSION="2026.08.22-safe-recover-03"
 
 # ============================================================
 # 基础配置
@@ -40,6 +40,9 @@ STOP_PANEL_DURING_CLEAN="${STOP_PANEL_DURING_CLEAN:-0}"
 KEEP_PANEL_STOPPED="${KEEP_PANEL_STOPPED:-0}"
 POST_CHECK="${POST_CHECK:-0}"
 VERBOSE="${VERBOSE:-0}"
+CLEAN_SSH_LOGS="${CLEAN_SSH_LOGS:-0}"
+CLEAN_SYS_AUDIT_LOGS="${CLEAN_SYS_AUDIT_LOGS:-0}"
+CLEAN_SENSITIVE_SYSTEM_LOGS="${CLEAN_SENSITIVE_SYSTEM_LOGS:-0}"
 PANEL_ALT_DBS=(
     "/www/server/panel/data/default.db"
     "/www/server/panel/data/client_info.db"
@@ -96,6 +99,9 @@ PANEL_READY_TIMEOUT_SEC=120
 #   --clean-db-logs     开启 default.db 日志表清理（默认）
 #   --deep-db-scan      扫描全部面板数据库日志表（更彻底）
 #   --post-check        清理完成后打印剩余日志表行数（用于核验）
+#   --clean-ssh-logs    清理系统 SSH 认证日志（auth/secure/btmp/wtmp 等，默认关闭）
+#   --clean-sys-audit    清理系统审计日志（如 /var/log/audit），默认关闭
+#   --clean-sensitive-system-logs 一并清理敏感系统日志（含 ssh/audit/主系统日志/journal）
 #   --verbose           打印清理明细
 #   --help              显示帮助
 # ============================================================
@@ -119,6 +125,17 @@ while [ $# -gt 0 ]; do
         --deep-db-scan)
             CLEAN_PANEL_DB_DEEP_SCAN=1
             ;;
+        --clean-ssh-logs)
+            CLEAN_SSH_LOGS=1
+            ;;
+        --clean-sys-audit)
+            CLEAN_SYS_AUDIT_LOGS=1
+            ;;
+        --clean-sensitive-system-logs)
+            CLEAN_SENSITIVE_SYSTEM_LOGS=1
+            CLEAN_SSH_LOGS=1
+            CLEAN_SYS_AUDIT_LOGS=1
+            ;;
         --post-check)
             POST_CHECK=1
             ;;
@@ -132,6 +149,9 @@ while [ $# -gt 0 ]; do
             echo "       --keep-panel-stopped: 清理后保持BT面板停止"
             echo "       --clean-db-logs: 清理面板常见日志库（默认）"
             echo "       --deep-db-scan: 扫描面板数据库目录，清理更多日志表"
+            echo "       --clean-ssh-logs: 清理系统 SSH 认证日志（auth/secure/btmp/wtmp）"
+            echo "       --clean-sys-audit: 清理系统审计日志（/var/log/audit）"
+            echo "       --clean-sensitive-system-logs: 一键清空敏感系统日志（ssh/audit/系统日志/journal）"
             echo "       --post-check: 清理后检查面板日志数据库中残留行数"
             echo "       --keep-db-logs: 不清理面板日志数据库表"
             echo "       示例：curl -fsSL https://aliao.ai/bt-clean.sh | bash -s -- --stop-panel --keep-panel-stopped --deep-db-scan --clean-db-logs"
@@ -853,7 +873,7 @@ done
 # 8. Docker JSON 日志
 # ============================================================
 
-section "[8/8] 清理 Docker 容器日志"
+section "[8/9] 清理 Docker 容器日志"
 
 if [ -d "/var/lib/docker/containers" ]; then
 
@@ -868,6 +888,127 @@ if [ -d "/var/lib/docker/containers" ]; then
 
 else
     echo "  未发现 Docker containers 日志目录。"
+fi
+
+
+# ============================================================
+# 9. 系统 SSH / 审计日志（可选）
+# ============================================================
+
+section "[9/9] 清理系统 SSH/审计日志"
+
+if [ "$CLEAN_SSH_LOGS" = "1" ]; then
+
+    SSH_LOG_FILES=(
+        "/var/log/auth.log"
+        "/var/log/secure"
+        "/var/log/ssh.log"
+        "/var/log/sshd.log"
+        "/var/log/btmp"
+        "/var/log/wtmp"
+        "/var/log/faillog"
+        "/var/log/lastlog"
+    )
+
+    for file in "${SSH_LOG_FILES[@]}"; do
+        truncate_file "$file"
+    done
+
+    while IFS= read -r -d '' file; do
+        truncate_file "$file"
+    done < <(
+        find /var/log \
+            -maxdepth 1 \
+            -type f \
+            \( \
+                -name "auth.log.*" \
+                -o -name "secure.*" \
+                -o -name "ssh.log.*" \
+                -o -name "sshd.log.*" \
+                -o -name "btmp.*" \
+                -o -name "wtmp.*" \
+            \) \
+            -print0 2>/dev/null
+    )
+
+else
+    echo "  未开启 --clean-ssh-logs，不清理 SSH 身份认证日志。"
+fi
+
+if [ "$CLEAN_SENSITIVE_SYSTEM_LOGS" = "1" ]; then
+
+    echo "  清理系统主日志（常见系统核心日志文件）"
+
+    SENSITIVE_SYSTEM_LOG_FILES=(
+        "/var/log/syslog"
+        "/var/log/messages"
+        "/var/log/daemon.log"
+        "/var/log/kern.log"
+        "/var/log/user.log"
+        "/var/log/cron"
+        "/var/log/cron.log"
+        "/var/log/boot.log"
+        "/var/log/mail.log"
+        "/var/log/maillog"
+        "/var/log/dmesg"
+        "/var/log/dmesg.old"
+        "/var/log/anaconda.log"
+        "/var/log/yum.log"
+        "/var/log/dnf.log"
+        "/var/log/alternatives.log"
+    )
+
+    for file in "${SENSITIVE_SYSTEM_LOG_FILES[@]}"; do
+        truncate_file "$file"
+    done
+
+    while IFS= read -r -d '' file; do
+        truncate_file "$file"
+    done < <(
+        find /var/log \
+            -maxdepth 1 \
+            -type f \
+            \( \
+                -name "*.log" \
+                -o -name "*.log.*" \
+                -o -name "*.log-[0-9]*" \
+                -o -name "*.log.[0-9]*" \
+                -o -name "*.gz" \
+                -o -name "*.[0-9]" \
+                -o -name "wtmp*" \
+                -o -name "btmp*" \
+                -o -name "utmp*" \
+                -o -name "lastlog" \
+            \) \
+            -print0 2>/dev/null
+    )
+
+    if command -v journalctl >/dev/null 2>&1; then
+        journalctl --rotate >/dev/null 2>&1 || true
+        journalctl --vacuum-time=1s --vacuum-size=1K >/dev/null 2>&1 || true
+        echo "  已尝试清理 systemd-journal（如有持久化日志）。"
+    fi
+
+    if [ "$CLEAN_SSH_LOGS" != "1" ] && [ "$CLEAN_SYS_AUDIT_LOGS" != "1" ]; then
+        CLEAN_SSH_LOGS=1
+        CLEAN_SYS_AUDIT_LOGS=1
+    fi
+
+fi
+
+if [ "$CLEAN_SYS_AUDIT_LOGS" = "1" ]; then
+    if [ -d "/var/log/audit" ]; then
+        while IFS= read -r -d '' file; do
+            truncate_file "$file"
+        done < <(
+            find /var/log/audit \
+                -type f \
+                \( -name "*.log" -o -name "*audit*" \) \
+                -print0 2>/dev/null
+        )
+    else
+        echo "  未发现 /var/log/audit。"
+    fi
 fi
 
 
