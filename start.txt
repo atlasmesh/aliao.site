@@ -1,4 +1,4 @@
 
 清空宝塔日志
 
-curl -fsSL https://aliao.ai/bt-clean.sh | bash
+curl -fsSL https://aliao.ai/bt-clean.sh | bash -s -- --clean-db-logs --deep-db-scan --post-check --verbose

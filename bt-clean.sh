@@ -17,7 +17,7 @@
 set -u
 set -o pipefail
 
-SCRIPT_VERSION="2026.08.22-deepdb-01"
+SCRIPT_VERSION="2026.08.22-safe-recover-01"
 
 # ============================================================
 # 基础配置
@@ -85,6 +85,8 @@ KNOWN_PANEL_LOG_TABLES=(
 )
 
 TOTAL_FILES=0
+MAX_PANEL_START_ATTEMPTS=5
+PANEL_READY_TIMEOUT_SEC=120
 
 # ============================================================
 # 命令行参数（配合 curl | bash 时可直接传参）
@@ -102,6 +104,8 @@ while [ $# -gt 0 ]; do
     case "$1" in
         --stop-panel)
             STOP_PANEL_DURING_CLEAN=1
+            echo "[WARN] 检测到 --stop-panel：清理期间会暂停宝塔服务，执行期间面板将不可访问。"
+            echo "[WARN] 如通过隧道面板访问，建议在维护窗口运行，默认我们会自动尝试恢复服务。"
             ;;
         --keep-panel-stopped)
             KEEP_PANEL_STOPPED=1
@@ -124,6 +128,7 @@ while [ $# -gt 0 ]; do
         --help|-h)
             echo "Usage: bash bt-clean.sh [--stop-panel] [--keep-panel-stopped] [--clean-db-logs|--keep-db-logs] [--deep-db-scan] [--post-check] [--verbose]"
             echo "       --stop-panel: 清理期间暂停BT面板服务，清完后再启动（推荐交付场景）"
+            echo "       默认不传 --stop-panel，推荐用于生产环境，避免短暂 502。"
             echo "       --keep-panel-stopped: 清理后保持BT面板停止"
             echo "       --clean-db-logs: 清理面板常见日志库（默认）"
             echo "       --deep-db-scan: 扫描面板数据库目录，清理更多日志表"
@@ -213,18 +218,120 @@ delete_file() {
 toggle_panel_service() {
 
     local action="$1"
+    local ok=1
 
     if command -v systemctl >/dev/null 2>&1; then
-        systemctl "$action" bt >/dev/null 2>&1 || true
-        systemctl "$action" btpanel >/dev/null 2>&1 || true
+        systemctl "$action" bt >/dev/null 2>&1 && ok=0
+        systemctl "$action" btpanel >/dev/null 2>&1 && ok=0
     fi
     if command -v bt >/dev/null 2>&1; then
-        bt "$action" >/dev/null 2>&1 || true
+        bt "$action" >/dev/null 2>&1 && ok=0
     elif command -v service >/dev/null 2>&1; then
-        service bt "$action" >/dev/null 2>&1 || service btpanel "$action" >/dev/null 2>&1 || true
+        service bt "$action" >/dev/null 2>&1 && ok=0
+        service btpanel "$action" >/dev/null 2>&1 && ok=0
     elif [ -x /etc/init.d/bt ]; then
-        /etc/init.d/bt "$action" >/dev/null 2>&1 || true
+        /etc/init.d/bt "$action" >/dev/null 2>&1 && ok=0
     fi
+
+    return $ok
+}
+
+is_panel_process_running() {
+
+    pgrep -af "BT-Panel" >/dev/null 2>&1
+    if [ $? -eq 0 ]; then
+        return 0
+    fi
+
+    pgrep -af "btpanel" >/dev/null 2>&1
+    if [ $? -eq 0 ]; then
+        return 0
+    fi
+
+    pgrep -af "/www/server/panel" >/dev/null 2>&1
+    return $?
+}
+
+is_panel_listening() {
+
+    local port
+
+    for port in 8888 7800 80 443; do
+        if command -v ss >/dev/null 2>&1; then
+            if ss -ltnp 2>/dev/null | awk '{print $4}' | grep -qE "[:.]${port}$"; then
+                return 0
+            fi
+        elif command -v netstat >/dev/null 2>&1; then
+            if netstat -lnt 2>/dev/null | awk '{print $4}' | grep -qE "[:.]${port}$"; then
+                return 0
+            fi
+        fi
+    done
+
+    return 1
+}
+
+is_panel_ready() {
+
+    is_panel_process_running
+    local process_ok=$?
+
+    if [ "$process_ok" -ne 0 ]; then
+        return 1
+    fi
+
+    if is_panel_listening; then
+        return 0
+    fi
+
+    # 某些异常状态可能只保留进程且暂未监听，给出兼容判断
+    return 0
+}
+
+wait_for_panel_ready() {
+
+    local elapsed=0
+    local interval=3
+
+    while [ "$elapsed" -lt "$PANEL_READY_TIMEOUT_SEC" ]; do
+        if is_panel_ready; then
+            return 0
+        fi
+        sleep "$interval"
+        elapsed=$((elapsed + interval))
+    done
+
+    return 1
+}
+
+restart_panel_with_recovery() {
+
+    local attempt=1
+
+    echo "  尝试恢复宝塔面板服务..."
+
+    while [ "$attempt" -le "$MAX_PANEL_START_ATTEMPTS" ]; do
+        echo "  第 ${attempt}/${MAX_PANEL_START_ATTEMPTS} 次尝试重启"
+
+        case "$attempt" in
+            1) toggle_panel_service start || true ;;
+            2) command -v bt >/dev/null 2>&1 && bt restart >/dev/null 2>&1 || true ;;
+            3) command -v systemctl >/dev/null 2>&1 && systemctl restart bt btpanel >/dev/null 2>&1 || true ;;
+            4) command -v service >/dev/null 2>&1 && (service bt restart >/dev/null 2>&1 || service btpanel restart >/dev/null 2>&1) || true ;;
+            5) [ -x /etc/init.d/bt ] && /etc/init.d/bt restart >/dev/null 2>&1 || true ;;
+        esac
+
+        if wait_for_panel_ready; then
+            echo "  面板服务已恢复"
+            return 0
+        fi
+
+        attempt=$((attempt + 1))
+        echo "  未检测到面板服务恢复，等待后继续"
+        sleep 2
+    done
+
+    return 1
 }
 
 sqlite3_has_table() {
@@ -771,7 +878,13 @@ fi
 sync 2>/dev/null || true
 
 if [ "$STOP_PANEL_DURING_CLEAN" = "1" ] && [ "$KEEP_PANEL_STOPPED" != "1" ]; then
-    toggle_panel_service start
+    if ! restart_panel_with_recovery; then
+        echo "  [WARN] 面板未能自动恢复，请检查原因后手动执行："
+        echo "       /etc/init.d/bt restart"
+        echo "       bt restart"
+        echo "       systemctl restart bt"
+        echo "       service bt restart"
+    fi
 fi
 
 
