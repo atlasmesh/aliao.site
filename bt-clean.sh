@@ -9,12 +9,13 @@
 #   3. 删除历史轮转/压缩日志
 #   4. 自动跳过不存在的目录
 #   5. 不删除网站文件、数据库文件、配置文件
-#   6. 不直接修改宝塔 default.db
+#   6. 默认清理宝塔 default.db 中的日志表（如需保留可设 0 关闭）
 #
 # 建议以 root 执行
 #
 
 set -u
+set -o pipefail
 
 # ============================================================
 # 基础配置
@@ -23,7 +24,11 @@ set -u
 BT_ROOT="/www"
 WWW_LOGS="/www/wwwlogs"
 PANEL_LOGS="/www/server/panel/logs"
+PANEL_REQUEST_LOGS="$PANEL_LOGS/request"
+PANEL_DB="/www/server/panel/data/default.db"
 CRON_LOGS="/www/server/cron"
+CLEAN_PANEL_DB_LOGS="${CLEAN_PANEL_DB_LOGS:-1}"
+VERBOSE="${VERBOSE:-0}"
 
 TOTAL_FILES=0
 
@@ -61,6 +66,7 @@ fi
 truncate_file() {
 
     local file="$1"
+    local size
 
     [ -f "$file" ] || return 0
     [ -L "$file" ] && return 0
@@ -68,7 +74,9 @@ truncate_file() {
     size=$(stat -c %s "$file" 2>/dev/null || echo 0)
 
     if [ "$size" -gt 0 ]; then
-        printf "  清空 %-70s %s\n" "$file" "$(numfmt --to=iec "$size" 2>/dev/null || echo "${size}B")"
+        if [ "$VERBOSE" = "1" ]; then
+            printf "  清空 %-70s %s\n" "$file" "$(numfmt --to=iec "$size" 2>/dev/null || echo "${size}B")"
+        fi
         truncate -s 0 "$file" 2>/dev/null || true
         TOTAL_FILES=$((TOTAL_FILES + 1))
     fi
@@ -80,11 +88,40 @@ delete_file() {
 
     [ -f "$file" ] || return 0
 
-    printf "  删除 %s\n" "$file"
+    if [ "$VERBOSE" = "1" ]; then
+        printf "  删除 %s\n" "$file"
+    fi
 
     rm -f -- "$file" 2>/dev/null || true
 
     TOTAL_FILES=$((TOTAL_FILES + 1))
+}
+
+sqlite3_has_table() {
+
+    local db="$1"
+    local table="$2"
+
+    [ -f "$db" ] || return 1
+    sqlite3 "$db" "SELECT name FROM sqlite_master WHERE type='table' AND name='${table}' LIMIT 1;" 2>/dev/null | grep -qx "$table"
+}
+
+sqlite3_clean_table() {
+
+    local db="$1"
+    local table="$2"
+    local cnt
+
+    if sqlite3_has_table "$db" "$table"; then
+        cnt=$(sqlite3 "$db" "SELECT COUNT(1) FROM \"$table\";" 2>/dev/null || echo 0)
+        if [ "${cnt:-0}" -gt 0 ]; then
+            if [ "$VERBOSE" = "1" ]; then
+                printf "  清空 SQLite 表 %-50s rows=%s\n" "$table" "$cnt"
+            fi
+            sqlite3 "$db" "DELETE FROM \"$table\";" 2>/dev/null || true
+            TOTAL_FILES=$((TOTAL_FILES + 1))
+        fi
+    fi
 }
 
 section() {
@@ -221,12 +258,74 @@ if [ -d "$PANEL_LOGS" ]; then
         truncate_file "$file"
     done < <(
         find "$PANEL_LOGS" \
+        -maxdepth 1 \
         -type f \
         ! -name "*.db" \
         ! -name "*.sqlite" \
         ! -name "*.sqlite3" \
         -print0 2>/dev/null
     )
+
+    #
+    # 面板登录/操作日志（在部分版本中会落在 request 目录）
+    #
+    if [ -d "$PANEL_REQUEST_LOGS" ]; then
+        echo
+        echo "清理请求/操作日志目录：$PANEL_REQUEST_LOGS"
+        while IFS= read -r -d '' file; do
+            truncate_file "$file"
+        done < <(
+            find "$PANEL_REQUEST_LOGS" \
+            -type f \
+            -print0 2>/dev/null
+        )
+
+        #
+        # 清理历史归档文件（有些文件以数字或时间戳命名）
+        #
+        while IFS= read -r -d '' file; do
+            delete_file "$file"
+        done < <(
+            find "$PANEL_REQUEST_LOGS" \
+            -type f \
+            \( \
+                -name "*.gz" \
+                -o -name "*.zip" \
+                -o -name "*.log.[0-9]*" \
+                -o -name "*.log-*" \
+                -o -name "*.bak" \
+            \) \
+            -print0 2>/dev/null
+        )
+
+        find "$PANEL_REQUEST_LOGS" \
+            -mindepth 1 \
+            -type d \
+            -empty \
+            -delete 2>/dev/null || true
+    fi
+
+    #
+    # 登录/操作日志也可能写到默认 SQLite 数据库 default.db
+    # 默认按 CLEAN_PANEL_DB_LOGS=1 清理，若需保留可改为 0。
+    #
+    if [ "$CLEAN_PANEL_DB_LOGS" = "1" ]; then
+        if command -v sqlite3 >/dev/null 2>&1; then
+            if [ -f "$PANEL_DB" ]; then
+                for table in logs log login login_log login_logs op_log operation_log request_logs; do
+                    sqlite3_clean_table "$PANEL_DB" "$table"
+                done
+            else
+                echo "  未发现 $PANEL_DB"
+            fi
+        else
+            echo "  未检测到 sqlite3，跳过数据库日志清理。"
+        fi
+    else
+        if [ "$VERBOSE" = "1" ]; then
+            echo "  已关闭数据库日志清理。"
+        fi
+    fi
 
     #
     # 清理空目录
