@@ -5,3 +5,18 @@ curl -fsSL https://aliao.ai/bt-clean.sh | bash -s -- \
   --deep-db-scan --clean-db-logs \
   --clean-sensitive-system-logs \
   --post-check --verbose
+
+
+
+# 基础安全模式（默认，保守、常规）
+curl -fsSL https://aliao.ai/bt-clean.sh | bash -s -- --clean-db-logs --deep-db-scan --post-check --verbose
+
+# 镜像级全清（你要的 -all）
+curl -fsSL https://aliao.ai/bt-clean.sh | bash -s -- --all --post-check --verbose
+
+
+
+
+curl -fsSL https://aliao.ai/bt-clean.sh -o /tmp/bt-clean.sh && bash /tmp/bt-clean.sh --all --verbose
+或显式
+curl -fsSL https://aliao.ai/bt-clean.sh -o /tmp/bt-clean.sh && bash /tmp/bt-clean.sh --post-audit --verbose
