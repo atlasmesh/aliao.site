@@ -237,6 +237,7 @@ body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enter
 .compare-breadcrumbs {
   position: relative;
   z-index: 2;
+  padding: 18px 0 0;
   border-bottom: 1px solid var(--sub-dark-line);
   background: var(--sub-black);
   color: #797982;
@@ -244,6 +245,18 @@ body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enter
 
 .compare-breadcrumbs a { color: #b0b0b8; text-decoration: none; }
 .compare-breadcrumbs a:hover { color: white; }
+
+.breadcrumb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--sub-dark-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.card-link { margin-top: 14px; }
 
 .subtabs-section,
 .hero-quicknav-wrap {
@@ -804,9 +817,78 @@ body.error-v2 .error-desc { color: var(--sub-dark-muted); font-size: 16px; }
   body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .nav-actions { display: none; }
 
   body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .nav-toggle { display: flex; }
+
+  body.nav-open:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .header {
+    z-index: 350;
+  }
+
+  body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .nav.open {
+    width: min(320px, 86vw);
+    height: 100dvh;
+    position: fixed;
+    inset: 0 0 0 auto;
+    z-index: 340;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 84px 18px 24px;
+    border-left: 1px solid var(--sub-dark-line);
+    background: rgba(13, 13, 16, .98);
+    box-shadow: -30px 0 80px rgba(0, 0, 0, .38);
+    color: white;
+    overflow-y: auto;
+    transform: none;
+  }
+
+  body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .nav.open a {
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    border-radius: 10px;
+    color: #b8b8c0;
+    font-size: 15px;
+  }
+
+  body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .nav.open a:hover,
+  body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .nav.open a[aria-current="page"] {
+    background: rgba(255, 255, 255, .07);
+    color: white;
+  }
+
+  body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .nav-close {
+    width: 42px;
+    height: 42px;
+    position: absolute;
+    top: 17px;
+    right: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    border: 1px solid var(--sub-dark-line);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, .055);
+  }
+
+  body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .nav-close span {
+    background: white;
+  }
+
+  body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .nav-mask {
+    z-index: 330;
+    background: rgba(4, 4, 7, .66);
+    backdrop-filter: blur(3px);
+  }
 }
 
 @media (max-width: 680px) {
+  body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
   body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .container {
     width: min(100% - 32px, 1240px);
   }
