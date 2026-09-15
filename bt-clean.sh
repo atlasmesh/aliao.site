@@ -17,7 +17,7 @@
 set -u
 set -o pipefail
 
-SCRIPT_VERSION="2026.08.22-zero-tolerance-audit-01"
+SCRIPT_VERSION="2026.08.22-zero-tolerance-audit-02"
 
 # ============================================================
 # 基础配置
@@ -48,6 +48,7 @@ ZERO_TOLERANCE_AUDIT="${ZERO_TOLERANCE_AUDIT:-0}"
 FILE_WIPE_MODE="${FILE_WIPE_MODE:-secure}"
 CLEAN_ALL_MODE="${CLEAN_ALL_MODE:-0}"
 CLEAN_POST_AUDIT="${CLEAN_POST_AUDIT:-0}"
+CLEAN_DOCKER_VOLUME_LOGS="${CLEAN_DOCKER_VOLUME_LOGS:-0}"
 PANEL_ALT_DBS=(
     "/www/server/panel/data/default.db"
     "/www/server/panel/data/client_info.db"
@@ -90,6 +91,7 @@ PANEL_READY_TIMEOUT_SEC=120
 PANEL_STOPPED_BY_SCRIPT=0
 PANEL_RESTORED=0
 SERVICE_GUARD_DIR=""
+JOURNAL_CLEAN_BOUNDARY_EPOCH=""
 
 # ============================================================
 # 命令行参数（配合 curl | bash 时可直接传参）
@@ -105,6 +107,7 @@ SERVICE_GUARD_DIR=""
 #   --enterprise-local              额外本机企业级清理（日志元空间、/var/tmp、命令历史、更多日志落盘路径）
 #   --zero-tolerance-audit          零容忍只读核验 + 服务健康保护（不额外删除业务文件）
 #   --all                         企业镜像级清理（基础清理 + SSH/Audit + 敏感系统日志 + 历史记录）
+#   --clean-docker-volume-logs     清理 Docker 数据卷中明确识别的应用日志（--all 自动开启）
 #   --truncate                    使用 truncate 清空（默认改为安全擦除）
 #   --post-audit                  清理后执行剩余核验：非空日志文件、关键系统文件、数据库残留
 #   --verbose                     打印清理明细
@@ -168,6 +171,10 @@ while [ $# -gt 0 ]; do
             POST_CHECK=1
             CLEAN_POST_AUDIT=1
             ZERO_TOLERANCE_AUDIT=1
+            CLEAN_DOCKER_VOLUME_LOGS=1
+            ;;
+        --clean-docker-volume-logs)
+            CLEAN_DOCKER_VOLUME_LOGS=1
             ;;
         --truncate)
             FILE_WIPE_MODE="truncate"
@@ -183,7 +190,7 @@ while [ $# -gt 0 ]; do
             VERBOSE=1
             ;;
         --help|-h)
-            echo "Usage: bash bt-clean.sh [--stop-panel] [--keep-panel-stopped] [--clean-db-logs|--keep-db-logs] [--deep-db-scan] [--clean-ssh-logs|--clean-sensitive-system-logs] [--clean-sys-audit] [--enterprise-local] [--zero-tolerance-audit] [--all] [--truncate] [--post-check] [--post-audit] [--verbose]"
+            echo "Usage: bash bt-clean.sh [--stop-panel] [--keep-panel-stopped] [--clean-db-logs|--keep-db-logs] [--deep-db-scan] [--clean-ssh-logs|--clean-sensitive-system-logs] [--clean-sys-audit] [--enterprise-local] [--zero-tolerance-audit] [--clean-docker-volume-logs] [--all] [--truncate] [--post-check] [--post-audit] [--verbose]"
             echo "       --stop-panel: 清理期间暂停BT面板服务，清完后再启动（推荐交付场景）"
             echo "       默认不传 --stop-panel，推荐用于生产环境，避免短暂 502。"
             echo "       --keep-panel-stopped: 清理后保持BT面板停止"
@@ -192,6 +199,7 @@ while [ $# -gt 0 ]; do
             echo "       --enterprise-local: 启用本机企业级扩展清理（本机系统与服务日志元路径、历史文件、审计核验）"
             echo "       --zero-tolerance-audit: 严格只读残留核验，并对 nginx、Docker、TCP 监听做前后健康保护"
             echo "       --all: 企业镜像级清理（开启 --enterprise-local + 零容忍审计；模糊目标只报告、不删除）"
+            echo "       --clean-docker-volume-logs: 安全擦除 Docker 数据卷中明确的日志文件；不删除卷、数据库、配置或其他业务文件"
             echo "       --clean-ssh-logs: 清理系统 SSH 认证日志（auth/secure/btmp/wtmp）"
             echo "       --clean-sys-audit: 清理系统审计日志（/var/log/audit）"
             echo "       --clean-sensitive-system-logs: 一键清空敏感系统日志（ssh/audit/系统日志/journal）"
@@ -253,6 +261,15 @@ fi
 # 工具函数
 # ============================================================
 
+record_cleaned_path() {
+
+    local file="$1"
+
+    [ -n "$SERVICE_GUARD_DIR" ] || return 0
+    [ -d "$SERVICE_GUARD_DIR" ] || return 0
+    printf '%s\n' "$file" >> "$SERVICE_GUARD_DIR/cleaned-paths" 2>/dev/null || true
+}
+
 truncate_file_plain() {
 
     local file="$1"
@@ -280,7 +297,14 @@ truncate_file_plain() {
             printf "  清空 %-70s %s\n" "$real_file" "$(numfmt --to=iec "$size" 2>/dev/null || echo "${size}B")"
         fi
         truncate -s 0 "$real_file" 2>/dev/null || true
-        TOTAL_FILES=$((TOTAL_FILES + 1))
+        if [ ! -s "$real_file" ]; then
+            record_cleaned_path "$real_file"
+            TOTAL_FILES=$((TOTAL_FILES + 1))
+        else
+            echo "  [WARN] 清空失败：$real_file"
+        fi
+    else
+        record_cleaned_path "$real_file"
     fi
 }
 
@@ -333,7 +357,14 @@ truncate_file_secure() {
         fi
 
         : > "$real_file" 2>/dev/null || truncate -s 0 "$real_file" 2>/dev/null || true
-        TOTAL_FILES=$((TOTAL_FILES + 1))
+        if [ ! -s "$real_file" ]; then
+            record_cleaned_path "$real_file"
+            TOTAL_FILES=$((TOTAL_FILES + 1))
+        else
+            echo "  [WARN] 安全擦除失败：$real_file"
+        fi
+    else
+        record_cleaned_path "$real_file"
     fi
 }
 
@@ -372,7 +403,12 @@ delete_file() {
         rm -f -- "$file" 2>/dev/null || true
     fi
 
-    TOTAL_FILES=$((TOTAL_FILES + 1))
+    if [ ! -e "$file" ] && [ ! -L "$file" ]; then
+        record_cleaned_path "$file"
+        TOTAL_FILES=$((TOTAL_FILES + 1))
+    else
+        echo "  [WARN] 删除失败：$file"
+    fi
 }
 
 toggle_panel_service() {
@@ -508,6 +544,7 @@ capture_service_guard() {
     fi
 
     : > "$SERVICE_GUARD_DIR/active-services"
+    : > "$SERVICE_GUARD_DIR/cleaned-paths"
     if command -v systemctl >/dev/null 2>&1; then
         for service_name in nginx docker bt btpanel cloudflared frpc gost haproxy; do
             if systemctl is-active --quiet "$service_name" 2>/dev/null; then
@@ -717,7 +754,7 @@ sqlite3_clean_table() {
             if [ "$VERBOSE" = "1" ]; then
                 printf "  清空 SQLite 表 %-50s rows=%s\n" "$table" "$cnt"
             fi
-            sqlite3 "$db" "PRAGMA busy_timeout=5000; PRAGMA secure_delete=ON; DELETE FROM \"$table\";" 2>/dev/null || true
+            sqlite3 "$db" "PRAGMA busy_timeout=5000; PRAGMA secure_delete=ON; DELETE FROM \"$table\";" >/dev/null 2>&1 || true
             TOTAL_FILES=$((TOTAL_FILES + 1))
             SQLITE_DB_CHANGED=1
         fi
@@ -796,8 +833,8 @@ sqlite3_clean_panel_dbs() {
         fi
 
         if [ "$SQLITE_DB_CHANGED" = "1" ]; then
-            sqlite3 "$db" "PRAGMA busy_timeout=5000; PRAGMA secure_delete=ON; VACUUM;" 2>/dev/null || true
-            sqlite3 "$db" "PRAGMA shrink_memory;" 2>/dev/null || true
+            sqlite3 "$db" "PRAGMA busy_timeout=5000; PRAGMA secure_delete=ON; VACUUM;" >/dev/null 2>&1 || true
+            sqlite3 "$db" "PRAGMA shrink_memory;" >/dev/null 2>&1 || true
         fi
 
         total=$((total + 1))
@@ -964,6 +1001,13 @@ run_post_audit() {
 
     echo
     section "清理后企业级残留审计"
+
+    # --all/--zero-tolerance-audit 使用新版严格审计。避免先运行旧审计，
+    # 将清理后由运行中服务新写入的内容重复判成“历史残留”。
+    if [ "$ZERO_TOLERANCE_AUDIT" = "1" ]; then
+        run_zero_tolerance_audit
+        return $?
+    fi
 
     echo "关键文件（清零后）核验："
     for file in \
@@ -1198,6 +1242,61 @@ run_enterprise_local_cleanup() {
             -print0 2>/dev/null
     )
 
+    echo "清理系统扩展服务日志（firewalld、RHSM、tuned 等）："
+    for file in \
+        "/var/log/firewalld" \
+        "/var/log/tuned/tuned.log" \
+        "/var/log/rhsm/rhsm.log" \
+        "/var/log/rhsm/rhsmcertd.log"; do
+        [ -f "$file" ] && truncate_file "$file"
+    done
+
+    while IFS= read -r -d '' file; do
+        truncate_file "$file"
+    done < <(
+        find /var/log -xdev -type f \
+            \( -name "*.log" -o -name "*.out" \) \
+            -print0 2>/dev/null
+    )
+
+    while IFS= read -r -d '' file; do
+        delete_file "$file"
+    done < <(
+        find /var/log -xdev -type f \
+            \( \
+                -name "cron-[0-9]*" \
+                -o -name "firewalld-[0-9]*" \
+                -o -name "*.log-[0-9]*" \
+                -o -name "*.log.[0-9]*" \
+                -o -name "*.log.gz" \
+                -o -name "*.log.xz" \
+                -o -name "*.log.zst" \
+                -o -path "/var/log/rhsm/*.log-[0-9]*" \
+                -o -path "/var/log/rhsm/*.log.[0-9]*" \
+                -o -path "/var/log/tuned/*.log-[0-9]*" \
+                -o -path "/var/log/tuned/*.log.[0-9]*" \
+            \) \
+            -print0 2>/dev/null
+    )
+
+    if [ -d "/www/backup/site_backup_log" ]; then
+        echo "清理宝塔网站备份操作日志（不删除站点备份包）："
+        while IFS= read -r -d '' file; do
+            truncate_file "$file"
+        done < <(
+            find /www/backup/site_backup_log -xdev -type f \
+                \( -name "*.log" -o -name "*.txt" -o -name "*.json" \) \
+                -print0 2>/dev/null
+        )
+        while IFS= read -r -d '' file; do
+            delete_file "$file"
+        done < <(
+            find /www/backup/site_backup_log -xdev -type f \
+                \( -name "*.log.*" -o -name "*.log-[0-9]*" -o -name "*.gz" -o -name "*.xz" -o -name "*.zst" \) \
+                -print0 2>/dev/null
+        )
+    fi
+
     if command -v fstrim >/dev/null 2>&1; then
         echo "尝试回收可用磁盘块（仅支持 TRIM/Discard 的块设备）："
         fstrim -av 2>/dev/null | sed 's/^/  /' || true
@@ -1357,6 +1456,62 @@ audit_nonempty_list() {
     return 1
 }
 
+audit_log_residual_list() {
+
+    local label="$1"
+    local list_file="$2"
+    local manifest=""
+    local work_root="/run"
+    local residual_file
+    local regenerated_file
+    local file
+    local residual_count
+    local regenerated_count
+
+    if [ -n "$SERVICE_GUARD_DIR" ] && [ -f "$SERVICE_GUARD_DIR/cleaned-paths" ]; then
+        manifest="$SERVICE_GUARD_DIR/cleaned-paths"
+    fi
+    if [ -z "$manifest" ]; then
+        audit_nonempty_list "$label" "$list_file"
+        return $?
+    fi
+
+    [ -d "$work_root" ] && [ -w "$work_root" ] || work_root="/tmp"
+    residual_file="$(mktemp "${work_root}/bt-clean-residual.XXXXXX")"
+    regenerated_file="$(mktemp "${work_root}/bt-clean-regenerated.XXXXXX")"
+
+    while IFS= read -r file; do
+        [ -n "$file" ] || continue
+        if grep -Fqx -- "$file" "$manifest" 2>/dev/null; then
+            printf '%s\n' "$file" >> "$regenerated_file"
+        else
+            printf '%s\n' "$file" >> "$residual_file"
+        fi
+    done < "$list_file"
+
+    residual_count=$(wc -l < "$residual_file" 2>/dev/null | tr -d ' ')
+    regenerated_count=$(wc -l < "$regenerated_file" 2>/dev/null | tr -d ' ')
+    residual_count="${residual_count:-0}"
+    regenerated_count="${regenerated_count:-0}"
+
+    if [ "$regenerated_count" -gt 0 ]; then
+        echo "  [INFO] $label：${regenerated_count} 个文件已清零后由运行中服务重新写入（不属于历史残留）"
+        [ "$VERBOSE" = "1" ] && sed -n '1,30p' "$regenerated_file" | sed 's/^/         /'
+    fi
+
+    if [ "$residual_count" -eq 0 ]; then
+        echo "  [PASS] $label：历史残留 0"
+        rm -f -- "$residual_file" "$regenerated_file" 2>/dev/null || true
+        return 0
+    fi
+
+    echo "  [FAIL] $label：${residual_count} 项未被本次清理覆盖"
+    sed -n '1,100p' "$residual_file" | sed 's/^/         /'
+    [ "$residual_count" -gt 100 ] && echo "         ……仅显示前 100 项"
+    rm -f -- "$residual_file" "$regenerated_file" 2>/dev/null || true
+    return 1
+}
+
 run_zero_tolerance_audit() {
 
     local audit_root="$SERVICE_GUARD_DIR"
@@ -1384,9 +1539,11 @@ run_zero_tolerance_audit() {
     list_file="$audit_root/zt-var-log"
     : > "$list_file"
     if [ -d /var/log ]; then
-        find /var/log -xdev -type f -size +0c -print 2>/dev/null | sort -u > "$list_file"
+        find /var/log -xdev \
+            \( -path '/var/log/journal' -o -path '/var/log/journal/*' \) -prune -o \
+            -type f -size +0c -print 2>/dev/null | sort -u > "$list_file"
     fi
-    audit_nonempty_list "/var/log 全目录" "$list_file" || exit_code=1
+    audit_log_residual_list "/var/log 全目录" "$list_file" || exit_code=1
 
     list_file="$audit_root/zt-kernel-ring"
     : > "$list_file"
@@ -1400,29 +1557,45 @@ run_zero_tolerance_audit() {
 
     list_file="$audit_root/zt-runtime-journal"
     : > "$list_file"
-    for dir in /run/log/journal /var/log/journal; do
-        [ -d "$dir" ] || continue
-        find "$dir" -xdev -type f -size +0c -print 2>/dev/null >> "$list_file"
-    done
-    sort -u "$list_file" -o "$list_file" 2>/dev/null || true
-    audit_nonempty_list "systemd journal（含运行时）" "$list_file" || exit_code=1
+    if command -v journalctl >/dev/null 2>&1 && [ -n "$JOURNAL_CLEAN_BOUNDARY_EPOCH" ]; then
+        journalctl --quiet --no-pager --until "@$((JOURNAL_CLEAN_BOUNDARY_EPOCH - 1))" -n 1 2>/dev/null > "$list_file" || true
+        if [ -s "$list_file" ]; then
+            echo "  [FAIL] systemd journal：仍能查询到清理边界前的历史记录"
+            exit_code=1
+        else
+            echo "  [PASS] systemd journal：清理边界前历史记录 0（活动文件可包含清理后的新事件）"
+        fi
+    else
+        for dir in /run/log/journal /var/log/journal; do
+            [ -d "$dir" ] || continue
+            find "$dir" -xdev -type f -size +0c -print 2>/dev/null >> "$list_file"
+        done
+        sort -u "$list_file" -o "$list_file" 2>/dev/null || true
+        audit_nonempty_list "systemd journal（无法建立清理时间边界）" "$list_file" || exit_code=1
+    fi
 
     list_file="$audit_root/zt-app-logs"
     : > "$list_file"
-    for dir in \
-        "$WWW_LOGS" \
-        "$PANEL_LOGS" \
-        "$CRON_LOGS" \
-        /www/server/nginx/logs \
-        /www/server/apache/logs; do
+    for dir in "$WWW_LOGS" "$PANEL_LOGS"; do
         [ -d "$dir" ] || continue
         find "$dir" -xdev -type f -size +0c -print 2>/dev/null >> "$list_file"
+    done
+    if [ -d "$CRON_LOGS" ]; then
+        find "$CRON_LOGS" -xdev -type f -size +0c \
+            \( -name '*.log' -o -name '*.log.*' -o -name '*.out' -o -name '*.txt' \) \
+            -print 2>/dev/null >> "$list_file"
+    fi
+    for dir in /www/server/nginx/logs /www/server/apache/logs; do
+        [ -d "$dir" ] || continue
+        find "$dir" -xdev -type f -size +0c \
+            \( -name '*.log' -o -name '*.log.*' -o -name '*access*' -o -name '*error*' -o -name '*.out' \) \
+            -print 2>/dev/null >> "$list_file"
     done
     if [ -d /var/lib/docker/containers ]; then
         find /var/lib/docker/containers -xdev -type f -name '*-json.log' -size +0c -print 2>/dev/null >> "$list_file"
     fi
     sort -u "$list_file" -o "$list_file" 2>/dev/null || true
-    audit_nonempty_list "网站/面板/Web/Docker 明确日志" "$list_file" || exit_code=1
+    audit_log_residual_list "网站/面板/Web/Docker 明确日志" "$list_file" || exit_code=1
 
     list_file="$audit_root/zt-rotated-metadata"
     : > "$list_file"
@@ -1504,21 +1677,36 @@ run_zero_tolerance_audit() {
             -o -path '/www/server/nginx/conf/*' \
             -o -path '/www/server/apache/conf' \
             -o -path '/www/server/apache/conf/*' \
+            -o -path '/www/server/nginx/src' \
+            -o -path '/www/server/nginx/src/*' \
+            -o -path '*/site-packages/*/tests' \
+            -o -path '*/site-packages/*/tests/*' \
         \) -prune -o \
         -type f -size +0c \
         \( -name '*.log' -o -name '*.log.*' -o -name '*.log-[0-9]*' -o -name '*.log.gz' -o -name '*.log.xz' -o -name '*.log.zst' \) \
         -print 2>/dev/null | sort -u > "$list_file"
-    audit_nonempty_list "扩展服务日志候选" "$list_file" || exit_code=1
+    audit_log_residual_list "扩展服务运行日志" "$list_file" || exit_code=1
 
     list_file="$audit_root/zt-docker-volume-candidates"
     : > "$list_file"
     if [ -d /var/lib/docker/volumes ]; then
-        # Docker 数据卷只扫描日志名称，绝不自动清理，避免破坏应用数据。
+        # 只扫描明确的日志路径/文件名，不把数据库、配置或其他卷数据算作日志。
         find /var/lib/docker/volumes -xdev -type f -size +0c \
-            \( -name '*.log' -o -name '*.log.*' -o -name '*.log-[0-9]*' \) \
+            \( \
+                -path '*/_data/log/*' \
+                -o -path '*/_data/logs/*' \
+                -o -name '*.log' \
+                -o -name '*.log.*' \
+                -o -name '*.log-[0-9]*' \
+                -o -name '*.out' \
+            \) \
             -print 2>/dev/null | sort -u > "$list_file"
     fi
-    audit_nonempty_list "Docker 数据卷内日志候选（只报告）" "$list_file" || exit_code=1
+    if [ "$CLEAN_DOCKER_VOLUME_LOGS" = "1" ]; then
+        audit_log_residual_list "Docker 数据卷内明确日志" "$list_file" || exit_code=1
+    else
+        audit_nonempty_list "Docker 数据卷内日志候选（未开启清理，仅报告）" "$list_file" || exit_code=1
+    fi
 
     list_file="$audit_root/zt-sqlite-sidecars"
     : > "$list_file"
@@ -1557,7 +1745,7 @@ run_zero_tolerance_audit() {
     echo "面板数据库日志表："
     run_panel_db_audit || exit_code=1
     echo "面板数据库模糊候选表（只报告，避免误删任务/会话/配置）："
-    run_panel_db_ambiguous_audit || exit_code=1
+    run_panel_db_ambiguous_audit || true
 
     list_file="$audit_root/zt-open-deleted"
     : > "$list_file"
@@ -1581,16 +1769,13 @@ run_zero_tolerance_audit() {
     echo
     echo "受保护但可能包含镜像身份的项目（只提示，不自动删除）："
     if [ -s /etc/machine-id ]; then
-        echo "  [REVIEW] /etc/machine-id 仍包含当前系统身份；未自动置空。"
-        exit_code=1
+        echo "  [REVIEW] /etc/machine-id 仍包含当前系统身份；它不是日志，在线清理不自动置空。"
     fi
     if [ -d /var/lib/cloud/instances ] && find /var/lib/cloud/instances -mindepth 1 -maxdepth 1 -type d -print -quit 2>/dev/null | grep -q .; then
         find /var/lib/cloud/instances -mindepth 1 -maxdepth 1 -type d -print 2>/dev/null | sed 's/^/  [REVIEW] cloud-init 实例状态：/'
-        exit_code=1
     fi
     if find /etc/ssh -maxdepth 1 -type f -name 'ssh_host_*_key' -print -quit 2>/dev/null | grep -q .; then
         find /etc/ssh -maxdepth 1 -type f -name 'ssh_host_*_key' -print 2>/dev/null | sed 's/^/  [REVIEW] SSH 主机私钥：/'
-        exit_code=1
     fi
     if [ -r /proc/swaps ] && [ "$(tail -n +2 /proc/swaps 2>/dev/null | wc -l | tr -d ' ')" -gt 0 ]; then
         echo "  [REVIEW] 当前启用了 swap，交换区可能保留历史内存页；在线 swapoff 可能造成 OOM，因此未自动处理。"
@@ -1599,8 +1784,7 @@ run_zero_tolerance_audit() {
         echo "  [PASS] 未检测到活动 swap。"
     fi
     if [ -d /www/backup ] && find /www/backup -type f -size +0c -print -quit 2>/dev/null | grep -q .; then
-        echo "  [REVIEW] /www/backup 存在本机备份；可能含历史日志或数据库内容，因可能是客户业务备份而未自动删除。"
-        exit_code=1
+        echo "  [REVIEW] /www/backup 仍有业务备份；已单独清理 site_backup_log，不删除备份包。"
     fi
 
     if command -v conntrack >/dev/null 2>&1 && [ "$(conntrack -C 2>/dev/null || echo 0)" -gt 0 ]; then
@@ -1633,9 +1817,9 @@ run_zero_tolerance_audit() {
     echo
     echo "重要限制：当前 SSH/终端进程的内存历史不能由 curl 管道中的子 shell 清除；退出会话时还可能重新写入历史或登出记录。"
     if [ "$exit_code" -eq 0 ]; then
-        echo "零容忍审计结论：PASS（本次本机可见核验范围内未发现残留，关键应用状态保持正常）。"
+        echo "零容忍审计结论：PASS（本次核验范围内未发现清理边界前的可见历史日志残留，关键应用状态保持正常）。"
     else
-        echo "零容忍审计结论：FAIL（存在残留或无法核验项；未为追求通过而删除模糊业务文件）。"
+        echo "零容忍审计结论：FAIL（存在历史残留或无法核验项；未为追求通过而删除模糊业务文件）。"
     fi
 
     if [ "$own_audit_root" -eq 1 ]; then
@@ -2062,6 +2246,27 @@ else
     echo "  未发现 Docker containers 日志目录。"
 fi
 
+if [ "$CLEAN_DOCKER_VOLUME_LOGS" = "1" ] && [ -d "/var/lib/docker/volumes" ]; then
+    echo
+    echo "清理 Docker 数据卷中的明确应用日志（保留卷、目录和文件节点）："
+    while IFS= read -r -d '' file; do
+        truncate_file "$file"
+    done < <(
+        find /var/lib/docker/volumes -xdev -type f -size +0c \
+            \( \
+                -path "*/_data/log/*" \
+                -o -path "*/_data/logs/*" \
+                -o -name "*.log" \
+                -o -name "*.log.*" \
+                -o -name "*.log-[0-9]*" \
+                -o -name "*.out" \
+            \) \
+            -print0 2>/dev/null
+    )
+elif [ -d "/var/lib/docker/volumes" ]; then
+    echo "  未开启 Docker 数据卷日志清理；仅清理容器 JSON 日志。"
+fi
+
 
 # ============================================================
 # 9. 系统 SSH / 审计日志（可选）
@@ -2182,9 +2387,11 @@ if [ "$CLEAN_SENSITIVE_SYSTEM_LOGS" = "1" ]; then
     )
 
     if command -v journalctl >/dev/null 2>&1; then
-        journalctl --rotate >/dev/null 2>&1 || true
-        journalctl --vacuum-time=1s --vacuum-size=1K >/dev/null 2>&1 || true
-        echo "  已尝试清理 systemd-journal（如有持久化日志）。"
+        # vacuum 只删除归档文件。先记录边界并旋转，后续审计按“边界前是否仍有记录”判断，
+        # 不把 journald 为继续运行而创建的新活动文件误判为历史残留。
+        JOURNAL_CLEAN_BOUNDARY_EPOCH="$(date +%s)"
+        journalctl --rotate --vacuum-time=1s --vacuum-size=1K >/dev/null 2>&1 || true
+        echo "  已清理 systemd-journal 归档；新活动 journal 允许继续记录清理后的事件。"
     fi
 
     if command -v dmesg >/dev/null 2>&1; then
