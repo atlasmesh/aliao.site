@@ -1,107 +1,125 @@
-# AI Rules - Aliao Website
+# AI Rules — Aliao AI Website
 
-Last Updated: 2026-03-06
-Scope: `/Users/laok/Documents/GitHub/aliao-ai-website`
+Last updated: 2026-09-15
+Scope: `/Users/laok/Documents/GitHub/aliao.site`
 
-## 1) Product Goal
-- Website type: Enterprise ToB official site.
-- Target users: CTO / VP Engineering / enterprise decision makers.
-- Primary goal: high-quality lead conversion, not traffic volume.
-- Tone: professional, concise, risk-controlled, delivery-oriented.
+## 1. Product and audience
 
-## 2) Language & Copy Rules
-- Default language: Simplified Chinese.
-- Keep button copy short and clear. Prefer 2-6 Chinese characters.
-- Avoid vague CTA text.
-- Preferred CTA terms:
-  - `免费申请`
-  - `体验Demo`
-  - `联系我们`
-- Avoid overly complex CTA text such as:
-  - `申请企业架构评审`
-  - `预约基础设施评估`
+- Aliao AI is **The AI Communication Platform for Modern Teams**.
+- It is not presented as a traditional chat application.
+- The product combines AI Messaging, AI Agent, Customer Engagement, Private Community, AI CRM, AI Marketing and Team Collaboration.
+- Primary audiences are global founders, CTOs, product leaders, customer teams and enterprise decision makers.
+- The website must feel like an international AI SaaS product: precise, calm, credible and product-led.
+- Never invent customers, certifications, data centres, compliance status, offices or performance claims.
 
-## 3) UI Design System (Do Not Drift)
-- Grid: 8pt rhythm on mobile, consistent spacing scale.
-- Radius:
-  - Button: 12px-14px
-  - Card: 14px-16px
-  - Modal: 16px-20px
-- Motion:
-  - Keep subtle; no heavy animation.
-  - Respect `prefers-reduced-motion`.
-- Visual style:
-  - Enterprise, restrained, clean.
-  - Avoid excessive glow/shadow/gradient stacking.
-- Typography hierarchy:
-  - H1 > H2 > H3 > body must remain stable.
-  - Do not use oversized modal titles.
+## 2. Language and routes
 
-## 4) Header / Navigation Rules
-- Mobile header must remain visible at top.
-- Mobile menu must:
-  - open/close reliably,
-  - close on mask tap,
-  - close on link click,
-  - not remain behind modal.
-- Brand logo behavior:
-  - `index.html`: logo scrolls to top (`#top`).
-  - other pages: logo goes to `/index.html`.
+- English is the default at `/` with language code `en`.
+- Simplified Chinese is served from `/zh/` with `lang="zh-CN"`.
+- UAE Arabic is served from `/ar/` with `lang="ar-AE"` and `dir="rtl"`.
+- Core product, pricing and FAQ pages must remain available in all three languages.
+- Localized pages contain static localized HTML; core meaning must not depend on client-side translation.
+- Language switching, deep links, canonical URLs and `hreflang` must remain stable.
+- Product names and standards such as Aliao AI, API, MCP, Webhook, WhatsApp, Telegram and CRM remain consistent.
+- CTA meaning stays aligned: Start Free / 免费开始 / ابدأ مجاناً and Book Demo / 预约演示 / احجز عرضاً توضيحياً.
 
-## 5) Modal Rules
-- Modal behavior:
-  - close with top-right close button,
-  - close by clicking overlay,
-  - lock background scroll when open.
-- `免费申请` must open contact modal style (not demo download modal).
-- Demo/download modal style and contact modal style can differ, but both must be:
-  - visually balanced on mobile,
-  - not clipped,
-  - not full-screen unless explicitly required.
-- Do not remove modal title/description/actions unless user explicitly asks.
+## 3. Visual system
 
-## 6) Link & Jump Rules
-- External links open new window with `noopener,noreferrer`.
-- Current required links:
+- `css/tokens.css` is the single source of truth for colour, type, spacing, radius, depth and motion.
+- Visual direction: neutral black and white, warm paper surfaces, restrained violet/mint accents, generous whitespace and precise typography.
+- Do not reintroduce traditional corporate blue as the primary brand style.
+- Do not define page-local token systems or repeat global component styles in inline `<style>` blocks.
+- Buttons use 12px radius; cards 18px; large panels 28px unless a documented exception is needed.
+- Glow, blur and gradient are hierarchy tools, not decoration. Avoid stacking several effects without purpose.
+- Motion must be subtle, use the shared easing curve and respect `prefers-reduced-motion`.
+- Heading hierarchy and measure must remain stable across Latin, Chinese and Arabic scripts.
+
+## 4. CSS and component architecture
+
+- `css/tokens.css`: canonical design decisions and compatibility aliases.
+- `css/aliao-ai.css`: homepage and shared product components.
+- `css/subpages.css`: canonical secondary-page layouts during the migration period.
+- `css/style.css`: legacy runtime dependency; reduce and retire it according to `UPGRADE_PLAN.md`.
+- `css/page-nav-enhance.css`: scroll progress and quick navigation only.
+- Prefer changing the source component over adding a stronger selector later.
+- Never solve a conflict with an unexplained `!important`.
+- Before adding a selector, search existing styles and modify the owning module when possible.
+- Shared navigation is owned by `js/shared-header.js`; do not duplicate its HTML across editorial pages.
+
+## 5. Responsive and accessibility
+
+- Support desktop, tablet and mobile; use content-driven breakpoints.
+- Mobile header remains visible and its menu opens, closes and restores scroll reliably.
+- Arabic navigation, copy, lists and directional icons follow RTL; code, URLs, email and technical UI remain LTR where needed.
+- Interactive controls need keyboard focus, usable labels and at least 44px touch targets where practical.
+- Preserve skip links, semantic headings, table headings and meaningful ARIA labels.
+- Honour `prefers-reduced-motion` and never hide essential content behind animation.
+
+## 6. Navigation, CTA and external links
+
+- Homepage logo targets the top of the homepage; secondary-page logos return to `/`.
+- External links open with `noopener,noreferrer` when opened in a new tab.
+- Current product links:
   - Web demo: `https://app.aliao.site/`
   - Desktop demo: `https://web.jianliao.net`
-  - App download channels: `https://app.7688.us/jianliao`
-  - TG support: `https://t.me/aliaoai`
-- No hardcoded production homepage redirect logic for local testing.
+  - App downloads: `https://app.7688.us/jianliao`
+  - Telegram support: `https://t.me/aliaoai`
+- Do not add production-only redirects that break local testing.
+- Every major page needs one clear primary action and at most one secondary action per CTA group.
 
-## 7) Footer Rules
-- Footer and bottom CTA must have sufficient contrast.
-- Never allow dark text on dark background.
-- Footer interactive text (`客服咨询`, domain copy) must remain readable in all states.
+## 7. Interaction and modal rules
 
-## 8) SEO Rules (Compliant Only)
-- SEO optimization must remain compliant and legal.
-- Focus keywords:
-  - 企业即时通讯
-  - 私有化部署
-  - 加密通讯
-  - 高并发
-  - 安全稳定
-  - 双向撤回
-- Keep:
-  - unique `title`/`description` per page,
-  - consistent canonical usage,
-  - Chinese-first metadata for Chinese audience.
+- Modals close through the close button, overlay click and Escape key.
+- Opening a modal locks background scrolling; closing restores it.
+- Contact and demo/download flows may differ, but neither may clip on mobile.
+- A modal must not expose active background controls above its overlay.
+- Do not remove titles, descriptions or actions without an explicit product decision.
 
-## 9) Engineering Rules
-- Prefer cleanup over endless override patches.
-- When style conflicts grow, refactor to single-source section styles.
-- Avoid adding duplicate definitions for same module in many places.
-- Before finishing a change:
-  - verify key interaction path,
-  - run syntax check for changed JS (`node --check`),
-  - ensure no regression in mobile menu/modals/footer.
+## 8. SEO and GEO
 
-## 10) Change Safety Checklist
-- [ ] `免费申请` opens correct modal.
-- [ ] Demo links open correct target URLs.
-- [ ] Mobile menu opens and closes correctly.
-- [ ] Modal does not expose background UI layers.
+- Each indexable page has a unique title, description and canonical URL.
+- Localized pages declare `en`, `zh-CN`, `ar-AE` and `x-default` alternates where equivalents exist.
+- Visible content, metadata and JSON-LD must describe the same facts and language.
+- Keep Organization, WebSite, SoftwareApplication and FAQPage structured data valid where applicable.
+- Preserve `robots.txt`, `sitemap.xml`, `llms.txt` and `llms-full.txt`.
+- GEO content must be visible, useful and quotable—not hidden keyword text.
+- SEO must be accurate and compliant; avoid keyword stuffing and unverifiable comparisons.
+
+## 9. Generated pages and source ownership
+
+- English `index.html`, `features.html`, `faq.html` and `pricing.html` are source pages.
+- Chinese and Arabic counterparts are generated by `scripts/generate-language-pages.mjs`.
+- Modify source pages first, regenerate localized output, then review the generated diff.
+- Never hand-edit generated pages as the only fix because regeneration would erase it.
+
+## 10. Verification gate
+
+Before completion:
+
+1. Run `node --check` for every changed JavaScript file.
+2. Run SEO/GEO, CTA and pricing checks.
+3. Check `git diff --check`.
+4. Preview representative desktop and mobile routes.
+5. Verify English, Chinese and Arabic; explicitly inspect RTL.
+6. Verify mobile navigation, CTA/modal flow, footer contrast and logo behaviour.
+7. Confirm no browser console errors on representative routes.
+
+## 11. Upgrade notes and commits
+
+- Material releases update `CHANGELOG.md` and the status table in `UPGRADE_PLAN.md`.
+- Explain architecture changes, user-visible changes, verification and known migration work.
+- Create a focused Git commit automatically after checks pass when the user has requested automatic commits.
+- Do not include unrelated dirty-worktree files in that commit.
+- Commit messages use a concise conventional prefix such as `feat(site):`, `refactor(site):` or `fix(site):`.
+
+## 12. Non-regression checklist
+
+- [ ] All three locale routes render static localized content.
+- [ ] Arabic pages remain correct RTL.
+- [ ] Header and mobile menu work.
+- [ ] CTA and modal flows work.
 - [ ] Footer contrast is readable.
-- [ ] Logo click behavior follows page rule.
-
+- [ ] Logo behaviour follows the page rule.
+- [ ] Canonical, `hreflang`, JSON-LD and sitemap remain valid.
+- [ ] No new duplicate token system or unexplained override layer was introduced.
+- [ ] Upgrade notes and focused commit are complete.

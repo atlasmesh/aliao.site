@@ -1,31 +1,11 @@
 @import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap");
+@import url("/css/tokens.css");
 
 /*
  * Aliao AI · Secondary page design system
  * Keeps product, download, editorial, case and comparison pages aligned with
  * the dark, quiet and AI-native visual language of the homepage.
  */
-
-:root {
-  --sub-black: #070708;
-  --sub-black-2: #0d0d10;
-  --sub-card: #141419;
-  --sub-paper: #f6f6f3;
-  --sub-white: #fff;
-  --sub-ink: #111113;
-  --sub-muted: #6e6e77;
-  --sub-dark-muted: #9797a1;
-  --sub-line: rgba(17, 17, 19, .1);
-  --sub-dark-line: rgba(255, 255, 255, .1);
-  --sub-violet: #8b7dff;
-  --sub-violet-soft: #b9b0ff;
-  --sub-mint: #80e7bc;
-  --sub-amber: #ffc875;
-  --sub-radius: 18px;
-  --sub-radius-lg: 28px;
-  --sub-shadow: 0 24px 70px rgba(9, 9, 15, .12);
-  --sub-ease: cubic-bezier(.22, 1, .36, 1);
-}
 
 /* Core product pages already use the homepage system. This layer makes their
    compact heroes feel intentional instead of inheriting the 1080px home hero. */

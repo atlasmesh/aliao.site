@@ -1,0 +1,122 @@
+/* Aliao AI design tokens · v7.0
+ * Single source of truth for the public website.
+ * Page and component styles must consume these values instead of redefining
+ * local palettes, radii, shadows or motion curves.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Brand surfaces */
+  --color-black: #070708;
+  --color-black-raised: #0d0d10;
+  --color-black-card: #141419;
+  --color-white: #ffffff;
+  --color-paper: #f6f6f3;
+  --color-paper-raised: #eeeeea;
+
+  /* Content */
+  --color-ink: #111113;
+  --color-ink-secondary: #5d5d66;
+  --color-ink-tertiary: #8a8a92;
+  --color-dark-secondary: #9797a1;
+
+  /* Functional accents */
+  --color-violet: #8b7dff;
+  --color-violet-soft: #b9b0ff;
+  --color-cyan: #7bd9f6;
+  --color-mint: #80e7bc;
+  --color-amber: #ffc875;
+  --color-rose: #ff9db3;
+  --color-success: #287a57;
+
+  /* Borders */
+  --line-light: rgba(17, 17, 19, .1);
+  --line-light-strong: rgba(17, 17, 19, .18);
+  --line-dark: rgba(255, 255, 255, .1);
+  --line-dark-strong: rgba(255, 255, 255, .18);
+
+  /* Layout */
+  --content-max: 1240px;
+  --content-gutter: 48px;
+  --content-gutter-mobile: 32px;
+  --section-y: 120px;
+  --section-y-compact: 88px;
+  --section-y-mobile: 78px;
+
+  /* Typography */
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", "SFMono-Regular", Consolas, monospace;
+  --font-zh: "Noto Sans SC", var(--font-sans);
+  --font-ar: "Noto Sans Arabic", var(--font-sans);
+  --type-display: clamp(58px, 7.4vw, 104px);
+  --type-page-title: clamp(48px, 6.4vw, 82px);
+  --type-section-title: clamp(38px, 4.5vw, 58px);
+  --type-card-title: 20px;
+  --type-body: 16px;
+  --type-body-small: 14px;
+
+  /* Shape and depth */
+  --radius-control: 12px;
+  --radius-card: 18px;
+  --radius-panel: 28px;
+  --shadow-card: 0 24px 70px rgba(9, 9, 15, .12);
+  --shadow-dark: 0 35px 90px rgba(0, 0, 0, .36);
+
+  /* Motion */
+  --motion-fast: 180ms;
+  --motion-base: 240ms;
+  --motion-slow: 750ms;
+  --ease-standard: cubic-bezier(.22, 1, .36, 1);
+
+  /* Compatibility aliases while legacy modules are migrated. */
+  --black: var(--color-black);
+  --black-2: var(--color-black-raised);
+  --black-3: var(--color-black-card);
+  --white: var(--color-white);
+  --paper: var(--color-paper);
+  --paper-2: var(--color-paper-raised);
+  --ink: var(--color-ink);
+  --ink-2: var(--color-ink-secondary);
+  --ink-3: var(--color-ink-tertiary);
+  --line: var(--line-light);
+  --dark-line: var(--line-dark);
+  --violet: var(--color-violet);
+  --violet-2: var(--color-violet-soft);
+  --cyan: var(--color-cyan);
+  --mint: var(--color-mint);
+  --amber: var(--color-amber);
+  --rose: var(--color-rose);
+  --radius: var(--radius-card);
+  --radius-lg: var(--radius-panel);
+  --shadow: var(--shadow-card);
+  --font: var(--font-sans);
+  --mono: var(--font-mono);
+  --ease: var(--ease-standard);
+
+  --sub-black: var(--color-black);
+  --sub-black-2: var(--color-black-raised);
+  --sub-card: var(--color-black-card);
+  --sub-paper: var(--color-paper);
+  --sub-white: var(--color-white);
+  --sub-ink: var(--color-ink);
+  --sub-muted: #6e6e77;
+  --sub-dark-muted: var(--color-dark-secondary);
+  --sub-line: var(--line-light);
+  --sub-dark-line: var(--line-dark);
+  --sub-violet: var(--color-violet);
+  --sub-violet-soft: var(--color-violet-soft);
+  --sub-mint: var(--color-mint);
+  --sub-amber: var(--color-amber);
+  --sub-radius: var(--radius-card);
+  --sub-radius-lg: var(--radius-panel);
+  --sub-shadow: var(--shadow-card);
+  --sub-ease: var(--ease-standard);
+}
+
+@media (max-width: 680px) {
+  :root {
+    --content-gutter: var(--content-gutter-mobile);
+    --section-y: var(--section-y-mobile);
+  }
+}
