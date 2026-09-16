@@ -3,4 +3,6 @@ __MACOSX/
 .wrangler/
 dist/
 *.tgz
-
+node_modules/
+test-results/
+playwright-report/

@@ -1,0 +1,15 @@
+{
+  "name": "aliao-site",
+  "version": "2.5.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node scripts/generate-language-pages.mjs",
+    "serve": "node scripts/serve-static.mjs --port 4175",
+    "test:visual": "node scripts/generate-language-pages.mjs --check && playwright test --config=playwright.config.mjs",
+    "test:visual:update": "node scripts/generate-language-pages.mjs --check && playwright test --config=playwright.config.mjs --update-snapshots"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

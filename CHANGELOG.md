@@ -2,6 +2,29 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 2.5.0 — 2026-09-16
+
+### Quality
+
+- Added deterministic Chromium visual regression for the desktop homepage, full Pricing page, mobile FAQ navigation and UAE Arabic mobile homepage.
+- Pinned the Playwright runtime and fixed viewports, motion, colour scheme, worker count and snapshot paths.
+- Added committed image baselines and a local static server with traversal protection and no-cache responses.
+- Added the visual suite as the final pre-deploy gate and documented baseline review/update commands.
+
+### Defect found by the new gate
+
+- Fixed a hidden mobile Hero line break that concatenated adjacent words when `<br>` was suppressed, causing the Arabic headline to overflow the viewport.
+
+### Verification
+
+- Four reference screenshots passed twice consecutively without drift.
+- The corrected Arabic 390px Hero keeps every line inside the viewport and retains RTL direction.
+- Existing template, CSS architecture, SEO/GEO, CTA and Pricing checks remain green.
+
+### Next
+
+- Stage 2.6 will focus on automated accessibility and performance budgets before further visual expansion.
+
 ## 2.4.0 — 2026-09-16
 
 ### User-visible

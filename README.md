@@ -1,5 +1,19 @@
 # aliao-ai-website
 
+## Local preview
+
+- Install the pinned test runtime: `npm ci`
+- Install its Chromium build once: `npx playwright install chromium`
+- Start the static site: `npm run serve`
+- Open `http://127.0.0.1:4175`
+
+## Visual regression
+
+- Compare the four desktop, mobile and Arabic RTL reference views: `npm run test:visual`
+- After reviewing an intentional visual change, update baselines: `npm run test:visual:update`
+- Baselines live in `tests/visual/__snapshots__/` and must be committed with the design change.
+- Never update snapshots only to make a failed test green; inspect the diff and fix unintended layout changes first.
+
 ## SEO scripts
 
 - Source of truth for SEO indexable pages:
@@ -16,7 +30,7 @@
   - Guards key CTA anchors and action IDs on `index.html` / `download.html`
 - Compatibility wrapper (runs both checks above):
   - `./scripts/check-pricing-structure.sh`
-- Run pre-deploy pipeline (generate sitemap + check SEO + pricing + CTA):
+- Run pre-deploy pipeline (templates + SEO/GEO + CSS + pricing + CTA + visual regression):
   - `./scripts/deploy.sh`
 - Publish after checks:
   - `./scripts/deploy.sh --deploy`

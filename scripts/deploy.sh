@@ -37,6 +37,7 @@ run_step "SEO and GEO schema checks" "node ./scripts/check-seo-geo.mjs"
 run_step "CSS architecture checks" "./scripts/check-css-architecture.sh"
 run_step "Pricing structure checks" "./scripts/check-pricing.sh"
 run_step "CTA guard checks" "./scripts/check-cta.sh"
+run_step "Visual regression checks" "npm run test:visual"
 
 if [[ "${1:-}" == "--deploy" ]]; then
   echo "Running deploy..."

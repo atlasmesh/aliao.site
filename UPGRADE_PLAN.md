@@ -1,7 +1,7 @@
 # Aliao AI Website Upgrade Plan
 
 Updated: 2026-09-16
-Current target: **2.5 Visual Regression**
+Current target: **2.6 Accessibility and Performance**
 
 ## Goal
 
@@ -21,6 +21,7 @@ js/shared-header.js         Editorial-page shared header
 js/i18n.js                  Translation catalogue/runtime
 scripts/                    Generation and verification gates
 scripts/lib/core-components.mjs  Core HTML and JSON-LD templates
+tests/visual/               Stable desktop, mobile and RTL baselines
 ```
 
 `css/style.css` was retired in 2.3 after every production consumer and verification script migrated to an owned module. It must not be recreated.
@@ -36,7 +37,8 @@ scripts/lib/core-components.mjs  Core HTML and JSON-LD templates
 | 2.2-C | Extract inline styles from download/editorial/case/compare pages | Complete |
 | 2.3 | Replace legacy header/modal/footer runtime styles and retire `style.css` | Complete |
 | 2.4 | Component templates for header, footer, CTA, cards and structured data | Complete |
-| 2.5 | Automated visual regression snapshots for desktop, mobile and RTL | Next |
+| 2.5 | Automated visual regression snapshots for desktop, mobile and RTL | Complete |
+| 2.6 | Automated accessibility checks and performance budgets | Next |
 
 ## Migration rules
 
@@ -48,13 +50,13 @@ scripts/lib/core-components.mjs  Core HTML and JSON-LD templates
 6. Source pages are English; localized core pages are generated and reviewed.
 7. Every stage updates the changelog and produces a focused commit after verification.
 
-## 2.5 work package
+## 2.6 work package
 
-- Define deterministic reference routes for desktop, 390px mobile and Arabic RTL.
-- Capture stable screenshots with motion disabled and local assets fully loaded.
-- Compare release candidates against approved baselines with useful diff output.
-- Gate only material layout regressions; keep intentional design changes easy to approve.
-- Add the visual gate to pre-deploy checks after proving it is stable across local and CI environments.
+- Add automated landmark, heading, label, contrast and keyboard checks on representative routes.
+- Establish practical page-weight and runtime budgets for the static marketing site.
+- Detect broken local links, missing assets and console errors across all generated core routes.
+- Keep accessibility and performance checks deterministic enough to run before every deployment.
+- Document exception handling so genuine product requirements are explicit rather than silently ignored.
 
 ## Required verification
 
@@ -68,6 +70,7 @@ scripts/lib/core-components.mjs  Core HTML and JSON-LD templates
 - Desktop and 390px mobile preview.
 - English, Simplified Chinese and UAE Arabic/RTL preview.
 - Browser console error review.
+- `npm run test:visual` after installing the pinned Playwright Chromium runtime.
 
 ## Definition of done
 

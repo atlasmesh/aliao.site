@@ -50,6 +50,8 @@ Scope: `/Users/laok/Documents/GitHub/aliao.site`
 - Shared navigation is owned by `js/shared-header.js`; do not duplicate its HTML across editorial pages.
 - Core-page blocks inside `@generated:*` markers are generated; change their builder, then run `node scripts/generate-language-pages.mjs`.
 - `node scripts/generate-language-pages.mjs --check` must pass before commit and deployment.
+- Visual baselines are owned by `tests/visual/`; update them only after reviewing an intentional UI change.
+- `npm run test:visual` is a release gate; a screenshot mismatch is a defect to inspect, not a reason to blindly regenerate snapshots.
 - Bump the changed stylesheet's version query when a production release changes rendered CSS.
 
 ## 5. Responsive and accessibility
