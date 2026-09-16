@@ -1,7 +1,7 @@
 # Aliao AI Website Upgrade Plan
 
 Updated: 2026-09-16
-Current target: **2.4 Component Templates**
+Current target: **2.5 Visual Regression**
 
 ## Goal
 
@@ -20,6 +20,7 @@ js/aliao-ai.js              New navigation and motion runtime
 js/shared-header.js         Editorial-page shared header
 js/i18n.js                  Translation catalogue/runtime
 scripts/                    Generation and verification gates
+scripts/lib/core-components.mjs  Core HTML and JSON-LD templates
 ```
 
 `css/style.css` was retired in 2.3 after every production consumer and verification script migrated to an owned module. It must not be recreated.
@@ -34,8 +35,8 @@ scripts/                    Generation and verification gates
 | 2.2-B | Canonical v7 tokens, current rules, upgrade notes and focused commits | Complete |
 | 2.2-C | Extract inline styles from download/editorial/case/compare pages | Complete |
 | 2.3 | Replace legacy header/modal/footer runtime styles and retire `style.css` | Complete |
-| 2.4 | Component templates for header, footer, CTA, cards and structured data | Next |
-| 2.5 | Automated visual regression snapshots for desktop, mobile and RTL | Planned |
+| 2.4 | Component templates for header, footer, CTA, cards and structured data | Complete |
+| 2.5 | Automated visual regression snapshots for desktop, mobile and RTL | Next |
 
 ## Migration rules
 
@@ -47,13 +48,13 @@ scripts/                    Generation and verification gates
 6. Source pages are English; localized core pages are generated and reviewed.
 7. Every stage updates the changelog and produces a focused commit after verification.
 
-## 2.4 work package
+## 2.5 work package
 
-- Define reusable HTML templates for the public header, footer, CTA groups and editorial cards.
-- Make localized page generation consume shared template data instead of copying structural markup.
-- Centralize Organization, WebSite, SoftwareApplication, Breadcrumb and FAQ structured-data builders.
-- Preserve static localized output, keyboard semantics and crawlable content.
-- Add template drift checks before removing the remaining duplicated HTML structures.
+- Define deterministic reference routes for desktop, 390px mobile and Arabic RTL.
+- Capture stable screenshots with motion disabled and local assets fully loaded.
+- Compare release candidates against approved baselines with useful diff output.
+- Gate only material layout regressions; keep intentional design changes easy to approve.
+- Add the visual gate to pre-deploy checks after proving it is stable across local and CI environments.
 
 ## Required verification
 

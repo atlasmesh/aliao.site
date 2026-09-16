@@ -43,10 +43,13 @@ Scope: `/Users/laok/Documents/GitHub/aliao.site`
 - `css/pages/*.css`: page-family layouts for download, blog, cases and comparison pages.
 - `css/style.css` is retired and must not be recreated or referenced.
 - `css/page-nav-enhance.css`: scroll progress and quick navigation only.
+- `scripts/lib/core-components.mjs`: canonical core Header, Footer, CTA, Pricing cards and JSON-LD builders.
 - Prefer changing the source component over adding a stronger selector later.
 - Never solve a conflict with an unexplained `!important`.
 - Before adding a selector, search existing styles and modify the owning module when possible.
 - Shared navigation is owned by `js/shared-header.js`; do not duplicate its HTML across editorial pages.
+- Core-page blocks inside `@generated:*` markers are generated; change their builder, then run `node scripts/generate-language-pages.mjs`.
+- `node scripts/generate-language-pages.mjs --check` must pass before commit and deployment.
 - Bump the changed stylesheet's version query when a production release changes rendered CSS.
 
 ## 5. Responsive and accessibility

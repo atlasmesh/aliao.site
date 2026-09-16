@@ -66,10 +66,16 @@ fi
 echo "Checking core mobile navigation contract..."
 core_pages=(index.html features.html faq.html pricing.html zh/index.html zh/features.html zh/faq.html zh/pricing.html ar/index.html ar/features.html ar/faq.html ar/pricing.html)
 for page in "${core_pages[@]}"; do
+  grep -q '@generated:core-header:start' "$page"
+  grep -q '@generated:final-cta:start' "$page"
+  grep -q '@generated:core-footer:start' "$page"
+  grep -q '@generated:structured-data:start' "$page"
   grep -q 'class="menu-toggle"' "$page"
   grep -q 'aria-controls="mobileNav"' "$page"
   grep -q 'class="mobile-nav" id="mobileNav"' "$page"
   grep -q 'class="mobile-languages"' "$page"
 done
+
+node scripts/generate-language-pages.mjs --check
 
 echo "CSS architecture check passed."

@@ -38,7 +38,8 @@
 <body class="subpage-v2 subpage-features">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header" id="siteHeader">
+  <!-- @generated:core-header:start -->
+<header class="site-header" id="siteHeader">
     <div class="nav-shell">
       <a class="brand" href="/" aria-label="Aliao AI home">
         <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
@@ -59,6 +60,7 @@
         <a href="/features.html#developers">Developers</a>
         <a href="/features.html#enterprise">Enterprise</a>
         <a href="/pricing.html">Pricing</a>
+        <a href="/faq.html">FAQ</a>
       </nav>
       <div class="nav-actions">
         <a class="nav-signin" href="/download.html">Sign in</a>
@@ -85,6 +87,7 @@
       <a href="/features.html#agents">AI Agents</a>
       <a href="/features.html#features">Team Collaboration</a>
       <a href="/pricing.html">Pricing</a>
+      <a href="/faq.html">FAQ</a>
       <a href="/#cta">Start free <i data-lucide="arrow-up-right"></i></a>
       <div class="mobile-languages" aria-label="Choose language">
         <a href="/" hreflang="en" data-locale-link="en">EN</a>
@@ -93,6 +96,7 @@
       </div>
     </nav>
   </header>
+<!-- @generated:core-header:end -->
 
   <main id="main">
     <section class="hero section-dark" id="communication">
@@ -221,19 +225,23 @@
       </div>
     </section>
 
-    <section class="final-cta" id="cta">
+    <!-- @generated:final-cta:start -->
+<section class="final-cta" id="cta">
       <div class="cta-grid" aria-hidden="true"></div>
       <div class="cta-glow" aria-hidden="true"></div>
-      <div class="page-shell">
-        <span class="brand-mark cta-mark"><span></span><span></span></span>
-        <h2>Ready to upgrade from tools to platform?</h2>
-        <p>Start with a clean, fast trial and move to enterprise-ready AI communication at your own pace.</p>
-        <div><a class="button button-white" href="/#cta" data-track-id="aliao_cta_start">Start Free <i data-lucide="arrow-right"></i></a><a class="button button-glass" href="/#cta" data-track-id="aliao_cta_demo">Book Demo <i data-lucide="calendar"></i></a></div>
+      <div class="page-shell reveal">
+        <span class="brand-mark cta-mark" aria-hidden="true"><span></span><span></span></span>
+        <h2>AI powers every conversation.</h2>
+        <p>Bring your team, customers and AI agents together — and turn every connection into momentum.</p>
+        <div><a class="button button-white" href="mailto:hello@aliao.site?subject=Start%20Free%20with%20Aliao%20AI" data-track-id="aliao_cta_start">Start Free <i data-lucide="arrow-right"></i></a><a class="button button-glass" href="mailto:sales@aliao.site?subject=Book%20an%20Aliao%20AI%20Demo" data-track-id="aliao_cta_demo">Book Demo <i data-lucide="calendar"></i></a></div>
+        <small>Get started in minutes. No credit card required.</small>
       </div>
     </section>
+<!-- @generated:final-cta:end -->
   </main>
 
-  <script type="application/ld+json" id="structured-data">
+  <!-- @generated:structured-data:start -->
+<script type="application/ld+json" id="structured-data">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -243,16 +251,30 @@
       "name": "Aliao AI",
       "url": "https://aliao.site/",
       "email": "hello@aliao.site",
-      "description": "Browse Aliao AI's core platform modules: AI Messaging, Customer Growth, AI Marketing, AI Agents and Team Collaboration."
+      "description": "Aliao AI unifies AI messaging, AI agents, customer engagement, private communities, CRM and marketing automation in one intelligent communication platform."
     },
     {
       "@type": "WebSite",
       "@id": "https://aliao.site/#website",
-      "url": "https://aliao.site/features.html",
+      "url": "https://aliao.site/",
       "name": "Aliao AI",
       "inLanguage": "en",
       "publisher": {
         "@id": "https://aliao.site/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://aliao.site/features.html#webpage",
+      "url": "https://aliao.site/features.html",
+      "name": "Aliao AI — Feature Grid",
+      "description": "Browse Aliao AI's core platform modules: AI Messaging, Customer Growth, AI Marketing, AI Agents and Team Collaboration.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://aliao.site/#website"
+      },
+      "about": {
+        "@id": "https://aliao.site/#software"
       }
     },
     {
@@ -284,76 +306,37 @@
       }
     },
     {
-      "@type": "FAQPage",
-      "@id": "https://aliao.site/features.html#faq",
-      "url": "https://aliao.site/features.html#faq",
-      "inLanguage": "en",
-      "mainEntity": [
+      "@type": "BreadcrumbList",
+      "@id": "https://aliao.site/features.html#breadcrumb",
+      "itemListElement": [
         {
-          "@type": "Question",
-          "name": "What is Aliao AI?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Aliao AI is a unified communication platform combining business messaging, AI agents, customer engagement, private communities, CRM and marketing automation. It replaces fragmented point solutions with one context-aware system."
-          }
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://aliao.site/"
         },
         {
-          "@type": "Question",
-          "name": "Is Aliao another team chat app?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Messaging is the interaction layer, but Aliao connects every conversation to customer intelligence, knowledge, workflows and autonomous agents. It is designed as an AI communication operating system."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Which customer channels does Aliao support?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Aliao brings together native messaging, WhatsApp, Telegram, email, SMS, push notifications and in-app conversations, with more channels available through APIs and webhooks."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can we deploy Aliao in our own infrastructure?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Enterprise customers can choose Aliao Cloud, dedicated regional hosting, private VPC or on-premise deployment based on their security and compliance requirements."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does Aliao protect our data when using AI?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Customer data is not used to train shared models by default. Enterprise controls include approved model routing, data residency, retention policies, human approval gates and complete audit trails."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can developers build custom agents and integrations?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Use Agent Studio, APIs, webhooks, tool calling, plugins and MCP to build agents that connect with your existing stack and business processes."
-          }
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Features",
+          "item": "https://aliao.site/features.html"
         }
       ]
     }
   ]
 }
 </script>
+<!-- @generated:structured-data:end -->
 
-  <footer class="site-footer">
+  <!-- @generated:core-footer:start -->
+<footer class="site-footer">
     <div class="page-shell footer-main">
-      <div class="footer-brand"><a class="brand" href="/" aria-label="Aliao AI home"><span class="brand-mark"><span></span><span></span></span><span>Aliao<sup>AI</sup></span></a><p>One platform. Infinite connections.</p></div>
-      <div class="footer-links">
-        <div><b>Product</b><a href="/features.html#communication">AI Messaging</a><a href="/features.html#growth">Customer Engagement</a><a href="/features.html#agents">AI Agents</a><a href="/features.html#features">Team Workspace</a><a href="/pricing.html">Pricing</a></div>
-        <div><b>Resources</b><a href="/faq.html">FAQ</a><a href="/features.html#developers">Developers</a><a href="/#enterprise">Enterprise</a></div>
-        <div><b>Company</b><a href="mailto:hello@aliao.site">About</a><a href="/blog/">Blog</a><a href="mailto:legal@aliao.site">Contact</a></div>
-      </div>
+      <div class="footer-brand"><a class="brand" href="/" aria-label="Aliao AI home"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span><span>Aliao<sup>AI</sup></span></a><p>One platform. Infinite connections.</p><div><a href="https://www.linkedin.com" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a><a href="https://x.com" aria-label="X"><i data-lucide="twitter"></i></a><a href="https://github.com" aria-label="GitHub"><i data-lucide="github"></i></a></div></div>
+      <div class="footer-links"><div><b>Product</b><a href="/features.html#communication">AI Messaging</a><a href="/features.html#growth">Customer Engagement</a><a href="/features.html#agents">AI Agents</a><a href="/features.html#features">Team Workspace</a><a href="/pricing.html">Pricing</a><a href="/features.html#marketing">AI Marketing</a></div><div><b>Resources</b><a href="/faq.html">FAQ</a><a href="/features.html#developers">API Reference</a><a href="/features.html#enterprise">Enterprise</a></div><div><b>Company</b><a href="mailto:hello@aliao.site">About</a><a href="/blog/">Blog</a><a href="mailto:careers@aliao.site">Careers</a><a href="/features.html#security">Security</a><a href="mailto:hello@aliao.site">Contact</a></div></div>
     </div>
-    <div class="page-shell footer-bottom"><span>© 2026 Aliao AI. All rights reserved.</span><div><a href="/pricing.html">Pricing</a><a href="/faq.html">FAQ</a><nav class="footer-language" aria-label="Choose language"><i data-lucide="globe-2"></i><a href="/" hreflang="en" data-locale-link="en">EN</a><a href="/zh/" hreflang="zh-CN" data-locale-link="zh-CN">中文</a><a href="/ar/" hreflang="ar-AE" data-locale-link="ar-AE">العربية</a></nav></div></div>
+    <div class="page-shell footer-bottom"><span>© 2026 Aliao AI. All rights reserved.</span><div><a href="mailto:legal@aliao.site">Privacy</a><a href="mailto:legal@aliao.site">Terms</a><a href="mailto:legal@aliao.site">Cookies</a><nav class="footer-language" aria-label="Choose language"><i data-lucide="globe-2"></i><a href="/" hreflang="en" data-locale-link="en">EN</a><a href="/zh/" hreflang="zh-CN" data-locale-link="zh-CN">中文</a><a href="/ar/" hreflang="ar-AE" data-locale-link="ar-AE">العربية</a></nav></div></div>
   </footer>
+<!-- @generated:core-footer:end -->
 
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script src="/js/i18n.js" defer></script>

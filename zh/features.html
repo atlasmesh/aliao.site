@@ -14,7 +14,7 @@
   <link rel="alternate" hreflang="zh-CN" href="https://aliao.site/zh/features.html">
   <link rel="alternate" hreflang="ar-AE" href="https://aliao.site/ar/features.html">
   <link rel="alternate" hreflang="x-default" href="https://aliao.site/features.html">
-          <meta property="og:type" content="website">
+  <meta property="og:type" content="website">
   <meta property="og:site_name" content="Aliao AI">
   <meta property="og:title" content="Aliao AI — 功能矩阵">
   <meta property="og:description" content="一站式体验 Aliao AI 的企业级 AI 通讯能力与增长引擎。">
@@ -38,7 +38,8 @@
 <body class="subpage-v2 subpage-features">
   <a class="skip-link" href="#main">跳到主要内容</a>
 
-  <header class="site-header" id="siteHeader">
+  <!-- @generated:core-header:start -->
+<header class="site-header" id="siteHeader">
     <div class="nav-shell">
       <a class="brand" href="/zh/" aria-label="Aliao AI home">
         <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
@@ -59,6 +60,7 @@
         <a href="/zh/features.html#developers">开发者</a>
         <a href="/zh/features.html#enterprise">企业版</a>
         <a href="/zh/pricing.html">价格</a>
+        <a href="/zh/faq.html">常见问题</a>
       </nav>
       <div class="nav-actions">
         <a class="nav-signin" href="/download.html">登录</a>
@@ -85,6 +87,7 @@
       <a href="/zh/features.html#agents">AI Agent</a>
       <a href="/zh/features.html#features">团队协作</a>
       <a href="/zh/pricing.html">价格</a>
+      <a href="/zh/faq.html">常见问题</a>
       <a href="/zh/#cta">免费开始 <i data-lucide="arrow-up-right"></i></a>
       <div class="mobile-languages" aria-label="选择语言">
         <a href="/" hreflang="en" data-locale-link="en">EN</a>
@@ -93,6 +96,7 @@
       </div>
     </nav>
   </header>
+<!-- @generated:core-header:end -->
 
   <main id="main">
     <section class="hero section-dark" id="communication">
@@ -221,19 +225,23 @@
       </div>
     </section>
 
-    <section class="final-cta" id="cta">
+    <!-- @generated:final-cta:start -->
+<section class="final-cta" id="cta">
       <div class="cta-grid" aria-hidden="true"></div>
       <div class="cta-glow" aria-hidden="true"></div>
-      <div class="page-shell">
-        <span class="brand-mark cta-mark"><span></span><span></span></span>
-        <h2>准备好从工具升级到平台吗？</h2>
-        <p>用清晰、快速的试用起步，按你的节奏迈向企业级 AI 通讯。</p>
-        <div><a class="button button-white" href="/zh/#cta" data-track-id="aliao_cta_start">免费开始 <i data-lucide="arrow-right"></i></a><a class="button button-glass" href="/zh/#cta" data-track-id="aliao_cta_demo">预约演示 <i data-lucide="calendar"></i></a></div>
+      <div class="page-shell reveal">
+        <span class="brand-mark cta-mark" aria-hidden="true"><span></span><span></span></span>
+        <h2>AI 驱动每一次对话。</h2>
+        <p>汇聚团队、客户与 AI Agent，将每一次连接转化为增长动力。</p>
+        <div><a class="button button-white" href="mailto:hello@aliao.site?subject=Start%20Free%20with%20Aliao%20AI" data-track-id="aliao_cta_start">免费开始 <i data-lucide="arrow-right"></i></a><a class="button button-glass" href="mailto:sales@aliao.site?subject=Book%20an%20Aliao%20AI%20Demo" data-track-id="aliao_cta_demo">预约演示 <i data-lucide="calendar"></i></a></div>
+        <small>几分钟即可开始，无需信用卡。</small>
       </div>
     </section>
+<!-- @generated:final-cta:end -->
   </main>
 
-  <script type="application/ld+json" id="structured-data">
+  <!-- @generated:structured-data:start -->
+<script type="application/ld+json" id="structured-data">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -243,16 +251,30 @@
       "name": "Aliao AI",
       "url": "https://aliao.site/",
       "email": "hello@aliao.site",
-      "description": "浏览 Aliao AI 的核心能力矩阵：AI Messaging、客户增长、AI Marketing、AI Agents 与 Team Collaboration。"
+      "description": "Aliao AI 将 AI 即时通讯、AI Agent、客户运营、私域社群、CRM 与营销自动化统一在一个智能平台中。"
     },
     {
       "@type": "WebSite",
-      "@id": "https://aliao.site/#website",
-      "url": "https://aliao.site/zh/features.html",
+      "@id": "https://aliao.site/zh/#website",
+      "url": "https://aliao.site/zh/",
       "name": "Aliao AI",
       "inLanguage": "zh-CN",
       "publisher": {
         "@id": "https://aliao.site/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://aliao.site/zh/features.html#webpage",
+      "url": "https://aliao.site/zh/features.html",
+      "name": "Aliao AI — 功能矩阵",
+      "description": "浏览 Aliao AI 的核心能力矩阵：AI Messaging、客户增长、AI Marketing、AI Agents 与 Team Collaboration。",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@id": "https://aliao.site/zh/#website"
+      },
+      "about": {
+        "@id": "https://aliao.site/#software"
       }
     },
     {
@@ -284,76 +306,37 @@
       }
     },
     {
-      "@type": "FAQPage",
-      "@id": "https://aliao.site/zh/features.html#faq",
-      "url": "https://aliao.site/zh/features.html#faq",
-      "inLanguage": "zh-CN",
-      "mainEntity": [
+      "@type": "BreadcrumbList",
+      "@id": "https://aliao.site/zh/features.html#breadcrumb",
+      "itemListElement": [
         {
-          "@type": "Question",
-          "name": "什么是 Aliao AI？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Aliao AI 是一个统一通讯平台，融合企业消息、AI Agent、客户运营、私域社群、CRM 与营销自动化，以一个上下文感知系统替代彼此割裂的单点工具。"
-          }
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://aliao.site/zh/"
         },
         {
-          "@type": "Question",
-          "name": "Aliao 只是另一款团队聊天工具吗？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "不是。消息只是交互层，Aliao 会将每次对话连接到客户智能、知识、工作流与自主 Agent，是为 AI 时代设计的通讯操作系统。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Aliao 支持哪些客户渠道？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Aliao 统一原生消息、WhatsApp、Telegram、电子邮件、SMS、推送与应用内会话，并可通过 API 和 Webhook 接入更多渠道。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Aliao 可以部署在我们自己的基础设施中吗？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "可以。企业客户可根据安全与合规要求选择 Aliao Cloud、区域独享托管、私有 VPC 或本地部署。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "使用 AI 时，Aliao 如何保护我们的数据？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "客户数据默认不会用于训练共享模型。企业控制能力包括模型路由审批、数据驻留、保留策略、人工审批与完整审计轨迹。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "开发者可以构建自定义 Agent 与集成吗？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "可以。使用 Agent Studio、API、Webhook、工具调用、插件与 MCP，构建连接现有技术栈和业务流程的 Agent。"
-          }
+          "@type": "ListItem",
+          "position": 2,
+          "name": "功能",
+          "item": "https://aliao.site/zh/features.html"
         }
       ]
     }
   ]
 }
 </script>
+<!-- @generated:structured-data:end -->
 
-  <footer class="site-footer">
+  <!-- @generated:core-footer:start -->
+<footer class="site-footer">
     <div class="page-shell footer-main">
-      <div class="footer-brand"><a class="brand" href="/zh/" aria-label="Aliao AI home"><span class="brand-mark"><span></span><span></span></span><span>Aliao<sup>AI</sup></span></a><p>一个平台。无限连接。</p></div>
-      <div class="footer-links">
-        <div><b>产品</b><a href="/zh/features.html#communication">AI 消息</a><a href="/zh/features.html#growth">客户运营</a><a href="/zh/features.html#agents">AI Agent</a><a href="/zh/features.html#features">团队工作空间</a><a href="/zh/pricing.html">价格</a></div>
-        <div><b>资源</b><a href="/zh/faq.html">常见问题</a><a href="/zh/features.html#developers">开发者</a><a href="/zh/#enterprise">企业版</a></div>
-        <div><b>公司</b><a href="mailto:hello@aliao.site">关于我们</a><a href="/blog/">博客</a><a href="mailto:legal@aliao.site">联系我们</a></div>
-      </div>
+      <div class="footer-brand"><a class="brand" href="/zh/" aria-label="Aliao AI home"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span><span>Aliao<sup>AI</sup></span></a><p>一个平台。无限连接。</p><div><a href="https://www.linkedin.com" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a><a href="https://x.com" aria-label="X"><i data-lucide="twitter"></i></a><a href="https://github.com" aria-label="GitHub"><i data-lucide="github"></i></a></div></div>
+      <div class="footer-links"><div><b>产品</b><a href="/zh/features.html#communication">AI 消息</a><a href="/zh/features.html#growth">客户运营</a><a href="/zh/features.html#agents">AI Agent</a><a href="/zh/features.html#features">团队工作空间</a><a href="/zh/pricing.html">价格</a><a href="/zh/features.html#marketing">AI 营销</a></div><div><b>资源</b><a href="/zh/faq.html">常见问题</a><a href="/zh/features.html#developers">API 参考</a><a href="/zh/features.html#enterprise">企业版</a></div><div><b>公司</b><a href="mailto:hello@aliao.site">关于我们</a><a href="/blog/">博客</a><a href="mailto:careers@aliao.site">加入我们</a><a href="/zh/features.html#security">安全</a><a href="mailto:hello@aliao.site">联系我们</a></div></div>
     </div>
-    <div class="page-shell footer-bottom"><span>© 2026 Aliao AI。保留所有权利。</span><div><a href="/zh/pricing.html">价格</a><a href="/zh/faq.html">常见问题</a><nav class="footer-language" aria-label="选择语言"><i data-lucide="globe-2"></i><a href="/" hreflang="en" data-locale-link="en">EN</a><a href="/zh/" hreflang="zh-CN" data-locale-link="zh-CN">中文</a><a href="/ar/" hreflang="ar-AE" data-locale-link="ar-AE">العربية</a></nav></div></div>
+    <div class="page-shell footer-bottom"><span>© 2026 Aliao AI。保留所有权利。</span><div><a href="mailto:legal@aliao.site">隐私</a><a href="mailto:legal@aliao.site">条款</a><a href="mailto:legal@aliao.site">Cookie</a><nav class="footer-language" aria-label="选择语言"><i data-lucide="globe-2"></i><a href="/" hreflang="en" data-locale-link="en">EN</a><a href="/zh/" hreflang="zh-CN" data-locale-link="zh-CN">中文</a><a href="/ar/" hreflang="ar-AE" data-locale-link="ar-AE">العربية</a></nav></div></div>
   </footer>
+<!-- @generated:core-footer:end -->
 
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script src="/js/i18n.js" defer></script>

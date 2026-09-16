@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
+import { applyCoreTemplates, buildStructuredData } from "./lib/core-components.mjs";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const projectDir = path.resolve(scriptDir, "..");
@@ -132,15 +133,6 @@ const pages = {
   },
 };
 
-const faqItems = [
-  ["What is Aliao AI?", "Aliao AI is a unified communication platform combining business messaging, AI agents, customer engagement, private communities, CRM and marketing automation. It replaces fragmented point solutions with one context-aware system."],
-  ["Is Aliao another team chat app?", "No. Messaging is the interaction layer, but Aliao connects every conversation to customer intelligence, knowledge, workflows and autonomous agents. It is designed as an AI communication operating system."],
-  ["Which customer channels does Aliao support?", "Aliao brings together native messaging, WhatsApp, Telegram, email, SMS, push notifications and in-app conversations, with more channels available through APIs and webhooks."],
-  ["Can we deploy Aliao in our own infrastructure?", "Yes. Enterprise customers can choose Aliao Cloud, dedicated regional hosting, private VPC or on-premise deployment based on their security and compliance requirements."],
-  ["How does Aliao protect our data when using AI?", "Customer data is not used to train shared models by default. Enterprise controls include approved model routing, data residency, retention policies, human approval gates and complete audit trails."],
-  ["Can developers build custom agents and integrations?", "Yes. Use Agent Studio, APIs, webhooks, tool calling, plugins and MCP to build agents that connect with your existing stack and business processes."],
-];
-
 const createTranslator = (pathname) => {
   const classList = { add() {}, remove() {} };
   const location = { pathname };
@@ -166,56 +158,6 @@ const createTranslator = (pathname) => {
 const replaceMeta = (html, selector, value) => {
   const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return html.replace(new RegExp(`(<meta ${escaped} content=")[^"]*(")`), `$1${value}$2`);
-};
-
-const structuredData = (localeMeta, translate, canonicalUrl) => {
-  const baseUrl = "https://aliao.site/";
-  return JSON.stringify({
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${baseUrl}#organization`,
-        name: "Aliao AI",
-        url: baseUrl,
-        email: "hello@aliao.site",
-        description: localeMeta.description,
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${baseUrl}#website`,
-        url: canonicalUrl,
-        name: "Aliao AI",
-        inLanguage: localeMeta.lang,
-        publisher: { "@id": `${baseUrl}#organization` },
-      },
-      {
-        "@type": "SoftwareApplication",
-        "@id": `${baseUrl}#software`,
-        name: "Aliao AI",
-        alternateName: "Aliao AI Communication Platform",
-        url: canonicalUrl,
-        inLanguage: localeMeta.lang,
-        applicationCategory: "BusinessApplication",
-        operatingSystem: "Web, iOS, Android, macOS, Windows",
-        description: localeMeta.description,
-        brand: { "@id": `${baseUrl}#organization` },
-        featureList: ["AI Messaging", "AI Agents", "Customer Engagement", "Private Communities", "AI CRM", "Marketing Automation"],
-        offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: translate("Free to start · No credit card required · Setup in minutes") },
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${canonicalUrl}#faq`,
-        url: `${canonicalUrl}#faq`,
-        inLanguage: localeMeta.lang,
-        mainEntity: faqItems.map(([question, answer]) => ({
-          "@type": "Question",
-          name: translate(question),
-          acceptedAnswer: { "@type": "Answer", text: translate(answer) },
-        })),
-      },
-    ],
-  }, null, 2);
 };
 
 const localizeLinks = (html, localeRoot) => {
@@ -246,7 +188,10 @@ const addAlternateLinks = (html, relPath) => {
     `  <link rel="alternate" hreflang="x-default" href="${canonicalFor("en", relPath)}">`,
   ];
 
-  return html.replace(/<link rel="alternate"[^>]*hreflang[^>]*>\n?/g, "").replace(/(<link rel="canonical"[^>]*>)/, `$1\n${linkBlock.join("\n")}`);
+  return html
+    .replace(/^[ \t]*<link rel="alternate"[^>]*hreflang[^>]*>\r?\n?/gm, "")
+    .replace(/\n[ \t]*(<meta property="og:type")/, "\n  $1")
+    .replace(/(<link rel="canonical"[^>]*>)/, `$1\n${linkBlock.join("\n")}`);
 };
 
 const makeCanonical = (locale, relPath) => {
@@ -292,14 +237,16 @@ const translateHtml = (html, translate) => {
   }).join("");
 };
 
+const checkMode = process.argv.includes("--check");
+const sourcePages = new Map(Object.values(pages).map((page) => [page.source, fs.readFileSync(path.join(projectDir, page.source), "utf8")]));
+const drift = [];
+
 for (const localeKey of Object.keys(locales)) {
-  if (localeKey === "en") continue;
   const locale = locales[localeKey];
-  const translate = createTranslator(`/${localeKey === "en" ? "" : `${localeKey}/`}`);
+  const translate = localeKey === "en" ? (value) => value : createTranslator(`/${localeKey}/`);
 
   for (const [pageKey, page] of Object.entries(pages)) {
-    const sourcePath = path.join(projectDir, page.source);
-    const source = fs.readFileSync(sourcePath, "utf8");
+    const source = sourcePages.get(page.source);
     const pageMeta = page.localeMeta(localeKey);
     const localeMeta = {
       ...pageMeta,
@@ -309,18 +256,32 @@ for (const localeKey of Object.keys(locales)) {
     const canonicalTag = `<link rel="canonical" href="${canonical}">`;
     const ogUrlTag = `<meta property="og:url" content="${canonical}">`;
 
-    let html = source
+    let html = applyCoreTemplates(source, {
+      pageKey,
+      structuredData: buildStructuredData({
+        canonicalUrl: canonical,
+        description: localeMeta.description,
+        lang: localeMeta.lang,
+        pageKey,
+        pageTitle: localeMeta.title,
+        siteDescription: locale.description,
+        siteUrl: makeCanonical(localeKey, "/"),
+        translate,
+      }),
+    })
       .replace('<html lang="en" dir="ltr" data-locale="en">', `<html lang="${locale.lang}" dir="${locale.dir}" data-locale="${locale.locale}">`)
       .replace(/<title>[^<]*<\/title>/, `<title>${localeMeta.title}</title>`)
       .replace(/<link rel="canonical" href="[^"]*">/, canonicalTag)
       .replace(/<meta property="og:url" content="[^"]*">/, ogUrlTag)
-      .replace(/<script id="i18n-boot">[\s\S]*?<\/script>\n?/, "\n")
-      .replace(/<script type="application\/ld\+json" id="structured-data">[\s\S]*?<\/script>/, `<script type="application/ld+json" id="structured-data">\n${structuredData(localeMeta, translate, canonical)}\n</script>`)
       .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${localeMeta.description}">`)
       .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${localeMeta.ogTitle}">`)
       .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${localeMeta.ogDescription}">`)
       .replace(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${localeMeta.ogTitle}">`)
       .replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${localeMeta.twitterDescription}">`);
+
+    if (localeKey !== "en") {
+      html = html.replace(/<script id="i18n-boot">[\s\S]*?<\/script>\n?/, "\n");
+    }
 
     html = replaceMeta(html, 'name="description"', localeMeta.description);
     html = replaceMeta(html, 'property="og:title"', localeMeta.ogTitle);
@@ -333,9 +294,23 @@ for (const localeKey of Object.keys(locales)) {
 
     const outputDir = path.join(projectDir, locale.root ? locale.root : ".");
     const outputPath = path.join(outputDir, page.source);
-    fs.mkdirSync(outputDir, { recursive: true });
-    fs.writeFileSync(outputPath, html);
     const route = locale.root ? `/${locale.root}${page.relPath}` : page.relPath;
-    console.log(`Generated ${route} (${locale.lang})`);
+    if (checkMode) {
+      const current = fs.existsSync(outputPath) ? fs.readFileSync(outputPath, "utf8") : "";
+      if (current !== html) drift.push(route);
+    } else {
+      fs.mkdirSync(outputDir, { recursive: true });
+      fs.writeFileSync(outputPath, html);
+      console.log(`Generated ${route} (${locale.lang})`);
+    }
   }
+}
+
+if (checkMode) {
+  if (drift.length) {
+    drift.forEach((route) => console.error(`Template drift: ${route}`));
+    console.error("Run: node scripts/generate-language-pages.mjs");
+    process.exit(1);
+  }
+  console.log("Core templates and localized pages are current.");
 }

@@ -2,6 +2,33 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 2.4.0 — 2026-09-16
+
+### User-visible
+
+- Standardized the public Header, Footer and final CTA across Home, Features, FAQ and Pricing in English, Simplified Chinese and UAE Arabic.
+- Added the full product navigation, mobile drawer and language controls to every core route.
+- Added a consistent conversion CTA and global footer to FAQ and Pricing without introducing client-side rendering.
+- Kept localized Arabic navigation, CTA and footer content in static RTL HTML.
+
+### Architecture
+
+- Added `scripts/lib/core-components.mjs` as the single source for core Header, Footer, CTA, Pricing cards and structured-data builders.
+- Updated `scripts/generate-language-pages.mjs` to generate English source components plus Chinese and Arabic static output deterministically.
+- Added generated-boundary markers and `--check` mode so manual component drift fails CI and pre-deploy checks.
+- Centralized JSON-LD generation, added locale-aware WebPage and Breadcrumb graphs, and restricted FAQ schema to pages with visible FAQ content.
+- Expanded deployment gates to include template drift, CSS ownership and SEO/GEO schema validation.
+
+### Verification
+
+- All 12 core language/page combinations pass template freshness and component-contract checks.
+- SEO/GEO validates Organization, WebSite, SoftwareApplication, conditional FAQ and Breadcrumb graphs across every core route.
+- Desktop, 390px mobile and Arabic RTL navigation/CTA/footer output passed browser review without console errors.
+
+### Next
+
+- Stage 2.5 will add deterministic desktop, mobile and RTL visual-regression baselines for release gating.
+
 ## 2.3.0 — 2026-09-16
 
 ### User-visible

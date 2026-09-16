@@ -5,13 +5,29 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const projectDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const pages = [
-  { file: "index.html", lang: "en", phrase: "The answers modern teams need.", canonical: "https://aliao.site/" },
-  { file: "zh/index.html", lang: "zh-CN", phrase: "现代团队需要的清晰答案。", canonical: "https://aliao.site/zh/", staticLocale: true },
-  { file: "ar/index.html", lang: "ar-AE", phrase: "إجابات واضحة للفرق الحديثة.", canonical: "https://aliao.site/ar/", staticLocale: true },
+const localeRoutes = [
+  { root: "", lang: "en", prefix: "" },
+  { root: "zh", lang: "zh-CN", prefix: "/zh" },
+  { root: "ar", lang: "ar-AE", prefix: "/ar" },
 ];
+const pageFamilies = [
+  { source: "index.html", route: "/", faq: true, phrase: { en: "The answers modern teams need.", "zh-CN": "现代团队需要的清晰答案。", "ar-AE": "إجابات واضحة للفرق الحديثة." } },
+  { source: "features.html", route: "/features.html", breadcrumb: true },
+  { source: "faq.html", route: "/faq.html", faq: true, breadcrumb: true },
+  { source: "pricing.html", route: "/pricing.html", breadcrumb: true },
+];
+const pages = localeRoutes.flatMap((locale) => pageFamilies.map((page) => ({
+  ...page,
+  file: locale.root ? `${locale.root}/${page.source}` : page.source,
+  lang: locale.lang,
+  canonical: page.route === "/"
+    ? `https://aliao.site${locale.prefix}/`
+    : `https://aliao.site${locale.prefix}${page.route}`,
+  staticLocale: Boolean(locale.root),
+  phrase: page.phrase?.[locale.lang],
+})));
 
-const requiredTypes = new Set(["Organization", "WebSite", "SoftwareApplication", "FAQPage"]);
+const requiredTypes = new Set(["Organization", "WebSite", "WebPage", "SoftwareApplication"]);
 const failures = [];
 
 for (const page of pages) {
@@ -35,15 +51,24 @@ for (const page of pages) {
   requiredTypes.forEach((type) => {
     if (!types.has(type)) failures.push(`${page.file}: missing ${type} schema`);
   });
+  if (page.faq && !types.has("FAQPage")) failures.push(`${page.file}: missing visible FAQ schema`);
+  if (!page.faq && types.has("FAQPage")) failures.push(`${page.file}: FAQ schema has no matching visible FAQ section`);
+  if (page.breadcrumb && !types.has("BreadcrumbList")) failures.push(`${page.file}: missing BreadcrumbList schema`);
 
   const website = graph.find((item) => item["@type"] === "WebSite");
+  const webPage = graph.find((item) => item["@type"] === "WebPage");
   const application = graph.find((item) => item["@type"] === "SoftwareApplication");
   const faq = graph.find((item) => item["@type"] === "FAQPage");
+  const breadcrumb = graph.find((item) => item["@type"] === "BreadcrumbList");
   if (website?.inLanguage !== page.lang) failures.push(`${page.file}: WebSite language mismatch`);
   if (application?.inLanguage !== page.lang) failures.push(`${page.file}: SoftwareApplication language mismatch`);
-  if (website?.url !== page.canonical) failures.push(`${page.file}: WebSite canonical mismatch`);
-  if (!Array.isArray(faq?.mainEntity) || faq.mainEntity.length < 6) failures.push(`${page.file}: incomplete FAQ schema`);
-  if (!html.includes(page.phrase)) failures.push(`${page.file}: missing static localized answer content`);
+  const localeHome = page.canonical.replace(/(?:features|faq|pricing)\.html$/, "");
+  if (website?.url !== localeHome) failures.push(`${page.file}: WebSite locale URL mismatch`);
+  if (webPage?.url !== page.canonical) failures.push(`${page.file}: WebPage canonical mismatch`);
+  if (webPage?.inLanguage !== page.lang) failures.push(`${page.file}: WebPage language mismatch`);
+  if (page.faq && (!Array.isArray(faq?.mainEntity) || faq.mainEntity.length < 6)) failures.push(`${page.file}: incomplete FAQ schema`);
+  if (page.breadcrumb && (!Array.isArray(breadcrumb?.itemListElement) || breadcrumb.itemListElement.length !== 2)) failures.push(`${page.file}: incomplete BreadcrumbList schema`);
+  if (page.phrase && !html.includes(page.phrase)) failures.push(`${page.file}: missing static localized answer content`);
   if (page.staticLocale && html.includes('id="i18n-boot"')) failures.push(`${page.file}: still depends on localization boot script`);
 }
 

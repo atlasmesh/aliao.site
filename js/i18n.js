@@ -25,6 +25,8 @@
 
   const zh = {
     "Skip to content": "跳到主要内容",
+    "Home": "首页",
+    "Features": "功能",
     "Product": "产品",
     "AI Communication": "AI 通讯",
     "Messaging, calls and collaboration": "消息、通话与协作",
@@ -429,6 +431,8 @@
 
   const ar = {
     "Skip to content": "انتقل إلى المحتوى",
+    "Home": "الرئيسية",
+    "Features": "الميزات",
     "Product": "المنتج",
     "AI Communication": "التواصل الذكي",
     "Messaging, calls and collaboration": "المراسلة والمكالمات والتعاون",

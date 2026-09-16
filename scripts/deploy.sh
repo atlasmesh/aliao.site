@@ -30,8 +30,11 @@ run_step() {
 }
 
 run_step "Generate language pages" "node ./scripts/generate-language-pages.mjs"
+run_step "Template drift checks" "node ./scripts/generate-language-pages.mjs --check"
 run_step "Generate sitemap" "./scripts/generate-sitemap.sh"
 run_step "SEO checks" "./scripts/check-seo.sh"
+run_step "SEO and GEO schema checks" "node ./scripts/check-seo-geo.mjs"
+run_step "CSS architecture checks" "./scripts/check-css-architecture.sh"
 run_step "Pricing structure checks" "./scripts/check-pricing.sh"
 run_step "CTA guard checks" "./scripts/check-cta.sh"
 
