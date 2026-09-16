@@ -1,15 +1,18 @@
 {
   "name": "aliao-site",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "private": true,
   "type": "module",
   "scripts": {
     "generate": "node scripts/generate-language-pages.mjs",
     "serve": "node scripts/serve-static.mjs --port 4175",
-    "test:visual": "node scripts/generate-language-pages.mjs --check && playwright test --config=playwright.config.mjs",
-    "test:visual:update": "node scripts/generate-language-pages.mjs --check && playwright test --config=playwright.config.mjs --update-snapshots"
+    "test:quality": "node scripts/generate-language-pages.mjs --check && playwright test tests/quality --config=playwright.config.mjs",
+    "test:performance": "node scripts/check-performance.mjs",
+    "test:visual": "node scripts/generate-language-pages.mjs --check && playwright test tests/visual --config=playwright.config.mjs",
+    "test:visual:update": "node scripts/generate-language-pages.mjs --check && playwright test tests/visual --config=playwright.config.mjs --update-snapshots"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.13.0",
     "@playwright/test": "1.63.0"
   }
 }

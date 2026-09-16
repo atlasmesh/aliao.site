@@ -2,6 +2,39 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 2.6.0 — 2026-09-16
+
+### Quality gates
+
+- Added automated route, landmark, heading, duplicate-ID, local-link, asset-response and browser-console checks across all 12 core locale/page combinations.
+- Added WCAG 2.2 A/AA audits for the homepage, Features, FAQ, Pricing and UAE Arabic homepage with `@axe-core/playwright`.
+- Added keyboard regression coverage for the mobile navigation and skip-link focus path.
+- Added explicit per-page, per-bundle and aggregate CSS/JavaScript transfer budgets for the static site.
+- Added accessibility, route quality and performance budgets to the pre-deploy pipeline before visual regression.
+
+### Accessibility fixes
+
+- Removed a duplicate `communication` anchor from Features and assigned the Hero a distinct product-overview landmark.
+- Marked decorative product mock-ups as inert and hidden from assistive technology so their non-functional controls are not announced as real actions.
+- Corrected low-contrast copy, labels, pricing details, footer links and light/dark section context across the core experience.
+- Restored the intended light developer-section context and readable product cards on Features.
+
+### Performance
+
+- Added `Content-Length` to the deterministic local server so transfer-size assertions match production semantics.
+- Kept the measured core page, CSS and JavaScript payloads within the committed budgets without removing multilingual or SEO/GEO content.
+
+### Verification
+
+- 18 route, accessibility and keyboard tests pass.
+- Four desktop, mobile and RTL visual baselines remain within the approved threshold.
+- All static performance budgets pass, including aggregate CSS and JavaScript limits.
+- Browser review confirmed the corrected Features sections without console warnings or errors.
+
+### Next
+
+- Stage 2.7 will move these gates into continuous integration and improve asset/font resilience without changing the established visual language.
+
 ## 2.5.0 — 2026-09-16
 
 ### Quality

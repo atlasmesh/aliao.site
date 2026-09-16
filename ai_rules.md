@@ -52,6 +52,8 @@ Scope: `/Users/laok/Documents/GitHub/aliao.site`
 - `node scripts/generate-language-pages.mjs --check` must pass before commit and deployment.
 - Visual baselines are owned by `tests/visual/`; update them only after reviewing an intentional UI change.
 - `npm run test:visual` is a release gate; a screenshot mismatch is a defect to inspect, not a reason to blindly regenerate snapshots.
+- Accessibility and route checks are owned by `tests/quality/`; do not disable an axe rule or route assertion to hide a product defect.
+- Performance budgets are owned by `scripts/check-performance.mjs`; budget increases require measured output and a documented product reason.
 - Bump the changed stylesheet's version query when a production release changes rendered CSS.
 
 ## 5. Responsive and accessibility
@@ -111,6 +113,7 @@ Before completion:
 5. Verify English, Chinese and Arabic; explicitly inspect RTL.
 6. Verify mobile navigation, CTA/modal flow, footer contrast and logo behaviour.
 7. Confirm no browser console errors on representative routes.
+8. Run `npm run test:performance`, `npm run test:quality` and `npm run test:visual`.
 
 ## 11. Upgrade notes and commits
 
@@ -129,5 +132,6 @@ Before completion:
 - [ ] Footer contrast is readable.
 - [ ] Logo behaviour follows the page rule.
 - [ ] Canonical, `hreflang`, JSON-LD and sitemap remain valid.
+- [ ] Route, WCAG, keyboard, performance and visual gates pass.
 - [ ] No new duplicate token system or unexplained override layer was introduced.
 - [ ] Upgrade notes and focused commit are complete.

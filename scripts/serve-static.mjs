@@ -45,6 +45,7 @@ const server = http.createServer((request, response) => {
     }
     response.writeHead(200, {
       "Cache-Control": "no-store",
+      "Content-Length": stats.size,
       "Content-Type": mimeTypes[path.extname(filePath).toLowerCase()] || "application/octet-stream",
     });
     fs.createReadStream(filePath).pipe(response);

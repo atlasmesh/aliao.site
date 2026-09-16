@@ -58,6 +58,11 @@ body.subpage-v2 .pricing-section {
   border-top: 1px solid var(--line);
 }
 
+body.subpage-features .developer-section {
+  background: var(--paper);
+  color: var(--ink);
+}
+
 body.subpage-v2 .product-layout:not(:has(.communication-demo)):not(:has(.growth-demo)) {
   grid-template-columns: minmax(0, 780px);
   justify-content: center;

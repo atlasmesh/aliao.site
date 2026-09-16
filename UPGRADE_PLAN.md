@@ -1,7 +1,7 @@
 # Aliao AI Website Upgrade Plan
 
 Updated: 2026-09-16
-Current target: **2.6 Accessibility and Performance**
+Current target: **2.7 Continuous Integration and Asset Resilience**
 
 ## Goal
 
@@ -22,6 +22,7 @@ js/i18n.js                  Translation catalogue/runtime
 scripts/                    Generation and verification gates
 scripts/lib/core-components.mjs  Core HTML and JSON-LD templates
 tests/visual/               Stable desktop, mobile and RTL baselines
+tests/quality/              Route, WCAG and keyboard release gates
 ```
 
 `css/style.css` was retired in 2.3 after every production consumer and verification script migrated to an owned module. It must not be recreated.
@@ -38,7 +39,8 @@ tests/visual/               Stable desktop, mobile and RTL baselines
 | 2.3 | Replace legacy header/modal/footer runtime styles and retire `style.css` | Complete |
 | 2.4 | Component templates for header, footer, CTA, cards and structured data | Complete |
 | 2.5 | Automated visual regression snapshots for desktop, mobile and RTL | Complete |
-| 2.6 | Automated accessibility checks and performance budgets | Next |
+| 2.6 | Automated accessibility checks and performance budgets | Complete |
+| 2.7 | Continuous integration, font strategy and asset resilience | Next |
 
 ## Migration rules
 
@@ -50,13 +52,21 @@ tests/visual/               Stable desktop, mobile and RTL baselines
 6. Source pages are English; localized core pages are generated and reviewed.
 7. Every stage updates the changelog and produces a focused commit after verification.
 
-## 2.6 work package
+## 2.6 completed work package
 
-- Add automated landmark, heading, label, contrast and keyboard checks on representative routes.
-- Establish practical page-weight and runtime budgets for the static marketing site.
-- Detect broken local links, missing assets and console errors across all generated core routes.
-- Keep accessibility and performance checks deterministic enough to run before every deployment.
-- Document exception handling so genuine product requirements are explicit rather than silently ignored.
+- Automated landmark, heading, duplicate-ID, contrast and keyboard checks cover representative routes.
+- Practical page-weight and aggregate CSS/JavaScript budgets protect the static marketing site.
+- Broken local links, missing assets and console errors are detected across all generated core routes.
+- Accessibility and performance checks run deterministically before every deployment.
+- Decorative product simulations are explicitly inert instead of appearing as unusable controls to assistive technology.
+
+## 2.7 work package
+
+- Run the existing generation, SEO/GEO, architecture, accessibility, performance and visual gates in continuous integration.
+- Audit remote font and third-party asset dependencies, then define a privacy-conscious fallback or self-hosting strategy.
+- Add cache/header verification for production assets without coupling local previews to a hosting provider.
+- Keep baseline updates reviewable and store failed visual artifacts for diagnosis.
+- Preserve the 2.6 budgets; increases require a documented product reason and measured review.
 
 ## Required verification
 
@@ -70,6 +80,8 @@ tests/visual/               Stable desktop, mobile and RTL baselines
 - Desktop and 390px mobile preview.
 - English, Simplified Chinese and UAE Arabic/RTL preview.
 - Browser console error review.
+- `npm run test:performance`.
+- `npm run test:quality`.
 - `npm run test:visual` after installing the pinned Playwright Chromium runtime.
 
 ## Definition of done

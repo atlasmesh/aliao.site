@@ -1,13 +1,13 @@
 import { defineConfig } from "@playwright/test";
 
 export default defineConfig({
-  testDir: "./tests/visual",
+  testDir: "./tests",
   fullyParallel: false,
   forbidOnly: true,
   retries: 0,
   workers: 1,
   reporter: [["line"]],
-  snapshotPathTemplate: "{testDir}/__snapshots__/{arg}{ext}",
+  snapshotPathTemplate: "{testDir}/{testFileDir}/__snapshots__/{arg}{ext}",
   expect: {
     timeout: 10_000,
     toHaveScreenshot: {

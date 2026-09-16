@@ -14,6 +14,13 @@
 - Baselines live in `tests/visual/__snapshots__/` and must be committed with the design change.
 - Never update snapshots only to make a failed test green; inspect the diff and fix unintended layout changes first.
 
+## Accessibility, routes and performance
+
+- Run static generation drift, all 12 core route checks, WCAG audits and keyboard flows: `npm run test:quality`
+- Check page, stylesheet, script and aggregate transfer budgets: `npm run test:performance`
+- Quality tests cover landmark and heading structure, duplicate IDs, local links/assets, browser console failures, mobile navigation, skip-link focus and representative WCAG 2.2 A/AA scans.
+- Performance budgets live in `scripts/check-performance.mjs`; raise them only after a measured and documented product decision.
+
 ## SEO scripts
 
 - Source of truth for SEO indexable pages:
@@ -30,7 +37,7 @@
   - Guards key CTA anchors and action IDs on `index.html` / `download.html`
 - Compatibility wrapper (runs both checks above):
   - `./scripts/check-pricing-structure.sh`
-- Run pre-deploy pipeline (templates + SEO/GEO + CSS + pricing + CTA + visual regression):
+- Run pre-deploy pipeline (templates + SEO/GEO + CSS + pricing + CTA + performance + accessibility + visual regression):
   - `./scripts/deploy.sh`
 - Publish after checks:
   - `./scripts/deploy.sh --deploy`
