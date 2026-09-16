@@ -92,11 +92,11 @@
           description: "即时查看实际交互流程与核心能力。",
           subtitle: "视频演示",
           content: '<div class="modal-doc-content">' +
-            '<video controls autoplay playsinline style="width:100%;border-radius:12px;background:#000">' +
+            '<video class="modal-media modal-media--video" controls autoplay playsinline>' +
             '<source src="' + VIDEO_DEMO_URL + '" type="video/mp4">' +
             "您的浏览器不支持视频播放。" +
             "</video>" +
-            '<p style="margin-top:12px;color:#6b7280;"> <code>js/main.js</code> => <code>VIDEO_DEMO_URL</code> </p>' +
+            '<p class="modal-note modal-note--spaced"><code>js/main.js</code> → <code>VIDEO_DEMO_URL</code></p>' +
             "</div>"
         },
         wechat_contact: {
@@ -104,11 +104,11 @@
           description: "这是微信专用入口，可直接复制微信号并在微信添加。",
           subtitle: "微信咨询",
           content: '<div class="modal-doc-content">' +
-            '<p style="margin-bottom:12px;text-align:center;"><img src="/imges/wx_xiaomeng.png" alt="微信商务咨询二维码" style="width:220px;max-width:100%;height:auto;border-radius:12px;border:1px solid #e5e7eb;"></p>' +
+            '<p class="modal-qr-wrap"><img class="modal-qr-image" src="/imges/wx_xiaomeng.png" alt="微信商务咨询二维码"></p>' +
             '<p><strong>微信号：</strong><span id="wechatIdText">' + WECHAT_ID + "</span></p>" +
-            '<p style="margin-bottom:10px;color:#6b7280;">请在微信中搜索并添加上方微信号。</p>' +
+            '<p class="modal-note">请在微信中搜索并添加上方微信号。</p>' +
             '<button class="btn btn-primary btn-full" type="button" id="copyWechatBtn">复制微信号</button>' +
-            '<p style="margin-top:14px;font-size:13px;color:#6b7280;">移动端可尝试直接打开微信：<a href="weixin://" style="color:#1677ff;">weixin://</a></p>' +
+            '<p class="modal-note modal-note--spaced">移动端可尝试直接打开微信：<a class="modal-inline-link" href="weixin://">weixin://</a></p>' +
             "</div>"
         },
         contact_panel: {
@@ -152,7 +152,7 @@
             "<p>请选择平台：</p>" +
             '<p><a class="btn btn-primary btn-full" href="' + BIZ_LINKS.iosDownload + '" target="_blank" rel="noopener noreferrer">iOS 安装指引</a></p>' +
             '<p><a class="btn btn-outline btn-full" href="' + BIZ_LINKS.androidDownload + '" target="_blank" rel="noopener noreferrer">Android 安装包下载</a></p>' +
-            '<p style="margin-top:10px;color:#6b7280;">如需企业签名包或定制包，请直接联系商务顾问。</p>' +
+            '<p class="modal-note modal-note--spaced">如需企业签名包或定制包，请直接联系商务顾问。</p>' +
             "</div>"
         },
         demo_hub: {
@@ -186,19 +186,19 @@
           title: "会话与消息流",
           description: "产品截图可放大查看细节。",
           subtitle: "截图预览",
-          content: '<div class="modal-doc-content"><img src="/assets/screenshots/chat-sample.svg" alt="会话与消息流样例图" style="width:100%;height:auto;border-radius:12px;border:1px solid #dbe8ff;background:#fff;"></div>'
+          content: '<div class="modal-doc-content"><img class="modal-preview-image" src="/assets/screenshots/chat-sample.svg" alt="会话与消息流样例图"></div>'
         },
         shot_admin_preview: {
           title: "管理后台总览",
           description: "产品截图可放大查看细节。",
           subtitle: "截图预览",
-          content: '<div class="modal-doc-content"><img src="/assets/screenshots/admin-sample.svg" alt="管理后台总览样例图" style="width:100%;height:auto;border-radius:12px;border:1px solid #dbe8ff;background:#fff;"></div>'
+          content: '<div class="modal-doc-content"><img class="modal-preview-image" src="/assets/screenshots/admin-sample.svg" alt="管理后台总览样例图"></div>'
         },
         shot_audit_preview: {
           title: "审计与风控视图",
           description: "产品截图可放大查看细节。",
           subtitle: "截图预览",
-          content: '<div class="modal-doc-content"><img src="/assets/screenshots/audit-sample.svg" alt="审计与风控视图样例图" style="width:100%;height:auto;border-radius:12px;border:1px solid #dbe8ff;background:#fff;"></div>'
+          content: '<div class="modal-doc-content"><img class="modal-preview-image" src="/assets/screenshots/audit-sample.svg" alt="审计与风控视图样例图"></div>'
         },
         console_demo_access: {
           title: "管理后台体验入口",
@@ -247,7 +247,7 @@
             "<li><strong>安全白皮书</strong> - 加密、审计、权限模型</li>" +
             "<li><strong>多端接入</strong> - iOS / Android / Web / PC</li>" +
             "</ul>" +
-            '<p style="margin-top:20px;color:#6b7280;"><strong>访问地址:</strong> docs.aliao.site</p>' +
+            '<p class="modal-note modal-note--spaced"><strong>访问地址:</strong> docs.aliao.site</p>' +
             "</div>",
           cta: "开始查看文档",
           subtitle: "默认入口"
@@ -389,7 +389,7 @@
             "<li><strong>接口接入</strong> - 用户、消息、群组、通知</li>" +
             "<li><strong>运维指南</strong> - 监控、备份、故障排查</li>" +
             "</ul>" +
-            '<p style="margin-top:20px;color:#6b7280;"><strong>访问地址:</strong> docs.aliao.site</p>' +
+            '<p class="modal-note modal-note--spaced"><strong>访问地址:</strong> docs.aliao.site</p>' +
             "</div>",
           cta: "前往文档中心",
           subtitle: "价格页 CTA"
@@ -741,7 +741,7 @@
 
           const successMsg = document.createElement("div");
           successMsg.className = "form-success";
-          successMsg.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" style="vertical-align:middle;margin-right:6px"><circle cx="10" cy="10" r="10" fill="#10b981"/><path d="M6 10l3 3 5-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>提交已处理，我们会尽快联系你。';
+          successMsg.innerHTML = '<svg class="form-success-icon" width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="#287a57"/><path d="M6 10l3 3 5-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>提交已处理，我们会尽快联系你。';
           form.parentNode.insertBefore(successMsg, form);
           form.style.display = "none";
           setTimeout(() => self.closeActive(), 2500);

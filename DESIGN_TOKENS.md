@@ -1,6 +1,6 @@
 # Aliao AI Design Tokens — v7
 
-The executable source of truth is [`css/tokens.css`](css/tokens.css). This document explains intent; values must not be copied into page-local style blocks.
+The executable source of truth is [`css/tokens.css`](css/tokens.css). Shared interactive components consume it through [`css/components/runtime.css`](css/components/runtime.css); values must not be copied into page-local style blocks.
 
 ## Brand direction
 

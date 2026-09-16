@@ -85,98 +85,6 @@ body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enter
   padding: 0;
 }
 
-/* Header — same silhouette and restraint as the homepage. */
-body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .header {
-  height: 76px;
-  position: sticky;
-  top: 0;
-  z-index: 300;
-  border: 0;
-  border-bottom: 1px solid var(--sub-dark-line);
-  background: #0d0d10;
-  color: white;
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  box-shadow: none;
-}
-
-body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .header.scrolled {
-  background: rgba(13, 13, 16, .96);
-  border-bottom-color: rgba(255, 255, 255, .12);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, .18);
-}
-
-body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .header-inner {
-  height: 76px;
-  gap: 38px;
-}
-
-body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .brand {
-  gap: 10px;
-  color: white;
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: -.04em;
-}
-
-.brand-mark-v2 {
-  width: 31px;
-  height: 31px;
-  position: relative;
-  flex: 0 0 auto;
-  overflow: hidden;
-  border-radius: 9px;
-  background: white;
-}
-
-.brand-mark-v2::before,
-.brand-mark-v2::after {
-  content: "";
-  position: absolute;
-  border: 2px solid #09090a;
-  border-radius: 50%;
-}
-
-.brand-mark-v2::before { width: 13px; height: 13px; left: 6px; top: 6px; }
-.brand-mark-v2::after { width: 10px; height: 10px; right: 5px; bottom: 5px; background: white; }
-
-.brand-name-v2 sup {
-  margin-left: 3px;
-  color: #a3a3aa;
-  font-family: "Geist Mono", monospace;
-  font-size: 8px;
-  font-weight: 500;
-  letter-spacing: .08em;
-  vertical-align: super;
-}
-
-body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .nav {
-  display: flex;
-  gap: 4px;
-  margin-left: 0;
-}
-
-body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .nav a {
-  padding: 9px 11px;
-  border-radius: 9px;
-  color: #a7a7ae;
-  font-size: 13px;
-  font-weight: 500;
-  background: transparent;
-}
-
-body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .nav a:hover,
-body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .nav a[aria-current="page"] {
-  color: white;
-  background: rgba(255, 255, 255, .07);
-}
-
-body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .nav-actions {
-  display: flex;
-  margin-left: auto;
-  gap: 10px;
-}
-
 /* Buttons */
 body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .btn {
   min-height: 44px;
@@ -640,36 +548,6 @@ body.case-article-enterprise .cta h2 {
   text-wrap: balance;
 }
 
-.footer {
-  padding: 30px 0;
-  border-top: 1px solid var(--sub-dark-line);
-  background: var(--sub-black);
-  color: #6e6e77;
-}
-
-body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .floating-btns {
-  right: 20px;
-  gap: 9px;
-}
-
-body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .float-btn,
-body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .float-btn--green,
-body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .float-btn--yellow,
-body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .float-btn--blue {
-  width: 44px;
-  height: 44px;
-  border: 1px solid rgba(255, 255, 255, .12);
-  background: rgba(20, 20, 25, .92);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, .2);
-  backdrop-filter: blur(14px);
-}
-
-body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .float-btn:hover {
-  border-color: rgba(185, 176, 255, .48);
-  background: #24222d;
-  transform: translateY(-2px);
-}
-
 /* Download — retain the custom product illustrations but bring their shell and
    hierarchy into the homepage's product-led system. */
 body.download-page .download-hero {
@@ -757,11 +635,13 @@ body.error-v2 {
   font-family: "Geist", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-body.error-v2 .header { border-bottom: 1px solid var(--sub-dark-line); background: rgba(7,7,8,.85); }
 body.error-v2 .error-page {
   min-height: 0;
   position: relative;
   overflow: hidden;
+  display: grid;
+  align-content: center;
+  justify-items: center;
   place-content: center;
   padding: 60px 20px;
 }
@@ -782,7 +662,7 @@ body.error-v2 .error-page::before {
 body.error-v2 .error-card {
   position: relative;
   z-index: 1;
-  width: min(700px, 100%);
+  width: min(700px, calc(100vw - 40px));
   padding: 58px 38px;
   border: 1px solid var(--sub-dark-line);
   border-radius: 28px;
@@ -790,6 +670,7 @@ body.error-v2 .error-card {
   color: white;
   box-shadow: 0 40px 100px rgba(0,0,0,.4);
   backdrop-filter: blur(16px);
+  text-align: center;
 }
 
 body.error-v2 .error-code {
@@ -810,77 +691,6 @@ body.error-v2 .error-desc { color: var(--sub-dark-muted); font-size: 16px; }
   body.compare-enterprise .compare-hero-grid { grid-template-columns: 1fr; gap: 46px; }
   body.compare-enterprise .compare-board { max-width: 760px; }
   body.download-page .download-hero-grid { gap: 45px; }
-}
-
-@media (max-width: 900px) {
-  body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .nav,
-  body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .nav-actions { display: none; }
-
-  body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .nav-toggle { display: flex; }
-
-  body.nav-open:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .header {
-    z-index: 350;
-  }
-
-  body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .nav.open {
-    width: min(320px, 86vw);
-    height: 100dvh;
-    position: fixed;
-    inset: 0 0 0 auto;
-    z-index: 340;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 84px 18px 24px;
-    border-left: 1px solid var(--sub-dark-line);
-    background: rgba(13, 13, 16, .98);
-    box-shadow: -30px 0 80px rgba(0, 0, 0, .38);
-    color: white;
-    overflow-y: auto;
-    transform: none;
-  }
-
-  body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .nav.open a {
-    width: 100%;
-    min-height: 48px;
-    display: flex;
-    align-items: center;
-    padding: 0 14px;
-    border-radius: 10px;
-    color: #b8b8c0;
-    font-size: 15px;
-  }
-
-  body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .nav.open a:hover,
-  body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .nav.open a[aria-current="page"] {
-    background: rgba(255, 255, 255, .07);
-    color: white;
-  }
-
-  body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .nav-close {
-    width: 42px;
-    height: 42px;
-    position: absolute;
-    top: 17px;
-    right: 18px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0;
-    border: 1px solid var(--sub-dark-line);
-    border-radius: 11px;
-    background: rgba(255, 255, 255, .055);
-  }
-
-  body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .nav-close span {
-    background: white;
-  }
-
-  body:is(.download-page, .blog-enterprise, .blog-article-enterprise, .cases-enterprise, .case-article-enterprise, .compare-enterprise) .nav-mask {
-    z-index: 330;
-    background: rgba(4, 4, 7, .66);
-    backdrop-filter: blur(3px);
-  }
 }
 
 @media (max-width: 680px) {

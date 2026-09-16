@@ -1,7 +1,7 @@
 # Aliao AI Website Upgrade Plan
 
-Updated: 2026-09-15
-Current target: **2.2 Architecture Foundation**
+Updated: 2026-09-16
+Current target: **2.4 Component Templates**
 
 ## Goal
 
@@ -12,7 +12,9 @@ Evolve Aliao AI continuously without accumulating page-level patches. The end st
 ```text
 css/tokens.css              Design decisions only
 css/aliao-ai.css            Shared product and marketing components
-css/subpages.css            Secondary-page layouts during migration
+css/components/runtime.css  Interactive secondary-page shell
+css/subpages.css            Secondary-page content layouts
+css/pages/*.css             Page-family layouts
 css/page-nav-enhance.css    Scroll progress and quick navigation only
 js/aliao-ai.js              New navigation and motion runtime
 js/shared-header.js         Editorial-page shared header
@@ -20,7 +22,7 @@ js/i18n.js                  Translation catalogue/runtime
 scripts/                    Generation and verification gates
 ```
 
-`css/style.css` is a legacy dependency. It will be reduced by moving still-used components into explicit modules, verifying them, and deleting dead or duplicated selectors. It must not receive new visual systems.
+`css/style.css` was retired in 2.3 after every production consumer and verification script migrated to an owned module. It must not be recreated.
 
 ## Release stages
 
@@ -31,8 +33,8 @@ scripts/                    Generation and verification gates
 | 2.2-A | Homepage-aligned secondary pages and responsive visual QA | Complete |
 | 2.2-B | Canonical v7 tokens, current rules, upgrade notes and focused commits | Complete |
 | 2.2-C | Extract inline styles from download/editorial/case/compare pages | Complete |
-| 2.3 | Replace legacy header/modal/footer runtime styles and retire dead `style.css` rules | Next |
-| 2.4 | Component templates for header, footer, CTA, cards and structured data | Planned |
+| 2.3 | Replace legacy header/modal/footer runtime styles and retire `style.css` | Complete |
+| 2.4 | Component templates for header, footer, CTA, cards and structured data | Next |
 | 2.5 | Automated visual regression snapshots for desktop, mobile and RTL | Planned |
 
 ## Migration rules
@@ -45,13 +47,13 @@ scripts/                    Generation and verification gates
 6. Source pages are English; localized core pages are generated and reviewed.
 7. Every stage updates the changelog and produces a focused commit after verification.
 
-## 2.3 work package
+## 2.4 work package
 
-- Inventory the selectors in `style.css` that are still used by secondary pages.
-- Move shared header, mobile navigation, modal, footer and floating-action runtime styles into owned component modules.
-- Remove duplicate and dead legacy selectors after representative interaction tests pass.
-- Replace remaining legacy blue variables in functional components with canonical semantic tokens.
-- Update pages to stop loading `style.css` once their final dependency is removed.
+- Define reusable HTML templates for the public header, footer, CTA groups and editorial cards.
+- Make localized page generation consume shared template data instead of copying structural markup.
+- Centralize Organization, WebSite, SoftwareApplication, Breadcrumb and FAQ structured-data builders.
+- Preserve static localized output, keyboard semantics and crawlable content.
+- Add template drift checks before removing the remaining duplicated HTML structures.
 
 ## Required verification
 

@@ -17,27 +17,6 @@ body.cases-enterprise .container {
   max-width: 1200px;
 }
 
-body.cases-enterprise .header {
-  background: rgba(7, 12, 24, 0.84);
-  border-bottom-color: rgba(148, 163, 184, 0.18);
-}
-
-body.cases-enterprise .header.scrolled {
-  background: rgba(7, 12, 24, 0.94);
-  box-shadow: 0 8px 22px rgba(2, 6, 23, 0.45);
-}
-
-body.cases-enterprise .brand,
-body.cases-enterprise .nav a {
-  color: #e6efff;
-}
-
-body.cases-enterprise .nav a:hover,
-body.cases-enterprise .nav a[aria-current="page"] {
-  color: #7dd3fc;
-  background: rgba(56, 189, 248, 0.12);
-}
-
 body.cases-enterprise .pricing-hero,
 body.cases-enterprise .pricing {
   background: transparent;
@@ -60,18 +39,6 @@ body.cases-enterprise .section-desc,
 body.cases-enterprise .price-desc,
 body.cases-enterprise .pricing-features li {
   color: #9fb0cd;
-}
-
-body.cases-enterprise .btn.btn-primary {
-  background: linear-gradient(135deg, #0ea5e9, #2563eb);
-  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.34);
-}
-
-body.cases-enterprise .btn.btn-outline,
-body.cases-enterprise .btn.btn-outline-light {
-  border: 1px solid rgba(148, 163, 184, 0.42);
-  background: rgba(15, 23, 42, 0.44);
-  color: #e6efff;
 }
 
 body.cases-enterprise .pricing-card {
@@ -205,11 +172,6 @@ body.cases-enterprise .pricing-card {
   font-size: 14px;
 }
 
-.nav-actions .btn {
-  min-width: 118px;
-  justify-content: center;
-}
-
 .cases-final-cta {
   background: linear-gradient(135deg, #0b1223 0%, #0b1b36 50%, #0a2747 100%);
   padding: 84px 0;
@@ -232,11 +194,6 @@ body.cases-enterprise .pricing-card {
   gap: 12px;
   justify-content: center;
   flex-wrap: wrap;
-}
-
-body.cases-enterprise .footer {
-  background: linear-gradient(180deg, #070d18 0%, #050913 100%);
-  border-top: 1px solid rgba(148, 163, 184, 0.18);
 }
 
 .insight-toolbar {
@@ -406,8 +363,6 @@ body.case-article-enterprise .pricing-hero,body.case-article-enterprise .pricing
 body.case-article-enterprise .section-head h1,body.case-article-enterprise .section-head h2,body.case-article-enterprise .private-item h4,body.case-article-enterprise .cta h2{color:#f8fbff;letter-spacing:-.02em}
 body.case-article-enterprise .pricing-hero h1{font-family:"Space Grotesk","Noto Sans SC",sans-serif;font-size:clamp(34px,4vw,54px);line-height:1.1;max-width:920px;margin:0 auto}
 body.case-article-enterprise .section-desc,body.case-article-enterprise .private-item p{color:#9fb0cd}
-body.case-article-enterprise .btn.btn-primary{background:linear-gradient(135deg,#0ea5e9,#2563eb);box-shadow:0 12px 30px rgba(37,99,235,.34)}
-body.case-article-enterprise .btn.btn-outline,body.case-article-enterprise .btn.btn-outline-light{border:1px solid rgba(148,163,184,.42);background:rgba(15,23,42,.44);color:#e6efff}
 body.case-article-enterprise .private-item{border-color:rgba(148,163,184,.24);background:linear-gradient(180deg,rgba(15,23,42,.78),rgba(10,16,30,.86));box-shadow:0 16px 34px rgba(2,6,23,.34)}
 .case-kicker{display:inline-flex;align-items:center;gap:8px;border-radius:999px;border:1px solid rgba(56,189,248,.4);color:#7dd3fc;background:rgba(56,189,248,.1);padding:7px 12px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:14px}
 .case-context{background:rgba(7,12,24,.82)}
@@ -420,4 +375,3 @@ body.case-article-enterprise .private-item{border-color:rgba(148,163,184,.24);ba
 .case-mid-actions{display:flex;gap:10px;flex-wrap:wrap}
 @media (max-width:1024px){.case-context-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:768px){.case-context-grid{grid-template-columns:1fr}}
-body.case-article-enterprise .footer{background:linear-gradient(180deg,#070d18 0%,#050913 100%);border-top:1px solid rgba(148,163,184,.18)}

@@ -22,23 +22,6 @@
     linear-gradient(180deg, var(--download-surface-soft) 0%, var(--download-surface) 38%);
 }
 
-.download-page .header {
-  background: rgba(255, 255, 255, 0.88);
-  border-bottom: 1px solid var(--download-border);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-}
-
-.download-page .nav a[aria-current="page"] {
-  background: #eef4ff;
-  color: var(--download-brand);
-  box-shadow: none;
-}
-
-.download-page .nav-actions .btn.btn-primary {
-  box-shadow: none;
-}
-
 .download-hero {
   padding: 42px 0 24px;
   border-bottom: 1px solid var(--download-border-soft);
@@ -275,78 +258,6 @@
   max-width: 1120px;
 }
 
-.download-page .footer {
-  margin-top: 8px;
-  padding: 0;
-  background:
-    linear-gradient(180deg, var(--download-surface) 0%, var(--download-surface-muted) 100%);
-  border-top: 1px solid var(--download-border);
-}
-
-.download-page .footer-inner {
-  padding: 22px 0 26px;
-  display: grid;
-  justify-items: center;
-  gap: 10px;
-}
-
-.download-page .footer-info {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0;
-  padding: 4px;
-  border: 1px solid var(--download-border);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.74);
-  box-shadow: 0 12px 34px rgba(15, 23, 42, 0.04);
-  color: #475569;
-}
-
-.download-page .footer-info span {
-  min-height: 32px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  transition: background-color 180ms ease, color 180ms ease;
-  cursor: pointer;
-}
-
-.download-page .footer .footer-info [data-footer-contact],
-.download-page .footer .footer-info [data-copy-domain] {
-  color: #475569;
-  border: 0;
-  background: transparent;
-  opacity: 1;
-  transform: none;
-}
-
-.download-page .footer-info span + span {
-  margin-left: 2px;
-}
-
-.download-page .footer-info span:hover,
-.download-page .footer-info span:focus-visible,
-.download-page .footer .footer-info [data-footer-contact]:hover,
-.download-page .footer .footer-info [data-copy-domain]:hover,
-.download-page .footer .footer-info [data-footer-contact]:focus-visible,
-.download-page .footer .footer-info [data-copy-domain]:focus-visible {
-  background: var(--download-brand-soft);
-  color: var(--download-brand);
-  outline: none;
-  border: 0;
-  transform: none;
-}
-
-.download-page .footer-copy {
-  color: var(--download-faint);
-  font-size: 12px;
-}
-
 .download-directory {
   border: 1px solid var(--download-border);
   border-radius: 28px;
@@ -405,11 +316,6 @@
   border-radius: 8px;
   background: var(--download-surface-soft);
   border: 1px solid var(--download-border);
-}
-
-.nav-actions .btn {
-  min-width: 118px;
-  justify-content: center;
 }
 
 .download-directory-list {
@@ -665,11 +571,6 @@
 
   .download-platforms {
     padding: 0 0 4px;
-  }
-
-  .download-page .footer-inner {
-    padding: 18px 0 22px;
-    gap: 12px;
   }
 
   .download-directory-head {

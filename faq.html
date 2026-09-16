@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;family=Noto+Sans+Arabic:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/aliao-ai.css">
+  <link rel="stylesheet" href="/css/aliao-ai.css?v=20260916-1">
   <link rel="stylesheet" href="/css/subpages.css">
 </head>
 <body class="subpage-v2 subpage-faq">
@@ -64,8 +64,24 @@
           </div>
         </div>
         <a class="button button-nav" href="/#cta" data-track-id="aliao_hero_start">Start free <i data-lucide="arrow-up-right"></i></a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileNav">
+          <span></span><span></span>
+        </button>
       </div>
     </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
+      <a href="/features.html">Product</a>
+      <a href="/features.html#developers">Developers</a>
+      <a href="/features.html#enterprise">Enterprise</a>
+      <a href="/pricing.html">Pricing</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="/#cta">Start free <i data-lucide="arrow-up-right"></i></a>
+      <div class="mobile-languages" aria-label="Choose language">
+        <a href="/" hreflang="en" data-locale-link="en">EN</a>
+        <a href="/zh/" hreflang="zh-CN" data-locale-link="zh-CN">中文</a>
+        <a href="/ar/" hreflang="ar-AE" data-locale-link="ar-AE">العربية</a>
+      </div>
+    </nav>
   </header>
 
   <main id="main">

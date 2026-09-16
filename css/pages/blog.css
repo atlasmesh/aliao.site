@@ -17,27 +17,6 @@ body.blog-enterprise .container {
   max-width: 1200px;
 }
 
-body.blog-enterprise .header {
-  background: rgba(7, 12, 24, 0.84);
-  border-bottom-color: rgba(148, 163, 184, 0.18);
-}
-
-body.blog-enterprise .header.scrolled {
-  background: rgba(7, 12, 24, 0.94);
-  box-shadow: 0 8px 22px rgba(2, 6, 23, 0.45);
-}
-
-body.blog-enterprise .brand,
-body.blog-enterprise .nav a {
-  color: #e6efff;
-}
-
-body.blog-enterprise .nav a:hover,
-body.blog-enterprise .nav a[aria-current="page"] {
-  color: #7dd3fc;
-  background: rgba(56, 189, 248, 0.12);
-}
-
 body.blog-enterprise .pricing-hero,
 body.blog-enterprise .pricing {
   background: transparent;
@@ -59,18 +38,6 @@ body.blog-enterprise .pricing-hero h1 {
 body.blog-enterprise .section-desc,
 body.blog-enterprise .price-desc {
   color: #9fb0cd;
-}
-
-body.blog-enterprise .btn.btn-primary {
-  background: linear-gradient(135deg, #0ea5e9, #2563eb);
-  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.34);
-}
-
-body.blog-enterprise .btn.btn-outline,
-body.blog-enterprise .btn.btn-outline-light {
-  border: 1px solid rgba(148, 163, 184, 0.42);
-  background: rgba(15, 23, 42, 0.44);
-  color: #e6efff;
 }
 
 body.blog-enterprise .pricing-card {
@@ -263,11 +230,6 @@ body.blog-enterprise .pricing-card {
   flex-wrap: wrap;
 }
 
-body.blog-enterprise .footer {
-  background: linear-gradient(180deg, #070d18 0%, #050913 100%);
-  border-top: 1px solid rgba(148, 163, 184, 0.18);
-}
-
 .insight-toolbar {
   margin: 0 0 18px;
   display: flex;
@@ -387,27 +349,6 @@ body.blog-article-enterprise .container {
   max-width: 1200px;
 }
 
-body.blog-article-enterprise .header {
-  background: rgba(7, 12, 24, 0.84);
-  border-bottom-color: rgba(148, 163, 184, 0.18);
-}
-
-body.blog-article-enterprise .header.scrolled {
-  background: rgba(7, 12, 24, 0.94);
-  box-shadow: 0 8px 22px rgba(2, 6, 23, 0.45);
-}
-
-body.blog-article-enterprise .brand,
-body.blog-article-enterprise .nav a {
-  color: #e6efff;
-}
-
-body.blog-article-enterprise .nav a:hover,
-body.blog-article-enterprise .nav a[aria-current="page"] {
-  color: #7dd3fc;
-  background: rgba(56, 189, 248, 0.12);
-}
-
 body.blog-article-enterprise .pricing-hero,
 body.blog-article-enterprise .pricing-private {
   background: transparent;
@@ -431,18 +372,6 @@ body.blog-article-enterprise .pricing-hero h1 {
 body.blog-article-enterprise .section-desc,
 body.blog-article-enterprise .private-item p {
   color: #9fb0cd;
-}
-
-body.blog-article-enterprise .btn.btn-primary {
-  background: linear-gradient(135deg, #0ea5e9, #2563eb);
-  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.34);
-}
-
-body.blog-article-enterprise .btn.btn-outline,
-body.blog-article-enterprise .btn.btn-outline-light {
-  border: 1px solid rgba(148, 163, 184, 0.42);
-  background: rgba(15, 23, 42, 0.44);
-  color: #e6efff;
 }
 
 body.blog-article-enterprise .private-item {
@@ -545,11 +474,6 @@ body.blog-article-enterprise .private-item {
   gap: 12px;
   justify-content: center;
   flex-wrap: wrap;
-}
-
-body.blog-article-enterprise .footer {
-  background: linear-gradient(180deg, #070d18 0%, #050913 100%);
-  border-top: 1px solid rgba(148, 163, 184, 0.18);
 }
 
 @media (max-width: 1024px) {

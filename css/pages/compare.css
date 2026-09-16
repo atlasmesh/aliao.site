@@ -17,27 +17,6 @@ body.compare-enterprise .container {
   max-width: 1200px;
 }
 
-body.compare-enterprise .header {
-  background: rgba(7, 12, 24, 0.84);
-  border-bottom-color: rgba(148, 163, 184, 0.18);
-}
-
-body.compare-enterprise .header.scrolled {
-  background: rgba(7, 12, 24, 0.94);
-  box-shadow: 0 8px 22px rgba(2, 6, 23, 0.45);
-}
-
-body.compare-enterprise .brand,
-body.compare-enterprise .nav a {
-  color: #e6efff;
-}
-
-body.compare-enterprise .nav a:hover,
-body.compare-enterprise .nav a[aria-current="page"] {
-  color: #7dd3fc;
-  background: rgba(56, 189, 248, 0.12);
-}
-
 body.compare-enterprise .section-head h1,
 body.compare-enterprise .section-head h2,
 body.compare-enterprise .compare-card h3,
@@ -52,18 +31,6 @@ body.compare-enterprise .compare-panel p,
 body.compare-enterprise .compare-table td,
 body.compare-enterprise .compare-table th {
   color: #9fb0cd;
-}
-
-body.compare-enterprise .btn.btn-primary {
-  background: linear-gradient(135deg, #0ea5e9, #2563eb);
-  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.34);
-}
-
-body.compare-enterprise .btn.btn-outline,
-body.compare-enterprise .btn.btn-outline-light {
-  border: 1px solid rgba(148, 163, 184, 0.42);
-  background: rgba(15, 23, 42, 0.44);
-  color: #e6efff;
 }
 
 .compare-hero {
@@ -484,11 +451,6 @@ body.compare-enterprise .btn.btn-outline-light {
   gap: 12px;
   justify-content: center;
   flex-wrap: wrap;
-}
-
-body.compare-enterprise .footer {
-  background: linear-gradient(180deg, #070d18 0%, #050913 100%);
-  border-top: 1px solid rgba(148, 163, 184, 0.18);
 }
 
 @media (max-width: 1024px) {

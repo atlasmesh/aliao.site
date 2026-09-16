@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;family=Noto+Sans+Arabic:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/aliao-ai.css">
+  <link rel="stylesheet" href="/css/aliao-ai.css?v=20260916-1">
   <link rel="stylesheet" href="/css/subpages.css">
 </head>
 <body class="subpage-v2 subpage-pricing">
@@ -63,8 +63,24 @@
           </div>
         </div>
         <a class="button button-nav" href="/zh/#cta" data-track-id="aliao_hero_start">免费开始 <i data-lucide="arrow-up-right"></i></a>
+        <button class="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="mobileNav">
+          <span></span><span></span>
+        </button>
       </div>
     </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="移动导航" hidden>
+      <a href="/zh/features.html">产品</a>
+      <a href="/zh/features.html#developers">开发者</a>
+      <a href="/zh/features.html#enterprise">企业版</a>
+      <a href="/zh/pricing.html">价格</a>
+      <a href="/zh/faq.html">常见问题</a>
+      <a href="/zh/#cta">免费开始 <i data-lucide="arrow-up-right"></i></a>
+      <div class="mobile-languages" aria-label="选择语言">
+        <a href="/" hreflang="en" data-locale-link="en">EN</a>
+        <a href="/zh/" hreflang="zh-CN" data-locale-link="zh-CN">中文</a>
+        <a href="/ar/" hreflang="ar-AE" data-locale-link="ar-AE">العربية</a>
+      </div>
+    </nav>
   </header>
 
   <main id="pricingMain">

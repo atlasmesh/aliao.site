@@ -1,6 +1,6 @@
 # AI Rules — Aliao AI Website
 
-Last updated: 2026-09-15
+Last updated: 2026-09-16
 Scope: `/Users/laok/Documents/GitHub/aliao.site`
 
 ## 1. Product and audience
@@ -38,13 +38,16 @@ Scope: `/Users/laok/Documents/GitHub/aliao.site`
 
 - `css/tokens.css`: canonical design decisions and compatibility aliases.
 - `css/aliao-ai.css`: homepage and shared product components.
-- `css/subpages.css`: canonical secondary-page layouts during the migration period.
-- `css/style.css`: legacy runtime dependency; reduce and retire it according to `UPGRADE_PLAN.md`.
+- `css/components/runtime.css`: shared reset, header, navigation, controls, footer, floating actions and modal UI.
+- `css/subpages.css`: canonical secondary-page content layouts only.
+- `css/pages/*.css`: page-family layouts for download, blog, cases and comparison pages.
+- `css/style.css` is retired and must not be recreated or referenced.
 - `css/page-nav-enhance.css`: scroll progress and quick navigation only.
 - Prefer changing the source component over adding a stronger selector later.
 - Never solve a conflict with an unexplained `!important`.
 - Before adding a selector, search existing styles and modify the owning module when possible.
 - Shared navigation is owned by `js/shared-header.js`; do not duplicate its HTML across editorial pages.
+- Bump the changed stylesheet's version query when a production release changes rendered CSS.
 
 ## 5. Responsive and accessibility
 

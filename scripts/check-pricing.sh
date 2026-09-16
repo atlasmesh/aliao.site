@@ -3,7 +3,7 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PRICING_FILE="$ROOT_DIR/pricing.html"
-STYLE_FILE="$ROOT_DIR/css/style.css"
+STYLE_FILE="$ROOT_DIR/css/aliao-ai.css"
 
 errors=0
 
@@ -50,13 +50,12 @@ echo "Checking pricing style guards..."
 if [[ ! -f "$STYLE_FILE" ]]; then
   error "Missing file: $STYLE_FILE"
 else
-  must_have "$STYLE_FILE" '--pricing-badge-top:' "pricing badge variables"
-  must_have "$STYLE_FILE" '--pricing-ribbon-top:' "pricing ribbon variables"
-  must_have "$STYLE_FILE" '\.pricing-card \.badge \{' "pricing badge style block"
+  must_have "$STYLE_FILE" '\.subpage-pricing \.pricing-card \{' "pricing card style block"
+  must_have "$STYLE_FILE" '\.subpage-pricing \.pricing-card \.badge \{' "pricing badge style block"
   must_have "$STYLE_FILE" 'z-index: 2;' "badge layer guard"
-  must_have "$STYLE_FILE" '\.pricing-ribbon \{' "pricing ribbon style block"
+  must_have "$STYLE_FILE" '\.subpage-pricing \.pricing-ribbon \{' "pricing ribbon style block"
   must_have "$STYLE_FILE" 'z-index: 3;' "ribbon layer guard"
-  must_have "$STYLE_FILE" 'transform: rotate\(var\(--pricing-ribbon-angle\)\);' "ribbon variable transform"
+  must_have "$STYLE_FILE" 'transform: rotate\(40deg\);' "ribbon transform"
 fi
 
 if ((errors > 0)); then
