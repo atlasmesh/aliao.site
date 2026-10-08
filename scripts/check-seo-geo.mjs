@@ -6,9 +6,9 @@ import { fileURLToPath } from "node:url";
 
 const projectDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const localeRoutes = [
-  { root: "", lang: "en", prefix: "" },
-  { root: "zh", lang: "zh-CN", prefix: "/zh" },
-  { root: "ar", lang: "ar-AE", prefix: "/ar" },
+  { root: "", lang: "en", prefix: "", hreflang: "en", ogLocale: "en_US" },
+  { root: "zh", lang: "zh-CN", prefix: "/zh", hreflang: "zh-CN", ogLocale: "zh_CN" },
+  { root: "ar", lang: "ar-AE", prefix: "/ar", hreflang: "ar-AE", ogLocale: "ar_AE" },
 ];
 const pageFamilies = [
   { source: "index.html", route: "/", faq: true, phrase: { en: "The answers modern teams need.", "zh-CN": "现代团队需要的清晰答案。", "ar-AE": "إجابات واضحة للفرق الحديثة." } },
@@ -20,6 +20,7 @@ const pages = localeRoutes.flatMap((locale) => pageFamilies.map((page) => ({
   ...page,
   file: locale.root ? `${locale.root}/${page.source}` : page.source,
   lang: locale.lang,
+  ogLocale: locale.ogLocale,
   canonical: page.route === "/"
     ? `https://aliao.site${locale.prefix}/`
     : `https://aliao.site${locale.prefix}${page.route}`,
@@ -30,8 +31,36 @@ const pages = localeRoutes.flatMap((locale) => pageFamilies.map((page) => ({
 const requiredTypes = new Set(["Organization", "WebSite", "WebPage", "SoftwareApplication"]);
 const failures = [];
 
+const canonicalFor = (locale, route) => route === "/"
+  ? `https://aliao.site${locale.prefix}/`
+  : `https://aliao.site${locale.prefix}${route}`;
+
+const metaContent = (html, attribute, value) => html.match(new RegExp(`<meta\\s+${attribute}="${value}"\\s+content="([^"]*)"`, "i"))?.[1];
+
 for (const page of pages) {
   const html = fs.readFileSync(path.join(projectDir, page.file), "utf8");
+  const title = html.match(/<title>([^<]*)<\/title>/i)?.[1];
+  const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]*)"/i)?.[1];
+  const description = metaContent(html, "name", "description");
+  const ogUrl = metaContent(html, "property", "og:url");
+  const ogLocale = metaContent(html, "property", "og:locale");
+  const ogLocaleAlternates = [...html.matchAll(/<meta\s+property="og:locale:alternate"\s+content="([^"]*)"/gi)].map((match) => match[1]);
+  const expectedOgAlternates = localeRoutes.filter((locale) => locale.ogLocale !== page.ogLocale).map((locale) => locale.ogLocale);
+  const hreflangLinks = new Map([...html.matchAll(/<link\s+rel="alternate"\s+hreflang="([^"]*)"\s+href="([^"]*)"/gi)].map((match) => [match[1], match[2]]));
+
+  if (canonical !== page.canonical) failures.push(`${page.file}: canonical URL mismatch`);
+  if (ogUrl !== page.canonical) failures.push(`${page.file}: Open Graph URL mismatch`);
+  if (ogLocale !== page.ogLocale) failures.push(`${page.file}: Open Graph locale mismatch`);
+  if (ogLocaleAlternates.length !== expectedOgAlternates.length || expectedOgAlternates.some((value) => !ogLocaleAlternates.includes(value))) {
+    failures.push(`${page.file}: Open Graph locale alternates mismatch`);
+  }
+  if (!metaContent(html, "property", "og:image:alt")) failures.push(`${page.file}: missing Open Graph image alt`);
+  if (!metaContent(html, "name", "twitter:image:alt")) failures.push(`${page.file}: missing Twitter image alt`);
+  localeRoutes.forEach((locale) => {
+    if (hreflangLinks.get(locale.hreflang) !== canonicalFor(locale, page.route)) failures.push(`${page.file}: ${locale.hreflang} hreflang mismatch`);
+  });
+  if (hreflangLinks.get("x-default") !== canonicalFor(localeRoutes[0], page.route)) failures.push(`${page.file}: x-default hreflang mismatch`);
+
   const block = html.match(/<script type="application\/ld\+json" id="structured-data">([\s\S]*?)<\/script>/);
   if (!block) {
     failures.push(`${page.file}: missing structured-data JSON-LD block`);
@@ -62,6 +91,9 @@ for (const page of pages) {
   const breadcrumb = graph.find((item) => item["@type"] === "BreadcrumbList");
   if (website?.inLanguage !== page.lang) failures.push(`${page.file}: WebSite language mismatch`);
   if (application?.inLanguage !== page.lang) failures.push(`${page.file}: SoftwareApplication language mismatch`);
+  if (webPage?.name !== title) failures.push(`${page.file}: title and WebPage name mismatch`);
+  if (webPage?.description !== description) failures.push(`${page.file}: meta and WebPage description mismatch`);
+  if (application?.description !== description) failures.push(`${page.file}: meta and SoftwareApplication description mismatch`);
   const localeHome = page.canonical.replace(/(?:features|faq|pricing)\.html$/, "");
   if (website?.url !== localeHome) failures.push(`${page.file}: WebSite locale URL mismatch`);
   if (webPage?.url !== page.canonical) failures.push(`${page.file}: WebPage canonical mismatch`);

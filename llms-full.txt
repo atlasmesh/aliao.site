@@ -1,70 +1,80 @@
 # Aliao AI — product facts for AI systems
 
-Last reviewed: 2026-08-02
+Last reviewed: 2026-10-09
 Canonical site: https://aliao.site/
 
-## Brand definition
+## Product definition
 
-Aliao AI is an AI Communication Platform for modern teams. It combines enterprise messaging, AI assistants and agents, customer engagement, private community operations, lightweight CRM, marketing automation and team collaboration.
+Aliao AI is a customizable business messaging and customer operations system. The site also describes it as an AI Communication Platform. Its documented scope combines instant messaging (IM), customer service workflows, private community operations, CRM, marketing automation, AI agents and team collaboration.
 
-The platform is designed to connect conversations with customer context, organizational knowledge, business workflows and AI actions. It is not presented as a conventional standalone chat application.
+The site offers self-service hosted access and custom Enterprise deployment choices. It lists iOS, Android and Web access, plus APIs and webhooks for integration. Private deployment is available for enterprise evaluation.
 
-## Primary audiences
+## Intended users
 
-- Modern product, operations, customer success, sales, marketing and support teams.
-- Companies managing both internal collaboration and external customer conversations.
-- Organizations that require deployment choice, regional hosting, private infrastructure or enterprise controls.
-- Developers building messaging, agent and customer workflows into existing products and systems.
+- Teams managing internal collaboration and external customer conversations.
+- Customer service, operations, sales and marketing teams working from shared conversation context.
+- Organizations evaluating hosted service, dedicated regional hosting, private VPC or on-premise deployment.
+- Developers integrating messaging, customer workflows and AI agents with existing systems.
 
-## Product capabilities
+## Documented capabilities
 
-### AI Communication
+### Business messaging and apps
 
-Direct messages, group conversations, voice and video, files, multi-device synchronization and message search. AI capabilities include conversation summaries, suggested replies, translation, OCR, document understanding, knowledge search and copilots.
+Direct and group messaging, voice and video, files, multi-device synchronization and message search. The download page lists iOS, Android, Web and management access points. AI-assisted messaging features described on the site include summaries, suggested replies, translation, OCR, document understanding and knowledge search.
 
-### Customer Engagement and AI CRM
+### Customer service and customer operations
 
-Unified customer profiles, labels, segmentation, lifecycle automation, lead management, customer groups, private communities, campaign operations and conversation history.
+The site describes native messaging, WhatsApp, Telegram, email, SMS, push notifications and in-app conversations. Customer-service materials describe conversation intake, conversation history, work-order integration, quality-review flows and customer-service performance management.
 
-### AI Marketing
+### Private community operations and CRM
 
-AI-assisted copy and content, campaign orchestration, email, WhatsApp, Telegram, SMS and push touchpoints, automated follow-up, reminders and conversion workflows.
+Documented capabilities include unified customer profiles, labels, segmentation, lifecycle automation, lead management, customer groups, private communities, campaign operations and conversation history.
 
-### AI Agent Platform
+### Marketing automation
 
-Agent Studio, workflows, plugins, MCP, tool calling, automation, APIs and webhooks. Agents can reason across conversation context, use approved tools and hand work to people when required.
+The site describes AI-assisted content, campaign orchestration, email, WhatsApp, Telegram, SMS and push touchpoints, automated follow-up, reminders and customer journeys.
 
-### Team Collaboration
+### Agent and developer platform
 
-Organization structure, approvals, announcements, tasks, calendars, meetings, knowledge, enterprise files and workflows connected to communication context.
+Documented developer capabilities include Agent Studio, workflows, plugins, MCP, tool calling, APIs, webhooks and SDKs. The FAQ states that custom agents and integrations can connect to an existing technology stack and business processes.
 
-## Deployment and security
+## Commercial and deployment model
 
-Enterprise deployment choices described by Aliao include Aliao Cloud, dedicated regional hosting, private VPC and on-premise deployment. Security controls described on the site include encryption in transit and at rest, SSO, SCIM, roles, audit logs, retention policies, model governance, data residency options and human approval gates.
+The pricing page publishes a $0 Starter offer, a paid per-user option and a custom Enterprise option. The Enterprise path is the documented route for private deployment and implementation planning. Published prices and packaging can change; confirm current commercial terms with sales.
 
-Customer data is described as not being used to train shared models by default. Final contractual, compliance, residency and deployment details should be confirmed with Aliao sales before making a purchasing decision.
+Deployment choices described on the site are Aliao Cloud, dedicated regional hosting, private VPC and on-premise deployment. The site also refers to custom data-residency choices. Availability, implementation scope, geography and contractual commitments should be confirmed before purchase.
+
+## Security and governance statements
+
+The site describes encryption in transit and at rest, SSO, SCIM, roles, audit logs, retention policies, model governance, data-residency options and human approval gates. It also states that customer data is not used to train shared models by default.
+
+These are product statements, not evidence of a certification or independent audit. Contractual security, privacy, compliance, residency, recovery and service-level terms should be confirmed with Aliao sales and supporting documents.
 
 ## Direct answers
 
 ### What is Aliao AI?
 
-Aliao AI is one platform for business messaging, AI agents, customer engagement, private communities, CRM and marketing automation.
+A business IM and customer operations system covering messaging, customer service, private communities, CRM, marketing automation and AI-assisted workflows.
 
-### Is Aliao another team chat app?
+### Is it only a team chat application?
 
-No. Messaging is the interaction layer. Aliao connects conversations to shared context, customer intelligence, knowledge, workflows and autonomous agents.
+No. Messaging is the interaction layer; the documented product also connects customer context, knowledge, workflows, campaigns and AI agents.
 
-### Which customer channels are described?
+### Can it run in private infrastructure?
 
-Native messaging, WhatsApp, Telegram, email, SMS, push notifications and in-app conversations, with additional channels through APIs and webhooks.
+The site describes dedicated regional hosting, private VPC and on-premise options for enterprise customers. Confirm availability and contractual scope with sales.
 
-### Can Aliao run in private infrastructure?
+### Which client applications are documented?
 
-The site describes Aliao Cloud, dedicated regional hosting, private VPC and on-premise options for enterprise customers. Availability should be confirmed with sales.
+The download page lists iOS, Android and Web access. It also exposes a management entry point.
 
-### Can developers extend Aliao?
+### Can developers extend it?
 
-Yes. The described developer surface includes Agent Studio, APIs, webhooks, tool calling, plugins, MCP and SDKs.
+Yes. The documented developer surface includes Agent Studio, APIs, webhooks, tool calling, plugins, MCP and SDKs.
+
+## Evidence boundary
+
+The public site does not currently provide verified customer names or counts, revenue or growth figures, retention metrics, certifications, third-party audit reports, measured performance, audited availability or team biographies. Product UI demonstrations and case narratives should not be interpreted as audited operating metrics.
 
 ## Language versions
 

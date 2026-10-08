@@ -4,22 +4,16 @@
       lang: "en",
       dir: "ltr",
       short: "EN",
-      title: "Aliao AI — The AI Communication Platform for Modern Teams",
-      description: "Aliao AI unifies AI messaging, AI agents, customer engagement, private communities, CRM and marketing automation in one intelligent communication platform.",
     },
     "zh-CN": {
       lang: "zh-CN",
       dir: "ltr",
       short: "中文",
-      title: "Aliao AI｜面向现代团队的 AI 通讯平台",
-      description: "Aliao AI 将 AI 即时通讯、AI Agent、客户运营、私域社群、CRM 与营销自动化统一在一个智能平台中。",
     },
     "ar-AE": {
       lang: "ar-AE",
       dir: "rtl",
       short: "عربي",
-      title: "Aliao AI — منصة التواصل بالذكاء الاصطناعي للفرق الحديثة",
-      description: "تجمع Aliao AI المراسلة الذكية ووكلاء الذكاء الاصطناعي وتفاعل العملاء والمجتمعات الخاصة وإدارة علاقات العملاء وأتمتة التسويق في منصة واحدة.",
     },
   };
 
@@ -52,6 +46,12 @@
     "Modern Teams.": "智能平台。",
     "Unify messaging, AI agents, customer conversations, private communities and marketing automation into one intelligent platform.": "将即时通讯、AI Agent、客户会话、私域社群与营销自动化统一到一个智能平台。",
     "Free to start · No credit card required · Setup in minutes": "免费开始 · 无需信用卡 · 几分钟即可完成设置",
+    "Business Messaging": "企业即时通讯",
+    "Customer Service": "客户服务",
+    "Private Community Operations": "私域社群运营",
+    "Marketing Automation": "营销自动化",
+    "Private Deployment": "私有化部署",
+    "Starter includes up to 10 members, unlimited messages, 100 AI actions per month and 3 integrations.": "入门版最多支持 10 名成员、无限消息、每月 100 次 AI 操作和 3 个集成。",
     "Unified Inbox": "统一收件箱",
     "Search conversations": "搜索会话",
     "All": "全部",
@@ -458,6 +458,12 @@
     "Modern Teams.": "الفرق الحديثة.",
     "Unify messaging, AI agents, customer conversations, private communities and marketing automation into one intelligent platform.": "وحّد المراسلة ووكلاء الذكاء الاصطناعي ومحادثات العملاء والمجتمعات الخاصة وأتمتة التسويق في منصة ذكية واحدة.",
     "Free to start · No credit card required · Setup in minutes": "ابدأ مجاناً · لا حاجة لبطاقة ائتمان · إعداد خلال دقائق",
+    "Business Messaging": "مراسلة الأعمال",
+    "Customer Service": "خدمة العملاء",
+    "Private Community Operations": "تشغيل المجتمعات الخاصة",
+    "Marketing Automation": "أتمتة التسويق",
+    "Private Deployment": "النشر الخاص",
+    "Starter includes up to 10 members, unlimited messages, 100 AI actions per month and 3 integrations.": "تتضمن خطة Starter ما يصل إلى 10 أعضاء ورسائل غير محدودة و100 إجراء AI شهرياً و3 تكاملات.",
     "Unified Inbox": "صندوق وارد موحّد",
     "Search conversations": "ابحث في المحادثات",
     "All": "الكل",
@@ -848,9 +854,6 @@
   document.documentElement.lang = config.lang;
   document.documentElement.dir = config.dir;
   document.documentElement.dataset.locale = locale;
-  document.title = config.title;
-  document.querySelector('meta[name="description"]')?.setAttribute("content", config.description);
-
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const textNodes = [];
   while (walker.nextNode()) textNodes.push(walker.currentNode);
