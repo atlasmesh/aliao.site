@@ -40,7 +40,7 @@ tests/quality/              Route, WCAG and keyboard release gates
 | 2.4 | Component templates for header, footer, CTA, cards and structured data | Complete |
 | 2.5 | Automated visual regression snapshots for desktop, mobile and RTL | Complete |
 | 2.6 | Automated accessibility checks and performance budgets | Complete |
-| 2.7 | Continuous integration, font strategy and asset resilience | Complete for CI gates and documentation; production headers and font self-hosting pending |
+| 2.7 | Continuous integration, font strategy and asset resilience | Complete for CI gates and documentation; production header and font self-hosting changes shipped; remaining follow-ups listed below |
 
 ## Migration rules
 
@@ -85,7 +85,7 @@ tests/quality/              Route, WCAG and keyboard release gates
 ### Post-2.7 follow-up
 
 - Response headers are declared in `_headers` (2.8 branch) and gated by `test:headers`; verify real staging responses after deploy.
-- Implement the reviewed font self-hosting plan as a separate visual-change work package, including licence artifacts, local WOFF2 files and unchanged-baseline review.
+- Font self-hosting is implemented (`fonts/`, see `docs/FONT_STRATEGY.md`). Remaining: resolve the Space Grotesk references and review third-party analytics scripts.
 
 ## Required verification
 

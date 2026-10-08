@@ -1,5 +1,7 @@
 # Font Resilience and Self-Hosting Strategy
 
+> **Status (2026-10-08): implemented.** Geist, Geist Mono, Noto Sans SC and Noto Sans Arabic are self-hosted from `fonts/` (official Fontsource variable WOFF2, SIL OFL 1.1; provenance, versions, SHA-256 hashes and licences in `fonts/README.md`). All Google Fonts links, preconnects and the `css/subpages.css` import were removed. Family names, fallback stacks and weight ranges are unchanged, and the visual baselines were not updated. The text below is the original plan and rationale. Space Grotesk remains unresolved.
+
 This document turns the Google Fonts findings in `docs/ASSET_AUDIT.md` into a migration plan. This work package made no network requests, downloaded no fonts and did not change the rendered CSS.
 
 ## Current inventory

@@ -2,7 +2,17 @@
 
 All material Aliao AI website upgrades are recorded here.
 
-## 2.8.0 (in progress) — 2026-10-08
+## 2.9.0 (in progress) — 2026-10-08
+
+### Self-hosted fonts
+
+- Replaced Google Fonts with self-hosted variable WOFF2 files in `fonts/` (Geist, Geist Mono, Noto Sans SC, Noto Sans Arabic) from the official Fontsource packages, with OFL licences, versions and SHA-256 hashes recorded in `fonts/README.md`.
+- Removed every `fonts.googleapis.com` / `fonts.gstatic.com` reference (page `<link>`s, preconnects and the `css/subpages.css` import); external asset domains dropped from 7 to 5. Pages no longer send visitors' connection metadata to Google for fonts.
+- Kept family names, fallback stacks and weight ranges (400-700, Mono 400-500) so typography is unchanged; the four visual baselines pass without being updated. Fonts are split by `unicode-range`, so a Chinese page downloads only the subsets it uses.
+- Added a 30-day `Cache-Control` rule for `/fonts/*` and included `fonts/` in the header check. Preloaded the Latin Geist face.
+- Not changed: the unresolved Space Grotesk references, and analytics scripts (Baidu, Matomo), which remain third-party.
+
+## 2.8.0 — 2026-10-08
 
 ### Production response headers
 
