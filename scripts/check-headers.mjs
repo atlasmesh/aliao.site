@@ -9,7 +9,7 @@ const draftPath = "docs/HEADER_POLICY_DRAFT.md";
 const minimumStaticMaxAge = 60 * 60;
 const maximumUnversionedMaxAge = 30 * 24 * 60 * 60;
 const minimumFingerprintedMaxAge = 365 * 24 * 60 * 60;
-const ignoredDirectories = new Set(["node_modules", "playwright-report", "test-results"]);
+const ignoredDirectories = new Set(["__MACOSX", "dist", "node_modules", "playwright-report", "test-results"]);
 const staticExtensions = new Set([
   ".avif", ".css", ".gif", ".ico", ".jpeg", ".jpg", ".js", ".mjs", ".mp3", ".mp4",
   ".ogg", ".png", ".svg", ".webm", ".webmanifest", ".webp", ".woff", ".woff2",
@@ -136,6 +136,19 @@ if (assetsDirectory) headerCandidates.add(path.resolve(root, assetsDirectory, "_
 const headerFiles = [...headerCandidates]
   .filter((filePath) => readIfFile(filePath) !== null)
   .sort((left, right) => left.localeCompare(right, "en"));
+
+// Directories that must never be published as static assets.
+const mustBeIgnored = [".git", "node_modules", "src", "wrangler.jsonc"];
+const assetsIgnoreSource = assetsDirectory ? readIfFile(path.resolve(root, assetsDirectory, ".assetsignore")) : null;
+if (assetsDirectory && assetsDirectory === ".") {
+  const ignored = new Set((assetsIgnoreSource || "").split(/\r?\n/).map((line) => line.trim()).filter((line) => line && !line.startsWith("#")));
+  const missing = mustBeIgnored.filter((entry) => !ignored.has(entry));
+  if (missing.length > 0) {
+    console.error(`ERROR: assets directory is the repository root but .assetsignore does not exclude: ${missing.join(", ")}.`);
+    console.error("These would be published as public static files on deploy.");
+    process.exit(1);
+  }
+}
 
 console.log("Production response header check");
 if (wranglerSource) {
