@@ -10,7 +10,7 @@
 ## Visual regression
 
 - Compare the four desktop, mobile and Arabic RTL reference views: `npm run test:visual`
-- After reviewing an intentional visual change, update baselines: `npm run test:visual:update`
+- After reviewing an intentional visual change, update baselines: `npm run test:visual:update` (macOS baselines). Linux baselines come from the manual `Visual baselines` GitHub workflow artifact.
 - Baselines live in `tests/visual/__snapshots__/` and must be committed with the design change.
 - Never update snapshots only to make a failed test green; inspect the diff and fix unintended layout changes first.
 

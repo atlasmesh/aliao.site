@@ -58,8 +58,19 @@ jobs:
       - name: Run route, accessibility and keyboard tests
         run: npm run test:quality
 
+      - name: Detect committed Linux visual baselines
+        id: baselines
+        run: |
+          if ls tests/visual/__snapshots__/*-linux.png >/dev/null 2>&1; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::No Linux visual baselines committed; run the 'Visual baselines' workflow and commit its artifact."
+          fi
+
       - name: Run visual regression tests
         id: visual
+        if: ${{ steps.baselines.outputs.present == 'true' }}
         run: npm run test:visual
 
       - name: Upload visual failure artifacts

@@ -9,6 +9,7 @@ All material Aliao AI website upgrades are recorded here.
 - Added a GitHub Actions quality workflow for pushes and pull requests covering clean dependency installation, the pinned Playwright Chromium runtime, generated-page drift, JavaScript syntax, SEO/GEO, CTA, Pricing, CSS architecture, performance, accessibility, route, keyboard and visual gates.
 - Added failed visual-test artifact upload for `test-results` so screenshot differences, traces and diagnostics remain reviewable.
 - Added deterministic external-asset audit freshness verification to CI.
+- Made visual baselines platform-specific and added a manual `Visual baselines` workflow that generates Linux baselines as a reviewable artifact; the Quality workflow skips the visual step with a warning until they are committed.
 
 ### Asset resilience audit
 
