@@ -152,7 +152,7 @@ for (const locale of localeRoutes) {
 
   const homepagePlans = [...homepageHtml.matchAll(/<span class="plan-name">([\s\S]*?)<\/span>/g)].map((match) => textContent(match[1]));
   const pricingBlock = pricingHtml.match(/<!-- @generated:pricing-plans:start -->([\s\S]*?)<!-- @generated:pricing-plans:end -->/)?.[1] || "";
-  const pricingPlans = [...pricingBlock.matchAll(/<h3>([\s\S]*?)<\/h3>/g)].map((match) => textContent(match[1]));
+  const pricingPlans = [...pricingBlock.matchAll(/<h2>([\s\S]*?)<\/h2>/g)].map((match) => textContent(match[1]));
   if (homepagePlans.length !== 3 || JSON.stringify(homepagePlans) !== JSON.stringify(pricingPlans)) {
     failures.push(`${homepageFile}: homepage plan names do not match ${pricingFile}`);
   }

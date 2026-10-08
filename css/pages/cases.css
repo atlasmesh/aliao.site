@@ -360,7 +360,7 @@ body.case-article-enterprise{background:radial-gradient(980px 420px at 88% -10%,
 body.case-article-enterprise section{padding:92px 0;border-top:1px solid rgba(148,163,184,.08)}
 body.case-article-enterprise .container{max-width:1200px}
 body.case-article-enterprise .pricing-hero,body.case-article-enterprise .pricing-private{background:transparent}
-body.case-article-enterprise .section-head h1,body.case-article-enterprise .section-head h2,body.case-article-enterprise .private-item h4,body.case-article-enterprise .cta h2{color:#f8fbff;letter-spacing:-.02em}
+body.case-article-enterprise .section-head h1,body.case-article-enterprise .section-head h2,body.case-article-enterprise .private-item h2,body.case-article-enterprise .cta h2{color:#f8fbff;letter-spacing:-.02em}
 body.case-article-enterprise .pricing-hero h1{font-family:"Space Grotesk","Noto Sans SC",sans-serif;font-size:clamp(34px,4vw,54px);line-height:1.1;max-width:920px;margin:0 auto}
 body.case-article-enterprise .section-desc,body.case-article-enterprise .private-item p{color:#9fb0cd}
 body.case-article-enterprise .private-item{border-color:rgba(148,163,184,.24);background:linear-gradient(180deg,rgba(15,23,42,.78),rgba(10,16,30,.86));box-shadow:0 16px 34px rgba(2,6,23,.34)}

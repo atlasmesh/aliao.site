@@ -28,9 +28,8 @@
   <meta name="twitter:description" content="查看入门版、成长版、定制企业版与私有化部署。">
   <meta name="twitter:image" content="https://aliao.site/assets/og-aliao-ai.png">
   <meta name="twitter:image:alt" content="Aliao AI 企业 IM 价格与部署方案">
-  <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
-  <link rel="stylesheet" href="/css/aliao-ai.css?v=20261009-2">
+  <link rel="stylesheet" href="/css/aliao-ai.css?v=20261009-3">
   <link rel="stylesheet" href="/css/subpages.css">
 </head>
 <body class="subpage-v2 subpage-pricing">
@@ -45,8 +44,8 @@
       </a>
       <nav class="desktop-nav" aria-label="Main navigation">
         <div class="nav-menu">
-          <button type="button">产品 <i data-lucide="chevron-down"></i></button>
-          <div class="nav-dropdown">
+          <button type="button" aria-expanded="false" aria-controls="productMenu">产品 <i data-lucide="chevron-down"></i></button>
+          <div class="nav-dropdown" id="productMenu">
             <a href="/zh/features.html"><i data-lucide="layout-grid"></i><span><b>全部功能</b><small>产品能力与集成</small></span></a>
             <a href="/zh/features.html#communication"><i data-lucide="message-square"></i><span><b>AI 通讯</b><small>消息、通话与协作</small></span></a>
             <a href="/zh/features.html#growth"><i data-lucide="users"></i><span><b>AI 客户增长</b><small>客户生命周期与运营</small></span></a>
@@ -88,7 +87,7 @@
       <a href="/cases/">案例</a>
       <a href="/blog/">技术文章</a>
       <a href="/zh/#cta">免费开始 <i data-lucide="arrow-up-right"></i></a>
-      <div class="mobile-languages" aria-label="选择语言">
+      <div class="mobile-languages" role="group" aria-label="选择语言">
         <a href="/" hreflang="en" data-locale-link="en">EN</a>
         <a href="/zh/" hreflang="zh-CN" data-locale-link="zh-CN">中文</a>
         <a href="/ar/" hreflang="ar-AE" data-locale-link="ar-AE">العربية</a>
@@ -110,12 +109,12 @@
 <section class="pricing section-light" id="pricing">
       <div class="page-shell">
         <div class="section-header centered">
-          <div class="billing-toggle"><button class="active" type="button" data-billing="monthly">月付</button><button type="button" data-billing="annual">年付 <span>节省 20%</span></button></div>
+          <div class="billing-toggle"><button class="active" aria-pressed="true">月付</button><button aria-pressed="false">年付 <span>节省 20%</span></button></div>
         </div>
         <div class="pricing-grid">
           <article class="pricing-card pricing-card--intl">
             <div class="badge">入门版</div>
-            <h3>入门版</h3>
+            <h2>入门版</h2>
             <p>适合开始使用智能通讯的小型团队。</p>
             <div class="price"><b>$0</b> <span>/ 用户 / 月</span></div>
             <a class="button price-button" href="/zh/#cta">免费开始</a>
@@ -128,7 +127,7 @@
           </article>
           <article class="pricing-card highlight">
             <div class="badge">最受欢迎</div>
-            <h3>成长版</h3>
+            <h2>成长版</h2>
             <p>适合连接工作、客户与 AI 的现代团队。</p>
             <div class="price"><b data-monthly="$18" data-annual="$14">$18</b> <span>/ 用户 / 月</span></div>
             <a class="button button-white" href="/zh/#cta">免费开始</a>
@@ -143,7 +142,7 @@
           <article class="pricing-card pricing-card--enterprise">
             <div class="badge">企业版</div>
             <div class="pricing-ribbon">推荐</div>
-            <h3>企业版</h3>
+            <h2>企业版</h2>
             <p>适合需要控制力、规模化与部署选择的组织。</p>
             <div class="price"><b>定制</b></div>
             <a class="button price-button" href="/zh/pricing.html#enterprise-contact">联系销售</a>
@@ -283,7 +282,6 @@
 </script>
 <!-- @generated:structured-data:end -->
 
-  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script src="/js/i18n.js" defer></script>
   <script src="/js/aliao-ai.js" defer></script>
 </body>

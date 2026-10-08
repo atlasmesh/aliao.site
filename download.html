@@ -31,7 +31,7 @@
   <link rel="shortcut icon" href="/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/imges/icon_180x180.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="/css/components/runtime.css?v=20260916-2">
+  <link rel="stylesheet" href="/css/components/runtime.css?v=20261009-1">
   <link rel="stylesheet" href="/css/pages/download.css?v=20260916-2">
   <script type="application/ld+json">
     {
@@ -79,19 +79,12 @@
       ]
     }
   </script>
-  <script>
-var _hmt = _hmt || [];
-(function() {
-  var hm = document.createElement("script");
-  hm.src = "https://hm.baidu.com/hm.js?2c12e796e943c7a64d54380c1d2eee99";
-  var s = document.getElementsByTagName("script")[0]; 
-  s.parentNode.insertBefore(hm, s);
-})();
-</script>
+  <script src="/js/baidu-init.js" defer></script>
   <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/css/subpages.css?v=20260916-3">
 </head>
 <body class="download-page">
+<a class="skip-link" href="#main">跳到主要内容</a>
 <header class="header" id="top">
   <div class="container header-inner">
     <a class="brand" href="/index.html" aria-label="Aliao AI 返回首页">
@@ -117,6 +110,7 @@ var _hmt = _hmt || [];
   </div>
 </header>
 
+<main id="main">
 <section class="download-hero">
   <div class="container">
     <div class="download-hero-grid">
@@ -126,10 +120,10 @@ var _hmt = _hmt || [];
         <p class="section-desc">Aliao AI 官网统一下载入口，支持 iOS、Android、Web、管理后台与加密通讯能力体验。</p>
         <div class="download-hero-actions">
           <a class="store-badge" href="https://app.7688.us/jianliao" target="_blank" rel="noopener noreferrer" data-track="download_click" data-track-id="download_hero_ios">
-            <img src="/assets/badges/app-store-badge.svg" width="188" height="56" alt="Download on the App Store">
+            <img src="/assets/badges/app-store-badge.svg" width="188" height="56" alt="Download on the App Store" decoding="async">
           </a>
           <a class="store-badge" href="https://app.7688.us/jianliao" target="_blank" rel="noopener noreferrer" data-track="download_click" data-track-id="download_hero_android">
-            <img src="/assets/badges/google-play-badge.svg" width="188" height="56" alt="Get it on Google Play">
+            <img src="/assets/badges/google-play-badge.svg" width="188" height="56" alt="Get it on Google Play" decoding="async">
           </a>
         </div>
         <div class="download-hero-links">
@@ -194,7 +188,7 @@ var _hmt = _hmt || [];
           </div>
           <div class="download-entry-actions">
             <a class="store-badge" href="https://app.7688.us/jianliao" target="_blank" rel="noopener noreferrer" data-track="download_click" data-track-id="download_ios_direct">
-              <img src="/assets/badges/app-store-badge.svg" width="188" height="56" alt="Download on the App Store">
+              <img src="/assets/badges/app-store-badge.svg" width="188" height="56" alt="Download on the App Store" loading="lazy" decoding="async">
             </a>
             <button class="btn btn-outline" data-modal-id="app_download" data-track="download_click" data-track-id="download_ios">安装说明</button>
           </div>
@@ -217,7 +211,7 @@ var _hmt = _hmt || [];
           </div>
           <div class="download-entry-actions">
             <a class="store-badge" href="https://app.7688.us/jianliao" target="_blank" rel="noopener noreferrer" data-track="download_click" data-track-id="download_android_direct">
-              <img src="/assets/badges/google-play-badge.svg" width="188" height="56" alt="Get it on Google Play">
+              <img src="/assets/badges/google-play-badge.svg" width="188" height="56" alt="Get it on Google Play" loading="lazy" decoding="async">
             </a>
             <button class="btn btn-outline" data-modal-id="app_download" data-track="download_click" data-track-id="download_android">APK 下载</button>
           </div>
@@ -240,7 +234,7 @@ var _hmt = _hmt || [];
           </div>
           <div class="download-entry-actions">
             <a class="store-badge store-badge--light" href="https://app.aliao.site/" target="_blank" rel="noopener noreferrer" data-track="download_click" data-track-id="download_web_direct">
-              <img src="/assets/badges/web-app-badge.svg" width="188" height="56" alt="Open Web App">
+              <img src="/assets/badges/web-app-badge.svg" width="188" height="56" alt="Open Web App" loading="lazy" decoding="async">
             </a>
             <button class="btn btn-outline" data-modal-id="web_demo_access" data-track="download_click" data-track-id="download_web">体验账号</button>
           </div>
@@ -264,7 +258,7 @@ var _hmt = _hmt || [];
           </div>
           <div class="download-entry-actions">
             <a class="store-badge store-badge--light" href="/403.html" target="_blank" rel="noopener noreferrer" data-track="download_console_direct_click" data-track-id="download_console_direct">
-              <img src="/assets/badges/console-badge.svg" width="188" height="56" alt="Open Admin Console">
+              <img src="/assets/badges/console-badge.svg" width="188" height="56" alt="Open Admin Console" loading="lazy" decoding="async">
             </a>
             <button class="btn btn-outline" data-modal-id="console_demo_access" data-track="download_console_click" data-track-id="download_console">访问说明</button>
           </div>
@@ -279,6 +273,7 @@ var _hmt = _hmt || [];
     </div>
   </div>
 </section>
+</main>
 
 <footer class="footer">
   <div class="container footer-inner">

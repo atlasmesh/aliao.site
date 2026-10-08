@@ -303,6 +303,7 @@ for (const localeKey of Object.keys(locales)) {
 
     if (localeKey !== "en") {
       html = html.replace(/<script id="i18n-boot">[\s\S]*?<\/script>\n?/, "\n");
+      html = html.replace(/^[ \t]*<link rel="preload" href="\/fonts\/geist-latin-wght-normal\.woff2"[^>]*>\r?\n?/m, "");
     }
 
     html = replaceMeta(html, 'name="description"', localeMeta.description);

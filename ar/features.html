@@ -29,9 +29,8 @@
   <meta name="twitter:description" content="نظرة على المراسلة وخدمة العملاء والمجتمعات وواجهات API والنشر.">
   <meta name="twitter:image" content="https://aliao.site/assets/og-aliao-ai.png">
   <meta name="twitter:image:alt" content="ميزات مراسلة الأعمال وعمليات العملاء في Aliao AI">
-  <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
-  <link rel="stylesheet" href="/css/aliao-ai.css?v=20261009-2">
+  <link rel="stylesheet" href="/css/aliao-ai.css?v=20261009-3">
   <link rel="stylesheet" href="/css/subpages.css">
 </head>
 <body class="subpage-v2 subpage-features">
@@ -46,8 +45,8 @@
       </a>
       <nav class="desktop-nav" aria-label="Main navigation">
         <div class="nav-menu">
-          <button type="button">المنتج <i data-lucide="chevron-down"></i></button>
-          <div class="nav-dropdown">
+          <button type="button" aria-expanded="false" aria-controls="productMenu">المنتج <i data-lucide="chevron-down"></i></button>
+          <div class="nav-dropdown" id="productMenu">
             <a href="/ar/features.html"><i data-lucide="layout-grid"></i><span><b>جميع الميزات</b><small>قدرات المنتج والتكاملات</small></span></a>
             <a href="/ar/features.html#communication"><i data-lucide="message-square"></i><span><b>التواصل الذكي</b><small>المراسلة والمكالمات والتعاون</small></span></a>
             <a href="/ar/features.html#growth"><i data-lucide="users"></i><span><b>نمو العملاء بالذكاء الاصطناعي</b><small>دورة حياة العميل والتفاعل</small></span></a>
@@ -89,7 +88,7 @@
       <a href="/cases/">حالات الاستخدام</a>
       <a href="/blog/">مقالات تقنية</a>
       <a href="/ar/#cta">ابدأ مجاناً <i data-lucide="arrow-up-right"></i></a>
-      <div class="mobile-languages" aria-label="اختر اللغة">
+      <div class="mobile-languages" role="group" aria-label="اختر اللغة">
         <a href="/" hreflang="en" data-locale-link="en">EN</a>
         <a href="/zh/" hreflang="zh-CN" data-locale-link="zh-CN">中文</a>
         <a href="/ar/" hreflang="ar-AE" data-locale-link="ar-AE">العربية</a>
@@ -339,7 +338,6 @@
   </footer>
 <!-- @generated:core-footer:end -->
 
-  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script src="/js/i18n.js" defer></script>
   <script src="/js/aliao-ai.js" defer></script>
 </body>

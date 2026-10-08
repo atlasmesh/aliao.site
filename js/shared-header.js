@@ -18,6 +18,7 @@
     const blogCurrent = isBlog ? ' aria-current="page"' : "";
     const compareCurrent = isCompare ? ' aria-current="page"' : "";
     return (
+      '<a class="skip-link" href="#main">跳到主要内容</a>' +
       '<header class="header" id="top">' +
       '<div class="container header-inner">' +
       '<a class="brand" href="/index.html" aria-label="Aliao AI 返回首页">' +
@@ -40,10 +41,28 @@
       '<a class="btn btn-outline" href="/index.html#cta">Start Free</a>' +
       '<a class="btn btn-primary" href="mailto:sales@aliao.site">Book Demo</a>' +
       "</div>" +
-      '<button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button>' +
+      '<button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>' +
       "</div>" +
       "</header>"
     );
+  }
+
+  function ensureMainLandmark() {
+    if (document.querySelector("main")) return;
+    const firstContent = document.querySelector(".compare-breadcrumbs, .pricing-hero, .compare-hero");
+    const footer = document.querySelector("footer");
+    if (!firstContent || !footer || firstContent.parentNode !== footer.parentNode) return;
+
+    const main = document.createElement("main");
+    main.id = "main";
+    main.tabIndex = -1;
+    firstContent.parentNode.insertBefore(main, firstContent);
+    let node = firstContent;
+    while (node && node !== footer) {
+      const next = node.nextSibling;
+      main.appendChild(node);
+      node = next;
+    }
   }
 
   function tabLink(href, label, active) {
@@ -139,5 +158,6 @@
     if (!document.querySelector(".floating-btns")) {
       document.body.insertAdjacentHTML("beforeend", renderFloatingButtons());
     }
+    ensureMainLandmark();
   });
 })();

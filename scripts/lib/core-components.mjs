@@ -27,8 +27,8 @@ export const renderCoreHeader = () => `<header class="site-header" id="siteHeade
       </a>
       <nav class="desktop-nav" aria-label="Main navigation">
         <div class="nav-menu">
-          <button type="button">Product <i data-lucide="chevron-down"></i></button>
-          <div class="nav-dropdown">
+          <button type="button" aria-expanded="false" aria-controls="productMenu">Product <i data-lucide="chevron-down"></i></button>
+          <div class="nav-dropdown" id="productMenu">
             <a href="/features.html"><i data-lucide="layout-grid"></i><span><b>All features</b><small>Product capabilities and integrations</small></span></a>
             <a href="/features.html#communication"><i data-lucide="message-square"></i><span><b>AI Communication</b><small>Messaging, calls and collaboration</small></span></a>
             <a href="/features.html#growth"><i data-lucide="users"></i><span><b>AI Customer Growth</b><small>Customer lifecycle and engagement</small></span></a>
@@ -70,7 +70,7 @@ export const renderCoreHeader = () => `<header class="site-header" id="siteHeade
       <a href="/cases/">Cases</a>
       <a href="/blog/">Technical articles</a>
       <a href="/#cta">Start free <i data-lucide="arrow-up-right"></i></a>
-      <div class="mobile-languages" aria-label="Choose language">
+      <div class="mobile-languages" role="group" aria-label="Choose language">
         <a href="/" hreflang="en" data-locale-link="en">EN</a>
         <a href="/zh/" hreflang="zh-CN" data-locale-link="zh-CN">中文</a>
         <a href="/ar/" hreflang="ar-AE" data-locale-link="ar-AE">العربية</a>
@@ -109,12 +109,12 @@ export const renderCoreFooter = () => `<footer class="site-footer">
 export const renderPricingPlans = () => `<section class="pricing section-light" id="pricing">
       <div class="page-shell">
         <div class="section-header centered">
-          <div class="billing-toggle"><button class="active" type="button" data-billing="monthly">Monthly</button><button type="button" data-billing="annual">Annual <span>Save 20%</span></button></div>
+          <div class="billing-toggle"><button class="active" aria-pressed="true">Monthly</button><button aria-pressed="false">Annual <span>Save 20%</span></button></div>
         </div>
         <div class="pricing-grid">
           <article class="pricing-card pricing-card--intl">
             <div class="badge">Starter</div>
-            <h3>Starter</h3>
+            <h2>Starter</h2>
             <p>For small teams getting started with intelligent communication.</p>
             <div class="price"><b>$0</b> <span>/ user / month</span></div>
             <a class="button price-button" href="/#cta">Start free</a>
@@ -127,7 +127,7 @@ export const renderPricingPlans = () => `<section class="pricing section-light" 
           </article>
           <article class="pricing-card highlight">
             <div class="badge">Most popular</div>
-            <h3>Growth</h3>
+            <h2>Growth</h2>
             <p>For modern teams connecting work, customers and AI.</p>
             <div class="price"><b data-monthly="$18" data-annual="$14">$18</b> <span>/ user / month</span></div>
             <a class="button button-white" href="/#cta">Start free</a>
@@ -142,7 +142,7 @@ export const renderPricingPlans = () => `<section class="pricing section-light" 
           <article class="pricing-card pricing-card--enterprise">
             <div class="badge">Enterprise</div>
             <div class="pricing-ribbon">Recommended</div>
-            <h3>Enterprise</h3>
+            <h2>Enterprise</h2>
             <p>For organizations that need control, scale and deployment choice.</p>
             <div class="price"><b>Custom</b></div>
             <a class="button price-button" href="/pricing.html#enterprise-contact">Contact sales</a>

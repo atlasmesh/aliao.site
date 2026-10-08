@@ -28,9 +28,8 @@
   <meta name="twitter:description" content="راجع Starter وGrowth وEnterprise المخصص وخيارات النشر الخاص.">
   <meta name="twitter:image" content="https://aliao.site/assets/og-aliao-ai.png">
   <meta name="twitter:image:alt" content="أسعار Aliao AI وخيارات النشر">
-  <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
-  <link rel="stylesheet" href="/css/aliao-ai.css?v=20261009-2">
+  <link rel="stylesheet" href="/css/aliao-ai.css?v=20261009-3">
   <link rel="stylesheet" href="/css/subpages.css">
 </head>
 <body class="subpage-v2 subpage-pricing">
@@ -45,8 +44,8 @@
       </a>
       <nav class="desktop-nav" aria-label="Main navigation">
         <div class="nav-menu">
-          <button type="button">المنتج <i data-lucide="chevron-down"></i></button>
-          <div class="nav-dropdown">
+          <button type="button" aria-expanded="false" aria-controls="productMenu">المنتج <i data-lucide="chevron-down"></i></button>
+          <div class="nav-dropdown" id="productMenu">
             <a href="/ar/features.html"><i data-lucide="layout-grid"></i><span><b>جميع الميزات</b><small>قدرات المنتج والتكاملات</small></span></a>
             <a href="/ar/features.html#communication"><i data-lucide="message-square"></i><span><b>التواصل الذكي</b><small>المراسلة والمكالمات والتعاون</small></span></a>
             <a href="/ar/features.html#growth"><i data-lucide="users"></i><span><b>نمو العملاء بالذكاء الاصطناعي</b><small>دورة حياة العميل والتفاعل</small></span></a>
@@ -88,7 +87,7 @@
       <a href="/cases/">حالات الاستخدام</a>
       <a href="/blog/">مقالات تقنية</a>
       <a href="/ar/#cta">ابدأ مجاناً <i data-lucide="arrow-up-right"></i></a>
-      <div class="mobile-languages" aria-label="اختر اللغة">
+      <div class="mobile-languages" role="group" aria-label="اختر اللغة">
         <a href="/" hreflang="en" data-locale-link="en">EN</a>
         <a href="/zh/" hreflang="zh-CN" data-locale-link="zh-CN">中文</a>
         <a href="/ar/" hreflang="ar-AE" data-locale-link="ar-AE">العربية</a>
@@ -110,12 +109,12 @@
 <section class="pricing section-light" id="pricing">
       <div class="page-shell">
         <div class="section-header centered">
-          <div class="billing-toggle"><button class="active" type="button" data-billing="monthly">شهري</button><button type="button" data-billing="annual">سنوي <span>وفّر 20٪</span></button></div>
+          <div class="billing-toggle"><button class="active" aria-pressed="true">شهري</button><button aria-pressed="false">سنوي <span>وفّر 20٪</span></button></div>
         </div>
         <div class="pricing-grid">
           <article class="pricing-card pricing-card--intl">
             <div class="badge">مبتدئ</div>
-            <h3>مبتدئ</h3>
+            <h2>مبتدئ</h2>
             <p>للفرق الصغيرة التي تبدأ مع التواصل الذكي.</p>
             <div class="price"><b>$0</b> <span>/ مستخدم / شهر</span></div>
             <a class="button price-button" href="/ar/#cta">ابدأ مجاناً</a>
@@ -128,7 +127,7 @@
           </article>
           <article class="pricing-card highlight">
             <div class="badge">الأكثر شيوعًا</div>
-            <h3>النمو</h3>
+            <h2>النمو</h2>
             <p>للفرق الحديثة التي تربط العمل والعملاء والذكاء الاصطناعي.</p>
             <div class="price"><b data-monthly="$18" data-annual="$14">$18</b> <span>/ مستخدم / شهر</span></div>
             <a class="button button-white" href="/ar/#cta">ابدأ مجاناً</a>
@@ -143,7 +142,7 @@
           <article class="pricing-card pricing-card--enterprise">
             <div class="badge">المؤسسات</div>
             <div class="pricing-ribbon">موصى به</div>
-            <h3>المؤسسات</h3>
+            <h2>المؤسسات</h2>
             <p>للمؤسسات التي تحتاج إلى التحكم والتوسع وخيارات النشر.</p>
             <div class="price"><b>مخصص</b></div>
             <a class="button price-button" href="/ar/pricing.html#enterprise-contact">تواصل مع المبيعات</a>
@@ -283,7 +282,6 @@
 </script>
 <!-- @generated:structured-data:end -->
 
-  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script src="/js/i18n.js" defer></script>
   <script src="/js/aliao-ai.js" defer></script>
 </body>

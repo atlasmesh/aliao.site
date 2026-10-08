@@ -196,7 +196,7 @@ body.compare-enterprise .compare-table th {
   background: rgba(7, 12, 24, 0.72);
 }
 
-.compare-board-item h3 {
+.compare-board-item h2 {
   margin-bottom: 8px;
   font-size: 15px;
 }

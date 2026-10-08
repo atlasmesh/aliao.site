@@ -31,7 +31,7 @@
   <meta name="twitter:image:alt" content="Aliao AI business IM and customer operations features">
   <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
-  <link rel="stylesheet" href="/css/aliao-ai.css?v=20261009-2">
+  <link rel="stylesheet" href="/css/aliao-ai.css?v=20261009-3">
   <link rel="stylesheet" href="/css/subpages.css">
 </head>
 <body class="subpage-v2 subpage-features">
@@ -46,8 +46,8 @@
       </a>
       <nav class="desktop-nav" aria-label="Main navigation">
         <div class="nav-menu">
-          <button type="button">Product <i data-lucide="chevron-down"></i></button>
-          <div class="nav-dropdown">
+          <button type="button" aria-expanded="false" aria-controls="productMenu">Product <i data-lucide="chevron-down"></i></button>
+          <div class="nav-dropdown" id="productMenu">
             <a href="/features.html"><i data-lucide="layout-grid"></i><span><b>All features</b><small>Product capabilities and integrations</small></span></a>
             <a href="/features.html#communication"><i data-lucide="message-square"></i><span><b>AI Communication</b><small>Messaging, calls and collaboration</small></span></a>
             <a href="/features.html#growth"><i data-lucide="users"></i><span><b>AI Customer Growth</b><small>Customer lifecycle and engagement</small></span></a>
@@ -89,7 +89,7 @@
       <a href="/cases/">Cases</a>
       <a href="/blog/">Technical articles</a>
       <a href="/#cta">Start free <i data-lucide="arrow-up-right"></i></a>
-      <div class="mobile-languages" aria-label="Choose language">
+      <div class="mobile-languages" role="group" aria-label="Choose language">
         <a href="/" hreflang="en" data-locale-link="en">EN</a>
         <a href="/zh/" hreflang="zh-CN" data-locale-link="zh-CN">中文</a>
         <a href="/ar/" hreflang="ar-AE" data-locale-link="ar-AE">العربية</a>
@@ -339,7 +339,6 @@
   </footer>
 <!-- @generated:core-footer:end -->
 
-  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script src="/js/i18n.js" defer></script>
   <script src="/js/aliao-ai.js" defer></script>
 </body>

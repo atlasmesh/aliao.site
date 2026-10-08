@@ -404,7 +404,7 @@ body:is(.blog-enterprise, .cases-enterprise) .pricing-card:hover {
 .compare-panel h3,
 .compare-step h3,
 .compare-faq h3,
-.private-item h4,
+.private-item h2,
 body:is(.blog-enterprise, .cases-enterprise) .pricing-card h3 {
   color: var(--sub-ink);
   font-weight: 600;

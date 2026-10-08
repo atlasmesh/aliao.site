@@ -30,7 +30,7 @@ const knownPurposes = new Map([
   }],
   ["hm.baidu.com", {
     kind: "Analytics",
-    purpose: "Baidu Analytics loader injected by inline JavaScript.",
+    purpose: "Baidu Analytics loaded after window load during an idle callback.",
   }],
   ["interactive-examples.mdn.mozilla.net", {
     kind: "Remote media",
@@ -42,7 +42,7 @@ const knownPurposes = new Map([
   }],
   ["unpkg.com", {
     kind: "Third-party script",
-    purpose: "Pinned Lucide icon runtime loaded from a public CDN.",
+    purpose: "Pinned Lucide icon runtime loaded asynchronously after HTML parsing.",
   }],
 ]);
 
@@ -247,7 +247,7 @@ function recommendationsFor(hostnames) {
   if (hostnames.includes("12.168.2.200")) {
     recommendations.push("**Test script:** keep `test.html` out of production publishing, or move the dependency to an approved HTTPS/self-hosted path. Its current plain-HTTP origin has no reliable public fallback.");
   }
-  recommendations.push("**Operational fallback:** apply explicit timeouts/error handling to optional third-party loads and verify that navigation, core copy, forms and local assets remain usable with all third-party requests blocked.");
+  recommendations.push("**Operational fallback:** apply explicit timeouts/error handling to optional third-party loads and verify that navigation, core copy, CTAs and local assets remain usable with all third-party requests blocked.");
   return recommendations;
 }
 
