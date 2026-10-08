@@ -2,6 +2,31 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 2.7.0 (in progress) — 2026-10-08
+
+### Continuous integration
+
+- Added a GitHub Actions quality workflow for pushes and pull requests covering clean dependency installation, the pinned Playwright Chromium runtime, generated-page drift, JavaScript syntax, SEO/GEO, CTA, Pricing, CSS architecture, performance, accessibility, route, keyboard and visual gates.
+- Added failed visual-test artifact upload for `test-results` so screenshot differences, traces and diagnostics remain reviewable.
+- Added deterministic external-asset audit freshness verification to CI.
+
+### Asset resilience audit
+
+- Added `npm run audit:assets` to scan repository HTML, CSS and JavaScript for remote fonts and third-party-loaded assets.
+- Added `docs/ASSET_AUDIT.md` with domain, referencing-file and purpose inventories plus privacy-conscious self-hosting and fallback recommendations.
+- Kept this work package architecture-only: no page copy or visual output changed.
+
+### Verification
+
+- Generation, SEO/GEO, CTA, Pricing, CSS architecture and performance gates pass locally.
+- JavaScript syntax and whitespace checks pass, and the generated asset report is reproducible without a working-tree diff.
+- The pinned Playwright packages and Chromium runtime were verified locally, but this workspace sandbox rejects the test server's `127.0.0.1:4175` listener with `EPERM`; CI remains the executable gate for the quality and visual suites.
+
+### Remaining
+
+- Complete hosting-neutral production cache/header verification.
+- Review and implement the recommended font/third-party self-hosting changes as a separate visual-change work package.
+
 ## 2.6.0 — 2026-09-16
 
 ### Quality gates

@@ -1,0 +1,72 @@
+name: Quality
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Generation, quality, performance and visual gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Check generated pages
+        run: npm run generate -- --check
+
+      - name: Check JavaScript syntax
+        run: git ls-files -z -- '*.js' '*.mjs' '*.cjs' | xargs -0 -n1 node --check
+
+      - name: Run required shell and Node checks
+        run: |
+          bash scripts/check-seo.sh
+          node scripts/check-seo-geo.mjs
+          bash scripts/check-cta.sh
+          bash scripts/check-pricing-structure.sh
+          bash scripts/check-pricing.sh
+          bash scripts/check-css-architecture.sh
+
+      - name: Check external asset audit freshness
+        run: |
+          npm run audit:assets
+          git diff --exit-code -- docs/ASSET_AUDIT.md
+
+      - name: Check whitespace errors
+        run: git diff --check
+
+      - name: Run performance budgets
+        run: npm run test:performance
+
+      - name: Run route, accessibility and keyboard tests
+        run: npm run test:quality
+
+      - name: Run visual regression tests
+        id: visual
+        run: npm run test:visual
+
+      - name: Upload visual failure artifacts
+        if: ${{ failure() && steps.visual.outcome == 'failure' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-test-results-${{ github.run_attempt }}
+          path: test-results/
+          if-no-files-found: warn
+          retention-days: 14

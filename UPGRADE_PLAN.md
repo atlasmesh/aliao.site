@@ -1,6 +1,6 @@
 # Aliao AI Website Upgrade Plan
 
-Updated: 2026-09-16
+Updated: 2026-10-08
 Current target: **2.7 Continuous Integration and Asset Resilience**
 
 ## Goal
@@ -40,7 +40,7 @@ tests/quality/              Route, WCAG and keyboard release gates
 | 2.4 | Component templates for header, footer, CTA, cards and structured data | Complete |
 | 2.5 | Automated visual regression snapshots for desktop, mobile and RTL | Complete |
 | 2.6 | Automated accessibility checks and performance budgets | Complete |
-| 2.7 | Continuous integration, font strategy and asset resilience | Next |
+| 2.7 | Continuous integration, font strategy and asset resilience | In progress — CI and asset audit complete |
 
 ## Migration rules
 
@@ -67,6 +67,17 @@ tests/quality/              Route, WCAG and keyboard release gates
 - Add cache/header verification for production assets without coupling local previews to a hosting provider.
 - Keep baseline updates reviewable and store failed visual artifacts for diagnosis.
 - Preserve the 2.6 budgets; increases require a documented product reason and measured review.
+
+### First work package — complete (2026-10-08)
+
+- Added push and pull-request CI for deterministic generation, JavaScript syntax, SEO/GEO, CTA, Pricing, CSS architecture, asset-audit freshness, accessibility, route, keyboard, performance and visual gates.
+- CI installs the pinned Playwright Chromium runtime and uploads `test-results` when the visual gate fails.
+- Added a deterministic repository-wide HTML/CSS/JavaScript audit of remote fonts and third-party assets, with domains, source references, purpose and self-hosting/fallback guidance in `docs/ASSET_AUDIT.md`.
+
+### Remaining 2.7 work
+
+- Add hosting-neutral production cache/header verification.
+- Implement reviewed self-hosting or fallback changes from the asset audit in a separate visual-change work package.
 
 ## Required verification
 
