@@ -19,15 +19,13 @@ body.compare-enterprise .container {
 
 body.compare-enterprise .section-head h1,
 body.compare-enterprise .section-head h2,
-body.compare-enterprise .compare-card h3,
-body.compare-enterprise .compare-panel h3 {
+body.compare-enterprise .compare-card h3 {
   color: #f8fbff;
   letter-spacing: -0.02em;
 }
 
 body.compare-enterprise .section-desc,
 body.compare-enterprise .compare-card p,
-body.compare-enterprise .compare-panel p,
 body.compare-enterprise .compare-table td,
 body.compare-enterprise .compare-table th {
   color: #9fb0cd;
@@ -64,7 +62,7 @@ body.compare-enterprise .compare-table th {
 }
 
 .compare-hero h1 {
-  font-family: "Space Grotesk", "Noto Sans SC", sans-serif;
+  font-family: var(--font-sans);
   font-size: clamp(38px, 5vw, 64px);
   line-height: 1.03;
   margin-bottom: 18px;
@@ -258,31 +256,6 @@ body.compare-enterprise .compare-table th {
   white-space: nowrap;
 }
 
-.compare-panel-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 20px;
-}
-
-.compare-panel {
-  border: 1px solid rgba(148, 163, 184, 0.24);
-  border-radius: 18px;
-  padding: 20px;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.8), rgba(9, 14, 27, 0.88));
-}
-
-.compare-panel h3 {
-  margin-bottom: 8px;
-  font-size: 18px;
-}
-
-.compare-panel p {
-  margin: 0;
-  line-height: 1.75;
-  font-size: 14px;
-}
-
 .compare-table-wrap {
   margin-top: 20px;
   border: 1px solid rgba(148, 163, 184, 0.24);
@@ -456,7 +429,6 @@ body.compare-enterprise .compare-table th {
 @media (max-width: 1024px) {
   .compare-hero-grid,
   .compare-grid,
-  .compare-panel-grid,
   .compare-faq-grid,
   .compare-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -470,7 +442,6 @@ body.compare-enterprise .compare-table th {
 
   .compare-hero-grid,
   .compare-grid,
-  .compare-panel-grid,
   .compare-faq-grid,
   .compare-steps {
     grid-template-columns: 1fr;

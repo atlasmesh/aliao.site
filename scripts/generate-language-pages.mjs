@@ -16,7 +16,8 @@ const locales = {
     dir: "ltr",
     locale: "en",
     root: "",
-    canonical: "https://aliao.site/",
+    hreflang: "en",
+    ogLocale: "en_US",
     title: "Aliao AI — Custom IM & Customer Service Systems",
     description: "Aliao AI provides customizable business messaging (IM), customer service and private community operations, with hosted plans, iOS/Android/Web apps and private deployment.",
     ogTitle: "Aliao AI — Custom IM & Customer Service Systems",
@@ -29,7 +30,8 @@ const locales = {
     dir: "ltr",
     locale: "zh-CN",
     root: "zh",
-    canonical: "https://aliao.site/zh/",
+    hreflang: "zh-CN",
+    ogLocale: "zh_CN",
     title: "Aliao AI｜可定制的企业 IM、客服与私有化部署",
     description: "Aliao AI 提供可定制的企业即时通讯（IM）、客服会话与私域社群运营，支持托管方案、iOS/Android/Web 应用及私有化部署。",
     ogTitle: "Aliao AI｜可定制的企业 IM 与客服系统",
@@ -42,7 +44,8 @@ const locales = {
     dir: "rtl",
     locale: "ar-AE",
     root: "ar",
-    canonical: "https://aliao.site/ar/",
+    hreflang: "ar-AE",
+    ogLocale: "ar_AE",
     title: "Aliao AI — نظام مراسلة أعمال وخدمة عملاء قابل للتخصيص",
     description: "توفر Aliao AI مراسلة أعمال قابلة للتخصيص وخدمة عملاء وتشغيل مجتمعات خاصة، مع خطط مستضافة وتطبيقات Web وiOS وAndroid وخيارات نشر خاص.",
     ogTitle: "Aliao AI — مراسلة أعمال وخدمة عملاء قابلة للتخصيص",
@@ -187,41 +190,72 @@ const canonicalFor = (localeKey, relPath) => {
   return localeRoot ? `https://aliao.site/${localeRoot}${relPath}` : `https://aliao.site${relPath}`;
 };
 
-const addAlternateLinks = (html, relPath) => {
-  const linkBlock = [
-    `  <link rel="alternate" hreflang="en" href="${canonicalFor("en", relPath)}">`,
-    `  <link rel="alternate" hreflang="zh-CN" href="${canonicalFor("zh", relPath)}">`,
-    `  <link rel="alternate" hreflang="ar-AE" href="${canonicalFor("ar", relPath)}">`,
-    `  <link rel="alternate" hreflang="x-default" href="${canonicalFor("en", relPath)}">`,
+const buildPageModel = (localeKey, pageKey, page, translate) => {
+  const locale = locales[localeKey];
+  const metadata = {
+    ...page.localeMeta(localeKey),
+    lang: locale.lang,
+  };
+  const canonical = canonicalFor(localeKey, page.relPath);
+  const siteUrl = canonicalFor(localeKey, "/");
+  const alternateLinks = Object.entries(locales).map(([key, alternateLocale]) => ({
+    hreflang: alternateLocale.hreflang,
+    href: canonicalFor(key, page.relPath),
+  }));
+  alternateLinks.push({ hreflang: "x-default", href: canonicalFor("en", page.relPath) });
+
+  return {
+    canonical,
+    locale,
+    metadata,
+    alternateLinks,
+    openGraphLocales: [
+      locale.ogLocale,
+      ...Object.entries(locales)
+        .filter(([key]) => key !== localeKey)
+        .map(([, alternateLocale]) => alternateLocale.ogLocale),
+    ],
+    structuredData: buildStructuredData({
+      canonicalUrl: canonical,
+      description: metadata.description,
+      lang: metadata.lang,
+      pageKey,
+      pageTitle: metadata.title,
+      siteDescription: locale.description,
+      siteUrl,
+      translate,
+    }),
+  };
+};
+
+const applyPageMetadata = (html, model) => {
+  const { alternateLinks, canonical, locale, metadata, openGraphLocales } = model;
+  const linkBlock = alternateLinks.map(({ hreflang, href }) => `  <link rel="alternate" hreflang="${hreflang}" href="${href}">`);
+  const openGraphBlock = openGraphLocales.map((value, index) => `  <meta property="og:locale${index ? ":alternate" : ""}" content="${value}">`);
+  const metaValues = [
+    ['name="description"', metadata.description],
+    ['property="og:title"', metadata.ogTitle],
+    ['property="og:description"', metadata.ogDescription],
+    ['property="og:image:alt"', metadata.imageAlt],
+    ['name="twitter:title"', metadata.ogTitle],
+    ['name="twitter:description"', metadata.twitterDescription],
+    ['name="twitter:image:alt"', metadata.imageAlt],
   ];
 
-  return html
+  let output = html
+    .replace('<html lang="en" dir="ltr" data-locale="en">', `<html lang="${locale.lang}" dir="${locale.dir}" data-locale="${locale.locale}">`)
+    .replace(/<title>[^<]*<\/title>/, `<title>${metadata.title}</title>`)
+    .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${canonical}">`)
+    .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${canonical}">`);
+
+  for (const [selector, value] of metaValues) output = replaceMeta(output, selector, value);
+
+  return output
     .replace(/^[ \t]*<link rel="alternate"[^>]*hreflang[^>]*>\r?\n?/gm, "")
     .replace(/\n[ \t]*(<meta property="og:type")/, "\n  $1")
-    .replace(/(<link rel="canonical"[^>]*>)/, `$1\n${linkBlock.join("\n")}`);
-};
-
-const makeCanonical = (locale, relPath) => {
-  const root = locales[locale].root ? `/${locales[locale].root}` : "";
-  if (relPath === "/") {
-    return `https://aliao.site${root || ""}/`;
-  }
-  return locales[locale].root ? `https://aliao.site/${locales[locale].root}${relPath}` : `https://aliao.site${relPath}`;
-};
-
-const openGraphLocales = { en: "en_US", zh: "zh_CN", ar: "ar_AE" };
-
-const setOpenGraphLocales = (html, localeKey) => {
-  const tags = [
-    `  <meta property="og:locale" content="${openGraphLocales[localeKey]}">`,
-    ...Object.entries(openGraphLocales)
-      .filter(([key]) => key !== localeKey)
-      .map(([, value]) => `  <meta property="og:locale:alternate" content="${value}">`),
-  ];
-
-  return html
+    .replace(/(<link rel="canonical"[^>]*>)/, `$1\n${linkBlock.join("\n")}`)
     .replace(/^[ \t]*<meta property="og:locale(?::alternate)?"[^>]*>\r?\n?/gm, "")
-    .replace(/(<meta property="og:image"[^>]*>)/, `$1\n${tags.join("\n")}`);
+    .replace(/(<meta property="og:image"[^>]*>)/, `$1\n${openGraphBlock.join("\n")}`);
 };
 
 const translateHtml = (html, translate) => {
@@ -269,53 +303,20 @@ for (const localeKey of Object.keys(locales)) {
 
   for (const [pageKey, page] of Object.entries(pages)) {
     const source = sourcePages.get(page.source);
-    const pageMeta = page.localeMeta(localeKey);
-    const localeMeta = {
-      ...pageMeta,
-      lang: locale.lang,
-    };
-    const canonical = makeCanonical(localeKey, page.relPath);
-    const canonicalTag = `<link rel="canonical" href="${canonical}">`;
-    const ogUrlTag = `<meta property="og:url" content="${canonical}">`;
+    const model = buildPageModel(localeKey, pageKey, page, translate);
 
     let html = applyCoreTemplates(source, {
       pageKey,
-      structuredData: buildStructuredData({
-        canonicalUrl: canonical,
-        description: localeMeta.description,
-        lang: localeMeta.lang,
-        pageKey,
-        pageTitle: localeMeta.title,
-        siteDescription: locale.description,
-        siteUrl: makeCanonical(localeKey, "/"),
-        translate,
-      }),
-    })
-      .replace('<html lang="en" dir="ltr" data-locale="en">', `<html lang="${locale.lang}" dir="${locale.dir}" data-locale="${locale.locale}">`)
-      .replace(/<title>[^<]*<\/title>/, `<title>${localeMeta.title}</title>`)
-      .replace(/<link rel="canonical" href="[^"]*">/, canonicalTag)
-      .replace(/<meta property="og:url" content="[^"]*">/, ogUrlTag)
-      .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${localeMeta.description}">`)
-      .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${localeMeta.ogTitle}">`)
-      .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${localeMeta.ogDescription}">`)
-      .replace(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${localeMeta.ogTitle}">`)
-      .replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${localeMeta.twitterDescription}">`);
+      structuredData: model.structuredData,
+    });
+    html = applyPageMetadata(html, model);
 
     if (localeKey !== "en") {
       html = html.replace(/<script id="i18n-boot">[\s\S]*?<\/script>\n?/, "\n");
       html = html.replace(/^[ \t]*<link rel="preload" href="\/fonts\/geist-latin-wght-normal\.woff2"[^>]*>\r?\n?/m, "");
     }
 
-    html = replaceMeta(html, 'name="description"', localeMeta.description);
-    html = replaceMeta(html, 'property="og:title"', localeMeta.ogTitle);
-    html = replaceMeta(html, 'property="og:description"', localeMeta.ogDescription);
-    html = replaceMeta(html, 'property="og:image:alt"', localeMeta.imageAlt);
-    html = replaceMeta(html, 'name="twitter:title"', localeMeta.ogTitle);
-    html = replaceMeta(html, 'name="twitter:description"', localeMeta.twitterDescription);
-    html = replaceMeta(html, 'name="twitter:image:alt"', localeMeta.imageAlt);
     html = localizeLinks(html, locale.root);
-    html = addAlternateLinks(html, page.relPath);
-    html = setOpenGraphLocales(html, localeKey);
     html = translateHtml(html, translate);
 
     const outputDir = path.join(projectDir, locale.root ? locale.root : ".");

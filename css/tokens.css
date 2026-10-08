@@ -71,22 +71,14 @@
 
   /* Compatibility aliases while legacy modules are migrated. */
   --black: var(--color-black);
-  --black-2: var(--color-black-raised);
-  --black-3: var(--color-black-card);
-  --white: var(--color-white);
   --paper: var(--color-paper);
-  --paper-2: var(--color-paper-raised);
   --ink: var(--color-ink);
   --ink-2: var(--color-ink-secondary);
-  --ink-3: var(--color-ink-tertiary);
   --line: var(--line-light);
   --dark-line: var(--line-dark);
   --violet: var(--color-violet);
   --violet-2: var(--color-violet-soft);
-  --cyan: var(--color-cyan);
   --mint: var(--color-mint);
-  --amber: var(--color-amber);
-  --rose: var(--color-rose);
   --radius: var(--radius-card);
   --radius-lg: var(--radius-panel);
   --shadow: var(--shadow-card);
@@ -95,10 +87,7 @@
   --ease: var(--ease-standard);
 
   --sub-black: var(--color-black);
-  --sub-black-2: var(--color-black-raised);
-  --sub-card: var(--color-black-card);
   --sub-paper: var(--color-paper);
-  --sub-white: var(--color-white);
   --sub-ink: var(--color-ink);
   --sub-muted: #6e6e77;
   --sub-dark-muted: var(--color-dark-secondary);
@@ -107,9 +96,7 @@
   --sub-violet: var(--color-violet);
   --sub-violet-soft: var(--color-violet-soft);
   --sub-mint: var(--color-mint);
-  --sub-amber: var(--color-amber);
   --sub-radius: var(--radius-card);
-  --sub-radius-lg: var(--radius-panel);
   --sub-shadow: var(--shadow-card);
   --sub-ease: var(--ease-standard);
 }

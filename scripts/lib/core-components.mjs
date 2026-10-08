@@ -9,6 +9,10 @@ export const faqItems = [
   ["Can developers build custom agents and integrations?", "Yes. Use Agent Studio, APIs, webhooks, tool calling, plugins and MCP to build agents that connect with your existing stack and business processes."],
 ];
 
+const renderFaqList = (pageKey) => `<div class="faq-list${pageKey === "index" ? " reveal" : ""}">
+${faqItems.map(([question, answer], index) => `          <details${index === 0 ? " open" : ""}><summary>${question}<i data-lucide="plus"></i></summary><p>${answer}</p></details>`).join("\n")}
+        </div>`;
+
 const marker = (name, content) => `<!-- @generated:${name}:start -->\n${content}\n<!-- @generated:${name}:end -->`;
 
 const replaceMarked = (html, name, fallback, content, insert) => {
@@ -247,6 +251,9 @@ export const buildStructuredData = ({ canonicalUrl, description, lang, pageKey, 
 
 export const applyCoreTemplates = (html, { pageKey, structuredData }) => {
   let output = replaceMarked(html, "core-header", /<header class="site-header"[\s\S]*?<\/header>/, renderCoreHeader());
+  if (pageKey === "index" || pageKey === "faq") {
+    output = output.replace(/<div class="faq-list(?: reveal)?">[\s\S]*?<\/div>/, renderFaqList(pageKey));
+  }
   if (pageKey === "index") {
     output = replaceMarked(output, "homepage-capability-grid", null, renderHomepageCapabilityGrid());
   }

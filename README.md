@@ -1,5 +1,29 @@
 # aliao-ai-website
 
+Static multilingual website for Aliao AI. English core pages are the source; Simplified Chinese and UAE Arabic core pages are deterministic generated output.
+
+## 2.x to 3.0
+
+- 2.x established the v7 design tokens, owned CSS modules, reusable core components, static localization, SEO/GEO checks, browser quality gates, performance budgets, production headers and self-hosted fonts.
+- 3.0 clarifies the product as customizable business IM, customer service and private-community operations with companion apps plus hosted or private deployment; it adds investor-facing diligence copy, a compact capability system and a repository-verified public-facts registry.
+- Claims without repository evidence are not promoted as facts. Founder evidence requests live in `docs/INVESTOR_FACTS_NEEDED.md`; the public registry lives in `data/public-facts.json`.
+
+## Architecture
+
+```text
+English source HTML + js/i18n.js + scripts/lib/core-components.mjs
+                              |
+                              v
+              scripts/generate-language-pages.mjs
+                    |                    |
+                    v                    v
+              zh/*.html             ar/*.html
+
+css/tokens.css -> shared CSS modules -> css/pages/*.css
+data/public-facts.json -> scripts/check-public-facts.mjs
+generated/static output -> SEO, CTA, Pricing, CSS, asset, header and performance gates
+```
+
 ## Local preview
 
 - Install the pinned test runtime: `npm ci`
@@ -37,7 +61,17 @@
   - Guards key CTA anchors and action IDs on `index.html` / `download.html`
 - Compatibility wrapper (runs both checks above):
   - `./scripts/check-pricing-structure.sh`
+- Validate the public-facts registry and its repository evidence:
+  - `npm run check:facts`
 - Run pre-deploy pipeline (templates + SEO/GEO + CSS + pricing + CTA + performance + accessibility + visual regression):
   - `./scripts/deploy.sh`
 - Publish after checks:
   - `./scripts/deploy.sh --deploy`
+
+## 3.0 release checklist
+
+- Run generation twice, then `npm run generate -- --check`; confirm the second run creates no further diff.
+- Run facts, SEO/GEO, CTA, Pricing, CSS architecture, performance, headers, asset audit, changed-JavaScript syntax and `git diff --check` gates.
+- In a browser-capable environment, review desktop, 390px mobile and Arabic RTL, then run `npm run test:quality` and `npm run test:visual` without regenerating baselines merely to silence a mismatch.
+- Verify staging response headers, analytics consent policy and current commercial/product claims before production promotion.
+- Deployment configuration and visual baselines are managed by their respective owners; this release flow must not rewrite them incidentally.

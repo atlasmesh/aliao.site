@@ -1,0 +1,93 @@
+[
+  {
+    "id": "product-customizable-business-messaging",
+    "claim": "Aliao AI is a customizable business messaging system covering customer service, private community operations and companion iOS, Android and Web applications, with hosted and private deployment options.",
+    "evidence": "faq.html",
+    "pages": ["index.html", "features.html", "faq.html"],
+    "status": "verified-in-repo"
+  },
+  {
+    "id": "platforms-ios-android-web",
+    "claim": "iOS, Android, Web",
+    "evidence": "download.html",
+    "pages": ["index.html", "features.html", "download.html"],
+    "status": "verified-in-repo"
+  },
+  {
+    "id": "deployment-hosted-vpc-on-premise",
+    "claim": "Aliao Cloud, dedicated regional hosting, private VPC or on-premise deployment",
+    "evidence": "faq.html",
+    "pages": ["index.html", "features.html", "faq.html", "pricing.html"],
+    "status": "verified-in-repo"
+  },
+  {
+    "id": "integration-surfaces",
+    "claim": "Agent Studio, APIs, webhooks, tool calling, plugins and MCP",
+    "evidence": "faq.html",
+    "pages": ["index.html", "features.html", "faq.html"],
+    "status": "verified-in-repo"
+  },
+  {
+    "id": "pricing-starter-package",
+    "claim": "Starter includes up to 10 members, unlimited messages, 100 AI actions per month and 3 integrations.",
+    "evidence": "pricing.html",
+    "pages": ["pricing.html"],
+    "status": "verified-in-repo"
+  },
+  {
+    "id": "pricing-growth-package",
+    "claim": "Unlimited members; 5,000 AI actions per month; Customer CRM and segments; AI campaign automation; Agent Studio access.",
+    "evidence": "pricing.html",
+    "pages": ["pricing.html"],
+    "status": "verified-in-repo"
+  },
+  {
+    "id": "pricing-plan-names",
+    "claim": "Starter, Growth and Enterprise.",
+    "evidence": "index.html",
+    "pages": ["index.html", "pricing.html"],
+    "status": "verified-in-repo"
+  },
+  {
+    "id": "channel-whatsapp",
+    "claim": "WhatsApp is a customer channel.",
+    "evidence": "faq.html",
+    "pages": ["index.html", "features.html", "faq.html"],
+    "status": "needs-founder-evidence"
+  },
+  {
+    "id": "channel-telegram",
+    "claim": "Telegram is a customer channel.",
+    "evidence": "faq.html",
+    "pages": ["index.html", "features.html", "faq.html"],
+    "status": "needs-founder-evidence"
+  },
+  {
+    "id": "channel-email",
+    "claim": "Email is a customer channel.",
+    "evidence": "faq.html",
+    "pages": ["index.html", "features.html", "faq.html"],
+    "status": "needs-founder-evidence"
+  },
+  {
+    "id": "channel-sms",
+    "claim": "SMS is a customer channel.",
+    "evidence": "faq.html",
+    "pages": ["index.html", "features.html", "faq.html"],
+    "status": "needs-founder-evidence"
+  },
+  {
+    "id": "channel-push",
+    "claim": "Push notifications are a customer channel.",
+    "evidence": "faq.html",
+    "pages": ["index.html", "faq.html"],
+    "status": "needs-founder-evidence"
+  },
+  {
+    "id": "channel-in-app",
+    "claim": "In-app conversations are a customer channel.",
+    "evidence": "faq.html",
+    "pages": ["index.html", "faq.html"],
+    "status": "needs-founder-evidence"
+  }
+]

@@ -1,8 +1,8 @@
 # Font Resilience and Self-Hosting Strategy
 
-> **Status (2026-10-08): implemented.** Geist, Geist Mono, Noto Sans SC and Noto Sans Arabic are self-hosted from `fonts/` (official Fontsource variable WOFF2, SIL OFL 1.1; provenance, versions, SHA-256 hashes and licences in `fonts/README.md`). All Google Fonts links, preconnects and the `css/subpages.css` import were removed. Family names, fallback stacks and weight ranges are unchanged, and the visual baselines were not updated. The text below is the original plan and rationale. Space Grotesk remains unresolved.
+> **Status (2026-10-09): implemented.** Geist, Geist Mono, Noto Sans SC and Noto Sans Arabic are self-hosted from `fonts/` (official Fontsource variable WOFF2, SIL OFL 1.1; provenance, versions, SHA-256 hashes and licences in `fonts/README.md`). All Google Fonts links, preconnects and the `css/subpages.css` import were removed. The stale Space Grotesk declarations in the download, blog, cases and comparison modules now use the existing `var(--font-sans)` Geist stack; font size, weight and line height were not changed. Visual baselines remain owned by `tests/visual/` and were not updated.
 
-This document turns the Google Fonts findings in `docs/ASSET_AUDIT.md` into a migration plan. This work package made no network requests, downloaded no fonts and did not change the rendered CSS.
+This document records the migration from the Google Fonts findings in `docs/ASSET_AUDIT.md`. The original self-hosting work package made no network requests during verification; the later Space Grotesk cleanup reused the existing local Geist files and changed only the affected `font-family` declarations.
 
 ## Current inventory
 
@@ -15,7 +15,7 @@ The 12 core-route HTML files load a Google Fonts stylesheet directly, and `css/s
 | Noto Sans SC | 400, 500, 600, 700 | Simplified Chinese and a fallback in older secondary-page stacks; it ultimately falls through to the Latin system stack or generic `sans-serif`. |
 | Noto Sans Arabic | 400, 500, 600, 700 | UAE Arabic core pages; it ultimately falls through to the Latin system stack and generic `sans-serif`. |
 
-The CSS also names **Space Grotesk** in the download, blog, case and comparison page modules, but no Google Fonts request or local `@font-face` supplies it. Unless a visitor already has Space Grotesk installed, those pages therefore resolve to the following `Noto Sans SC`/generic sans fallback today. Supplying Space Grotesk later would be a visual change and must not be bundled into a resilience-only migration without reviewed baselines.
+The former **Space Grotesk** declarations in the download, blog, case and comparison modules had no Google Fonts request or local `@font-face`. They were resolved on 2026-10-09 by switching those declarations to the existing `var(--font-sans)` Geist stack, without changing type sizes, weights or line heights.
 
 Across the stylesheets, declared weights include 400, 500, 520, 550, 560, 600, 650, 700, 800 and 900. The remote requests only provide the weights in the table, so browsers may select the nearest available face or synthesize intermediate/heavier weights. A self-hosting change must either preserve that behaviour deliberately or move to a licensed variable font and verify the resulting metrics.
 
@@ -36,7 +36,7 @@ For self-hosted faces, use `font-display: swap` in every `@font-face` rule. This
 
 ## Self-hosting migration
 
-1. Resolve the Space Grotesk inconsistency first: either replace those stale declarations with the existing Geist stack after visual review, or add the family and its actual weights to the licensed self-hosting scope.
+1. Keep page-family typography on the existing Geist stack; the stale undeclared font references were removed on 2026-10-09.
 2. Obtain font files only from each project's official release source. Record upstream URL, release/version, file hash and retrieval date.
 3. Prefer WOFF2. Subset by script only when the subset tooling and glyph coverage are reproducible; preserve Latin symbols used by technical UI, the required Simplified Chinese repertoire, and Arabic shaping marks and numerals.
 4. Add local `@font-face` rules for the approved family/style/weight matrix. Use explicit weight ranges for variable fonts or exact weights for static files, and add `font-display: swap` to every rule.
@@ -53,7 +53,7 @@ For self-hosted faces, use `font-display: swap` in every `@font-face` rule. This
 - [ ] Verify whether renamed modified fonts are required after subsetting or metadata changes.
 - [ ] Include licence files next to the self-hosted assets or in a clearly linked third-party notices location.
 - [ ] Record the upstream version and hashes so future updates can be audited and reproduced.
-- [ ] Review Space Grotesk separately if it remains in scope; a CSS family name is not proof that an approved font binary or licence is present.
+- [x] Remove the stale undeclared display-font references and use the existing licensed Geist stack (completed 2026-10-09).
 
 ## Privacy and operational impact
 

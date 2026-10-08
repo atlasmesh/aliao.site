@@ -12,6 +12,14 @@ All material Aliao AI website upgrades are recorded here.
 - Moved the homepage capability grid into `scripts/lib/core-components.mjs` so all three static locales share one generated component source.
 - Added browser assertions for 390px overflow, touch targets, visible focus, reduced motion and Arabic arrow direction without changing quality or performance budgets.
 
+### Architecture cleanup and facts governance
+
+- Centralized canonical URLs, `hreflang`, Open Graph locales, localized metadata and JSON-LD inputs in one generator page model; visible FAQ lists and FAQ schema now share `faqItems`. Generated core-page bytes remain unchanged.
+- Added `data/public-facts.json` and `npm run check:facts`; the pre-deploy flow now verifies evidence files, claim keywords and consuming page paths. Channel labels are explicitly pending founder evidence.
+- Replaced undeclared Space Grotesk references in download, blog, cases and comparison modules with the existing Geist token stack, retaining type size, weight and line height.
+- Removed dead comparison selectors, 13 unconsumed compatibility aliases and four unreferenced screenshot SVGs after repository-wide reference checks.
+- Documented the 2.x to 3.0 architecture and release checklist. Deployment configuration and visual baselines remain managed by their respective owners.
+
 ### Verification
 
 - Generation, SEO/GEO, CTA, Pricing, CSS architecture, performance, headers, asset audit, JavaScript syntax and whitespace checks pass locally.

@@ -68,7 +68,7 @@
 }
 
 .download-hero h1 {
-  font-family: "Space Grotesk", "Noto Sans SC", sans-serif;
+  font-family: var(--font-sans);
   font-size: 52px;
   line-height: 1.02;
   letter-spacing: 0;
@@ -295,7 +295,7 @@
 
 .download-directory-head h2 {
   margin: 0 0 4px;
-  font-family: "Space Grotesk", "Noto Sans SC", sans-serif;
+  font-family: var(--font-sans);
   font-size: 26px;
   letter-spacing: 0;
   color: var(--download-text);
@@ -404,7 +404,7 @@
 
 .download-entry-title h3 {
   margin: 0;
-  font-family: "Space Grotesk", "Noto Sans SC", sans-serif;
+  font-family: var(--font-sans);
   font-size: 19px;
   letter-spacing: 0;
   color: var(--download-text);

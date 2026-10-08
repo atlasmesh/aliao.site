@@ -30,6 +30,9 @@ playwright.config.mjs
 bt-clean.sh
 start.txt
 
+# Internal test page that loads a plain-HTTP script from a private-network address; never publish it
+test.html
+
 # Internal planning/prompt documents
 README.md
 CHANGELOG.md

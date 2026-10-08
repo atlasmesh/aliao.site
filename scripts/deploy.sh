@@ -31,6 +31,7 @@ run_step() {
 
 run_step "Generate language pages" "node ./scripts/generate-language-pages.mjs"
 run_step "Template drift checks" "node ./scripts/generate-language-pages.mjs --check"
+run_step "Public facts registry" "npm run check:facts"
 run_step "Generate sitemap" "./scripts/generate-sitemap.sh"
 run_step "SEO checks" "./scripts/check-seo.sh"
 run_step "SEO and GEO schema checks" "node ./scripts/check-seo-geo.mjs"

@@ -1,7 +1,7 @@
 # Aliao AI Website Upgrade Plan
 
 Updated: 2026-10-08
-Current target: **3.0 Investor-grade UI — Round 3**
+Current target: **3.0 Investor-grade website — Round 5 architecture cleanup**
 
 ## Goal
 
@@ -42,6 +42,8 @@ tests/quality/              Route, WCAG and keyboard release gates
 | 2.6 | Automated accessibility checks and performance budgets | Complete |
 | 2.7 | Continuous integration, font strategy and asset resilience | Complete for CI gates and documentation; production header and font self-hosting changes shipped; remaining follow-ups listed below |
 | 3.0-R3 | Investor-grade UI polish, shared capability cards, responsive accessibility and RTL | Source complete; browser gates require CI because the local sandbox rejects the preview listener with `EPERM` |
+| 3.0-R4 | Static performance and accessibility cleanup, deferred analytics and shared third-party runtime | Source complete; browser gates require CI because the local sandbox rejects the preview listener with `EPERM` |
+| 3.0-R5 | Generator metadata model, public-facts registry, font consistency and dead-code/resource cleanup | Source complete; deterministic non-browser gates run locally, while browser gates remain CI-owned |
 
 ## Migration rules
 
@@ -86,7 +88,33 @@ tests/quality/              Route, WCAG and keyboard release gates
 ### Post-2.7 follow-up
 
 - Response headers are declared in `_headers` (2.8 branch) and gated by `test:headers`; verify real staging responses after deploy.
-- Font self-hosting is implemented (`fonts/`, see `docs/FONT_STRATEGY.md`). Remaining: resolve the Space Grotesk references and review third-party analytics scripts.
+- Font self-hosting is implemented (`fonts/`, see `docs/FONT_STRATEGY.md`); stale Space Grotesk declarations were resolved in 3.0-R5. Remaining: review third-party analytics scripts and consent policy.
+
+## 3.0 Round 5 architecture cleanup
+
+```text
+page + locale metadata
+        |
+        v
+generate-language-pages.mjs ---> canonical / hreflang / OG locale / JSON-LD
+        |                                      |
+        v                                      v
+ English + zh + ar static pages        SEO/GEO verification
+
+public-facts.json ---> check-public-facts.mjs ---> pre-deploy facts gate
+```
+
+- One page model now owns canonical URLs, language alternates, Open Graph locales, localized metadata and JSON-LD inputs; visible FAQ lists and FAQ schema share one copy source. Generated core-page bytes remain unchanged.
+- `data/public-facts.json` records only claims already present in repository pages. Channel labels remain explicitly marked `needs-founder-evidence` until implementation evidence is supplied.
+- Page-family headings use the existing Geist token stack; unused compatibility aliases, dead comparison selectors and unreferenced screenshot SVGs were removed after repository-wide reference checks.
+
+### 3.0 release checklist
+
+1. Generate twice and confirm idempotence; require `npm run generate -- --check` and `npm run check:facts`.
+2. Require SEO/GEO, CTA, Pricing, CSS architecture, performance, headers, asset audit and whitespace checks without raising budgets.
+3. Run quality and visual suites in browser-capable CI; review mobile, RTL, keyboard flow and console output.
+4. Verify production headers, analytics consent decisions and founder-supplied evidence before release.
+5. Keep deployment configuration and visual baselines under their respective owners; do not bundle incidental changes to either.
 
 ## Required verification
 
