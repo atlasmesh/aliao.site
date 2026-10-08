@@ -6,15 +6,13 @@ This is a source-reference inventory; the audit makes no network requests. It sc
 
 ## Summary
 
-- Source files scanned: 66
-- External asset domains: 7
-- Source references: 74
+- Source files scanned: 67
+- External asset domains: 5
+- Source references: 37
 
 | Domain | Type | References | Transport | Purpose |
 | --- | --- | ---: | --- | --- |
 | `12.168.2.200` | Third-party script | 1 | HTTP | External JavaScript loaded by a page or runtime loader. |
-| `fonts.googleapis.com` | Remote font | 25 | HTTPS | Google Fonts stylesheet for Geist, Geist Mono, Noto Sans Arabic and Noto Sans SC. |
-| `fonts.gstatic.com` | Remote font | 12 | HTTPS | Google Fonts binary origin, declared as a connection hint before font downloads. |
 | `hm.baidu.com` | Analytics | 22 | HTTPS | Baidu Analytics loader injected by inline JavaScript. |
 | `interactive-examples.mdn.mozilla.net` | Remote media | 1 | HTTPS | Placeholder MP4 used by the product-demo video modal. |
 | `tongji.atlasmesh.io` | Analytics | 1 | protocol-relative | Matomo analytics script and collection endpoint. |
@@ -23,8 +21,6 @@ This is a source-reference inventory; the audit makes no network requests. It sc
 ## Referencing files
 
 - **12.168.2.200:** `test.html`
-- **fonts.googleapis.com:** `ar/faq.html`, `ar/features.html`, `ar/index.html`, `ar/pricing.html`, `css/subpages.css`, `faq.html`, `features.html`, `index.html`, `pricing.html`, `zh/faq.html`, `zh/features.html`, `zh/index.html`, `zh/pricing.html`
-- **fonts.gstatic.com:** `ar/faq.html`, `ar/features.html`, `ar/index.html`, `ar/pricing.html`, `faq.html`, `features.html`, `index.html`, `pricing.html`, `zh/faq.html`, `zh/features.html`, `zh/index.html`, `zh/pricing.html`
 - **hm.baidu.com:** `403.html`, `405.html`, `blog/capacity-planning-cto-playbook.html`, `blog/index.html`, `blog/no-vendor-lockin-governance.html`, `blog/private-deployment-7-steps.html`, `blog/recall-and-audit-design.html`, `blog/upgrade-and-rollback-policy.html`, `cases/customer-service.html`, `cases/group-collaboration.html`, `cases/index.html`, `cases/regional-platform.html`, `compare/blu-ying-rongyun-huanxin.html`, `compare/customer-message-migration.html`, `compare/haiou-wildfire-xiaotian.html`, `compare/index.html`, `compare/lanxin-qiananxin-qiliantong.html`, `compare/secret-message-suite.html`, `compare/workplus-lansin-360.html`, `download.html`, `pricing/index.html`, `pricingd.html`
 - **interactive-examples.mdn.mozilla.net:** `js/main.js`
 - **tongji.atlasmesh.io:** `js/matomo-init.js`
@@ -32,7 +28,6 @@ This is a source-reference inventory; the audit makes no network requests. It sc
 
 ## Self-hosting and fallback recommendations
 
-- **Fonts:** self-host the required WOFF2 subsets for Geist, Geist Mono, Noto Sans Arabic and Noto Sans SC; keep `font-display: swap` and the existing system-font stack as the no-network fallback.
 - **Icons:** vendor the pinned Lucide runtime (or replace it with checked-in SVG sprites), add an integrity check during updates, and keep text/ARIA labels so controls remain usable if icons fail.
 - **Analytics:** document the data purpose and retention, load analytics only after the applicable consent decision, and prefer the self-hosted Matomo origin. Keep the site functional when either tracker is blocked.
 - **Demo media:** replace the MDN placeholder with an owned, compressed video plus a local poster; retain a text fallback and avoid autoplay when the asset is unavailable or reduced motion is requested.

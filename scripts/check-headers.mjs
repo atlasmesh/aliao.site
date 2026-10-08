@@ -227,7 +227,7 @@ for (const requestPath of [...htmlRoutes].sort()) {
 
 const assetFiles = productionFiles.filter((filePath) => {
   const relativePath = normalizePath(path.relative(root, filePath));
-  const isStaticDirectory = /^(?:assets|css|js)\//.test(relativePath);
+  const isStaticDirectory = /^(?:assets|css|fonts|js)\//.test(relativePath);
   const isFingerprintedStaticFile = staticExtensions.has(path.extname(filePath).toLowerCase())
     && isFingerprinted(filePath);
   return isStaticDirectory || isFingerprintedStaticFile;
