@@ -89,6 +89,15 @@ export const renderFinalCta = () => `<section class="final-cta" id="cta">
       </div>
     </section>`;
 
+export const renderHomepageCapabilityGrid = () => `<div class="feature-bento">
+          <article class="bento-card reveal"><div class="bento-copy"><span class="icon-box"><i data-lucide="message-square-more"></i></span><h3>AI Messaging</h3><p>Direct messages, groups, channels, voice, video, files and searchable conversations.</p><a href="/features.html#communication">Learn more <i data-lucide="arrow-up-right"></i></a></div></article>
+          <article class="bento-card reveal"><div class="bento-copy"><span class="icon-box warm"><i data-lucide="contact-round"></i></span><h3>Customer Service</h3><p>Customer profiles that update continuously from conversation intelligence.</p></div></article>
+          <article class="bento-card reveal"><div class="bento-copy"><span class="icon-box green"><i data-lucide="users-round"></i></span><h3>Private Communities</h3><p>Own the relationship. Create exclusive spaces that turn audiences into lasting communities.</p></div></article>
+          <article class="bento-card reveal"><div class="bento-copy"><span class="icon-box cyan"><i data-lucide="smartphone"></i></span><h3>Apps</h3><p>iOS, Android, Web and management access points are listed on the Apps page.</p><a href="/download.html">Open Apps <i data-lucide="arrow-up-right"></i></a></div></article>
+          <article class="bento-card reveal"><div class="bento-copy"><span class="icon-box purple"><i data-lucide="blocks"></i></span><h3>Integration surfaces</h3><p>APIs, webhooks, plugins and MCP connect messaging and workflows with other systems.</p><a href="/features.html#developers">View integrations <i data-lucide="arrow-up-right"></i></a></div></article>
+          <article class="bento-card reveal"><div class="bento-copy"><span class="icon-box pink"><i data-lucide="book-open"></i></span><h3>Use cases</h3><p>Review customer service, group collaboration and regional platform narratives.</p><a href="/cases/">Read cases <i data-lucide="arrow-up-right"></i></a></div></article>
+        </div>`;
+
 export const renderCoreFooter = () => `<footer class="site-footer">
     <div class="page-shell footer-main">
       <div class="footer-brand"><a class="brand" href="/" aria-label="Aliao AI home"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span><span>Aliao<sup>AI</sup></span></a><p>Customizable business communication systems.</p></div>
@@ -238,6 +247,9 @@ export const buildStructuredData = ({ canonicalUrl, description, lang, pageKey, 
 
 export const applyCoreTemplates = (html, { pageKey, structuredData }) => {
   let output = replaceMarked(html, "core-header", /<header class="site-header"[\s\S]*?<\/header>/, renderCoreHeader());
+  if (pageKey === "index") {
+    output = replaceMarked(output, "homepage-capability-grid", null, renderHomepageCapabilityGrid());
+  }
   output = replaceMarked(
     output,
     "final-cta",

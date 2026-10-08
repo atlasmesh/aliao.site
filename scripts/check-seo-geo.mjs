@@ -30,6 +30,33 @@ const pages = localeRoutes.flatMap((locale) => pageFamilies.map((page) => ({
 
 const requiredTypes = new Set(["Organization", "WebSite", "WebPage", "SoftwareApplication"]);
 const failures = [];
+const stuckBreakPattern = /[^\s>]<br\b[^>]*>[^\s<]/i;
+const excludedHtmlDirectories = new Set(["coverage", "dist", "node_modules", "playwright-report", "test-results"]);
+
+const hasStuckHeadingBreak = (headingHtml) => {
+  if (stuckBreakPattern.test(headingHtml)) return true;
+  const readableText = headingHtml
+    .replace(/<br\b[^>]*>/gi, "⏎")
+    .replace(/<[^>]*>/g, "")
+    .replace(/&nbsp;|&#160;/gi, " ");
+  return /\S⏎\S/u.test(readableText);
+};
+
+const collectHtmlFiles = (directory) => fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+  if (entry.name.startsWith(".") || excludedHtmlDirectories.has(entry.name)) return [];
+  const fullPath = path.join(directory, entry.name);
+  if (entry.isDirectory()) return collectHtmlFiles(fullPath);
+  return entry.isFile() && entry.name.endsWith(".html") ? [fullPath] : [];
+});
+
+for (const fullPath of collectHtmlFiles(projectDir)) {
+  const relativePath = path.relative(projectDir, fullPath);
+  const html = fs.readFileSync(fullPath, "utf8");
+  const headings = [...html.matchAll(/<h([1-3])\b[^>]*>([\s\S]*?)<\/h\1>/gi)];
+  headings.forEach((heading, index) => {
+    if (hasStuckHeadingBreak(heading[2])) failures.push(`${relativePath}: H${heading[1]} #${index + 1} has words joined across <br>`);
+  });
+}
 
 const canonicalFor = (locale, route) => route === "/"
   ? `https://aliao.site${locale.prefix}/`
@@ -47,7 +74,6 @@ for (const page of pages) {
   const ogLocaleAlternates = [...html.matchAll(/<meta\s+property="og:locale:alternate"\s+content="([^"]*)"/gi)].map((match) => match[1]);
   const expectedOgAlternates = localeRoutes.filter((locale) => locale.ogLocale !== page.ogLocale).map((locale) => locale.ogLocale);
   const hreflangLinks = new Map([...html.matchAll(/<link\s+rel="alternate"\s+hreflang="([^"]*)"\s+href="([^"]*)"/gi)].map((match) => [match[1], match[2]]));
-
   if (canonical !== page.canonical) failures.push(`${page.file}: canonical URL mismatch`);
   if (ogUrl !== page.canonical) failures.push(`${page.file}: Open Graph URL mismatch`);
   if (ogLocale !== page.ogLocale) failures.push(`${page.file}: Open Graph locale mismatch`);

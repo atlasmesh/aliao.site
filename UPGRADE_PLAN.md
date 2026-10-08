@@ -1,7 +1,7 @@
 # Aliao AI Website Upgrade Plan
 
 Updated: 2026-10-08
-Current target: **2.7 Continuous Integration and Asset Resilience**
+Current target: **3.0 Investor-grade UI — Round 3**
 
 ## Goal
 
@@ -41,6 +41,7 @@ tests/quality/              Route, WCAG and keyboard release gates
 | 2.5 | Automated visual regression snapshots for desktop, mobile and RTL | Complete |
 | 2.6 | Automated accessibility checks and performance budgets | Complete |
 | 2.7 | Continuous integration, font strategy and asset resilience | Complete for CI gates and documentation; production header and font self-hosting changes shipped; remaining follow-ups listed below |
+| 3.0-R3 | Investor-grade UI polish, shared capability cards, responsive accessibility and RTL | Source complete; browser gates require CI because the local sandbox rejects the preview listener with `EPERM` |
 
 ## Migration rules
 

@@ -2,6 +2,21 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 3.0.0 (in progress) — 2026-10-09
+
+### Investor-grade UI polish
+
+- Preserved readable heading text across responsive `<br>` breaks in English, Simplified Chinese and UAE Arabic, and added a repository-wide production-HTML guard against joined words.
+- Rebuilt the homepage capability area as a compact three/two/one-column card grid, removing the hidden visual column that left the AI Messaging card mostly blank.
+- Tightened product, deployment, governance and final-CTA spacing with existing v7 tokens; added restrained card hover feedback, mobile heading sizing, 44px touch targets and linked-arrow mirroring in RTL.
+- Moved the homepage capability grid into `scripts/lib/core-components.mjs` so all three static locales share one generated component source.
+- Added browser assertions for 390px overflow, touch targets, visible focus, reduced motion and Arabic arrow direction without changing quality or performance budgets.
+
+### Verification
+
+- Generation, SEO/GEO, CTA, Pricing, CSS architecture, performance, headers, asset audit, JavaScript syntax and whitespace checks pass locally.
+- `test:quality` and `test:visual` could not start because this sandbox rejects the Playwright server listener on `127.0.0.1:4175` with `EPERM`; visual baselines were not changed.
+
 ## 2.9.0 (in progress) — 2026-10-08
 
 ### Self-hosted fonts

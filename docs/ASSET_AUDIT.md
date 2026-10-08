@@ -6,7 +6,7 @@ This is a source-reference inventory; the audit makes no network requests. It sc
 
 ## Summary
 
-- Source files scanned: 67
+- Source files scanned: 68
 - External asset domains: 5
 - Source references: 37
 
