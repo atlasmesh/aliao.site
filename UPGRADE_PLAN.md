@@ -40,7 +40,7 @@ tests/quality/              Route, WCAG and keyboard release gates
 | 2.4 | Component templates for header, footer, CTA, cards and structured data | Complete |
 | 2.5 | Automated visual regression snapshots for desktop, mobile and RTL | Complete |
 | 2.6 | Automated accessibility checks and performance budgets | Complete |
-| 2.7 | Continuous integration, font strategy and asset resilience | In progress — CI and asset audit complete |
+| 2.7 | Continuous integration, font strategy and asset resilience | Complete for CI gates and documentation; production headers and font self-hosting pending |
 
 ## Migration rules
 
@@ -75,10 +75,16 @@ tests/quality/              Route, WCAG and keyboard release gates
 - CI installs the pinned Playwright Chromium runtime and uploads `test-results` when the visual gate fails.
 - Added a deterministic repository-wide HTML/CSS/JavaScript audit of remote fonts and third-party assets, with domains, source references, purpose and self-hosting/fallback guidance in `docs/ASSET_AUDIT.md`.
 
-### Remaining 2.7 work
+### Second work package — complete (2026-10-08)
 
-- Add hosting-neutral production cache/header verification.
-- Implement reviewed self-hosting or fallback changes from the asset audit in a separate visual-change work package.
+- Added hosting-neutral production cache and security-header verification to local scripts and CI. Because no active production header policy exists, the gate reports a clear warning without failing and points to a review-only policy draft.
+- Documented the actual Google Fonts families and weights, existing fallback behaviour, privacy impact, licence checklist and a staged self-hosting migration without downloading fonts or changing typography.
+- Confirmed the current Google Fonts URLs already request `display=swap` and every named CSS family has a generic fallback, so no visual CSS or baseline change was needed.
+
+### Post-2.7 follow-up
+
+- Review and translate `docs/HEADER_POLICY_DRAFT.md` into the selected production deployment layer, then verify real staging responses.
+- Implement the reviewed font self-hosting plan as a separate visual-change work package, including licence artifacts, local WOFF2 files and unchanged-baseline review.
 
 ## Required verification
 
@@ -93,6 +99,7 @@ tests/quality/              Route, WCAG and keyboard release gates
 - English, Simplified Chinese and UAE Arabic/RTL preview.
 - Browser console error review.
 - `npm run test:performance`.
+- `npm run test:headers`.
 - `npm run test:quality`.
 - `npm run test:visual` after installing the pinned Playwright Chromium runtime.
 

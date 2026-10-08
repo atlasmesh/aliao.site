@@ -7,6 +7,7 @@
     "audit:assets": "node scripts/audit-external-assets.mjs",
     "generate": "node scripts/generate-language-pages.mjs",
     "serve": "node scripts/serve-static.mjs --port 4175",
+    "test:headers": "node scripts/check-headers.mjs",
     "test:quality": "node scripts/generate-language-pages.mjs --check && playwright test tests/quality --config=playwright.config.mjs",
     "test:performance": "node scripts/check-performance.mjs",
     "test:visual": "node scripts/generate-language-pages.mjs --check && playwright test tests/visual --config=playwright.config.mjs",

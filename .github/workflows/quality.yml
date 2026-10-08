@@ -52,6 +52,9 @@ jobs:
           npm run audit:assets
           git diff --exit-code -- docs/ASSET_AUDIT.md
 
+      - name: Check production response headers
+        run: npm run test:headers
+
       - name: Check whitespace errors
         run: git diff --check
 

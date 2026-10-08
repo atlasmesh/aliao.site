@@ -17,16 +17,27 @@ All material Aliao AI website upgrades are recorded here.
 - Added `docs/ASSET_AUDIT.md` with domain, referencing-file and purpose inventories plus privacy-conscious self-hosting and fallback recommendations.
 - Kept this work package architecture-only: no page copy or visual output changed.
 
+### Cache and response headers
+
+- Added `npm run test:headers` and its CI gate to validate declared production HTML caching, static-asset caching, `X-Content-Type-Options` and `Referrer-Policy` without using the local preview server as production evidence.
+- Added `docs/HEADER_POLICY_DRAFT.md` with a hosting-neutral, review-only proposal. The current undeclared production policy is reported as a warning rather than a failure, so production behaviour is unchanged.
+
+### Font resilience
+
+- Added `docs/FONT_STRATEGY.md` with the actual Google Fonts families and requested weights, current system fallbacks, `font-display` guidance, privacy impact, licence checklist and staged self-hosting steps.
+- Recorded the unresolved Space Grotesk CSS references and non-requested intermediate/heavy weights for a later visual-change review.
+- Downloaded no font files and changed no typography: current Google Fonts URLs already use `display=swap`, and all named CSS families have a generic fallback.
+
 ### Verification
 
-- Generation, SEO/GEO, CTA, Pricing, CSS architecture and performance gates pass locally.
+- Generation, SEO/GEO, CTA, Pricing, CSS architecture and performance gates pass locally; `test:headers` exits successfully with the expected undeclared-policy warning.
 - JavaScript syntax and whitespace checks pass, and the generated asset report is reproducible without a working-tree diff.
-- The pinned Playwright packages and Chromium runtime were verified locally, but this workspace sandbox rejects the test server's `127.0.0.1:4175` listener with `EPERM`; CI remains the executable gate for the quality and visual suites.
+- The pinned Playwright packages and Chromium runtime were verified locally, but this workspace sandbox rejects the test server's `127.0.0.1:4175` listener with `EPERM`; CI remains the executable gate for the quality and visual suites, and no visual baseline was updated.
 
 ### Remaining
 
-- Complete hosting-neutral production cache/header verification.
-- Review and implement the recommended font/third-party self-hosting changes as a separate visual-change work package.
+- Review and adopt the proposed response headers in the selected production deployment layer; until then `test:headers` intentionally reports the policy as undeclared.
+- Implement the reviewed font/third-party self-hosting changes as a separate visual-change work package with licence artifacts and unchanged-baseline review.
 
 ## 2.6.0 — 2026-09-16
 
