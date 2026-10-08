@@ -1,0 +1,40 @@
+# Files listed here are NOT uploaded as public static assets by `wrangler deploy`.
+# Everything else in the repository root is served publicly. (gitignore syntax)
+
+# Version control, CI and tool configuration
+.git
+.github
+.openai
+.wrangler
+.gitignore
+.DS_Store
+**/.DS_Store
+
+# Source, tooling, tests and documentation (not part of the website)
+src
+scripts
+tests
+docs
+arc-token
+node_modules
+dist
+test-results
+playwright-report
+__MACOSX
+
+# Project and deployment configuration
+wrangler.jsonc
+package.json
+package-lock.json
+playwright.config.mjs
+bt-clean.sh
+start.txt
+
+# Internal planning/prompt documents
+README.md
+CHANGELOG.md
+UPGRADE_PLAN.md
+DESIGN_TOKENS.md
+ai_rules.md
+ALIAO_V2_1_SEO_GEO_PROMPT.md
+ALIAO_V2_MULTILINGUAL_PROMPT.md

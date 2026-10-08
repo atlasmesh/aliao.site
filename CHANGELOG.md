@@ -8,7 +8,8 @@ All material Aliao AI website upgrades are recorded here.
 
 - Added a root `_headers` file: `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin` on all responses, revalidating `Cache-Control` for HTML and index routes, and a one-hour cache with stale-while-revalidate for unversioned `/css/`, `/js/` and `/assets/` files.
 - `npm run test:headers` now validates 43 HTML routes and 26 static assets instead of warning, and was confirmed to fail when the policy is broken. It ignores git-ignored build output (`dist/`, `__MACOSX/`).
-- Not yet verified against a deployed Cloudflare response: check `HEAD`/`GET` on a staging URL before production rollout.
+- **Security:** the Worker's assets directory is the repository root, so `.git`, `src/`, `wrangler.jsonc`, `package.json` and other internal files were being published as public static assets. Added `.assetsignore` to exclude them, and `test:headers` now fails if the root is used as the assets directory without excluding `.git`, `node_modules`, `src` and `wrangler.jsonc`.
+- Verified on the Cloudflare deployment before this fix: the new headers are applied by the assets layer. Not yet verified against a deployed Cloudflare response: check `HEAD`/`GET` on a staging URL before production rollout.
 
 ## 2.7.0 (in progress) — 2026-10-08
 
