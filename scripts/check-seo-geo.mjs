@@ -11,7 +11,7 @@ const localeRoutes = [
   { root: "ar", lang: "ar-AE", prefix: "/ar", hreflang: "ar-AE", ogLocale: "ar_AE" },
 ];
 const pageFamilies = [
-  { source: "index.html", route: "/", faq: true, phrase: { en: "The answers modern teams need.", "zh-CN": "现代团队需要的清晰答案。", "ar-AE": "إجابات واضحة للفرق الحديثة." } },
+  { source: "index.html", route: "/", faq: true, phrase: { en: "Custom and Hosted", "zh-CN": "定制与托管的", "ar-AE": "أنظمة مراسلة أعمال" } },
   { source: "features.html", route: "/features.html", breadcrumb: true },
   { source: "faq.html", route: "/faq.html", faq: true, breadcrumb: true },
   { source: "pricing.html", route: "/pricing.html", breadcrumb: true },
@@ -102,6 +102,41 @@ for (const page of pages) {
   if (page.breadcrumb && (!Array.isArray(breadcrumb?.itemListElement) || breadcrumb.itemListElement.length !== 2)) failures.push(`${page.file}: incomplete BreadcrumbList schema`);
   if (page.phrase && !html.includes(page.phrase)) failures.push(`${page.file}: missing static localized answer content`);
   if (page.staticLocale && html.includes('id="i18n-boot"')) failures.push(`${page.file}: still depends on localization boot script`);
+}
+
+const normalizeHref = (href) => href.replace(/^\/(?:zh|ar)(?=\/)/, "");
+const textContent = (value) => value.replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+const requiredNavigationTargets = ["/features.html", "/download.html", "/pricing.html", "/faq.html", "/cases/", "/blog/"];
+
+for (const locale of localeRoutes) {
+  const homepageFile = locale.root ? `${locale.root}/index.html` : "index.html";
+  const pricingFile = locale.root ? `${locale.root}/pricing.html` : "pricing.html";
+  const homepageHtml = fs.readFileSync(path.join(projectDir, homepageFile), "utf8");
+  const pricingHtml = fs.readFileSync(path.join(projectDir, pricingFile), "utf8");
+  const h1Count = (homepageHtml.match(/<h1\b/gi) || []).length;
+  if (h1Count !== 1) failures.push(`${homepageFile}: expected exactly one H1, found ${h1Count}`);
+
+  const header = homepageHtml.match(/<!-- @generated:core-header:start -->([\s\S]*?)<!-- @generated:core-header:end -->/)?.[1] || "";
+  const headerHrefs = [...header.matchAll(/href="([^"]+)"/g)].map((match) => normalizeHref(match[1]));
+  requiredNavigationTargets.forEach((target) => {
+    if (!headerHrefs.some((href) => href === target || href.startsWith(`${target}#`))) {
+      failures.push(`${homepageFile}: core navigation missing ${target}`);
+    }
+  });
+
+  const homepagePlans = [...homepageHtml.matchAll(/<span class="plan-name">([\s\S]*?)<\/span>/g)].map((match) => textContent(match[1]));
+  const pricingBlock = pricingHtml.match(/<!-- @generated:pricing-plans:start -->([\s\S]*?)<!-- @generated:pricing-plans:end -->/)?.[1] || "";
+  const pricingPlans = [...pricingBlock.matchAll(/<h3>([\s\S]*?)<\/h3>/g)].map((match) => textContent(match[1]));
+  if (homepagePlans.length !== 3 || JSON.stringify(homepagePlans) !== JSON.stringify(pricingPlans)) {
+    failures.push(`${homepageFile}: homepage plan names do not match ${pricingFile}`);
+  }
+}
+
+const forbiddenHomepageClaims = /99\.99%|24\/7 dedicated support|SOC 2|ISO\s*27001|GDPR\s*READY|HIPAA\s*READY|Acme Inc\.|NORTHSTAR|HELIO|Formless|PARALLEL|continuum/i;
+for (const locale of localeRoutes) {
+  const homepageFile = locale.root ? `${locale.root}/index.html` : "index.html";
+  const homepageHtml = fs.readFileSync(path.join(projectDir, homepageFile), "utf8");
+  if (forbiddenHomepageClaims.test(homepageHtml)) failures.push(`${homepageFile}: contains an unsupported customer, certification or SLA claim`);
 }
 
 for (const file of ["llms.txt", "llms-full.txt"]) {

@@ -76,8 +76,8 @@ must_have "$ROOT_DIR/ar/index.html" 'lang="ar-AE" dir="rtl"' "Arabic RTL metadat
 must_have "$ROOT_DIR/index.html" 'hreflang="ar-AE"' 'hreflang="ar-AE"'
 must_have "$ROOT_DIR/zh/index.html" 'https://aliao.site/zh/' "Chinese canonical URL"
 must_have "$ROOT_DIR/ar/index.html" 'https://aliao.site/ar/' "Arabic canonical URL"
-must_have "$ROOT_DIR/zh/index.html" '现代团队需要的清晰答案' "static Chinese answer content"
-must_have "$ROOT_DIR/ar/index.html" 'إجابات واضحة للفرق الحديثة' "static Arabic answer content"
+must_have "$ROOT_DIR/zh/index.html" '定制与托管的' "static Chinese homepage positioning"
+must_have "$ROOT_DIR/ar/index.html" 'أنظمة مراسلة أعمال' "static Arabic homepage positioning"
 must_have "$ROOT_DIR/index.html" '"@type": "Organization"' "Organization schema"
 must_have "$ROOT_DIR/index.html" '"@type": "WebSite"' "WebSite schema"
 must_have "$ROOT_DIR/index.html" '"@type": "FAQPage"' "FAQPage schema"

@@ -1,11 +1,11 @@
 const baseUrl = "https://aliao.site/";
 
 export const faqItems = [
-  ["What is Aliao AI?", "Aliao AI is a unified communication platform combining business messaging, AI agents, customer engagement, private communities, CRM and marketing automation. It replaces fragmented point solutions with one context-aware system."],
+  ["What is Aliao AI?", "Aliao AI is a customizable business messaging system covering customer service, private community operations and companion iOS, Android and Web applications, with hosted and private deployment options."],
   ["Is Aliao another team chat app?", "No. Messaging is the interaction layer, but Aliao connects every conversation to customer intelligence, knowledge, workflows and autonomous agents. It is designed as an AI communication operating system."],
   ["Which customer channels does Aliao support?", "Aliao brings together native messaging, WhatsApp, Telegram, email, SMS, push notifications and in-app conversations, with more channels available through APIs and webhooks."],
   ["Can we deploy Aliao in our own infrastructure?", "Yes. Enterprise customers can choose Aliao Cloud, dedicated regional hosting, private VPC or on-premise deployment based on their security and compliance requirements."],
-  ["How does Aliao protect our data when using AI?", "Customer data is not used to train shared models by default. Enterprise controls include approved model routing, data residency, retention policies, human approval gates and complete audit trails."],
+  ["How should buyers evaluate AI data controls?", "Confirm model routing, data residency, retention, human approval and audit requirements for the selected implementation with Aliao sales."],
   ["Can developers build custom agents and integrations?", "Yes. Use Agent Studio, APIs, webhooks, tool calling, plugins and MCP to build agents that connect with your existing stack and business processes."],
 ];
 
@@ -29,18 +29,19 @@ export const renderCoreHeader = () => `<header class="site-header" id="siteHeade
         <div class="nav-menu">
           <button type="button">Product <i data-lucide="chevron-down"></i></button>
           <div class="nav-dropdown">
+            <a href="/features.html"><i data-lucide="layout-grid"></i><span><b>All features</b><small>Product capabilities and integrations</small></span></a>
             <a href="/features.html#communication"><i data-lucide="message-square"></i><span><b>AI Communication</b><small>Messaging, calls and collaboration</small></span></a>
             <a href="/features.html#growth"><i data-lucide="users"></i><span><b>AI Customer Growth</b><small>Customer lifecycle and engagement</small></span></a>
             <a href="/features.html#marketing"><i data-lucide="wand-sparkles"></i><span><b>AI Marketing</b><small>Campaigns and automation</small></span></a>
             <a href="/features.html#agents"><i data-lucide="bot"></i><span><b>AI Agents</b><small>Tool calling and workflows</small></span></a>
-            <a href="/features.html#features"><i data-lucide="grid-2x2"></i><span><b>Team Collaboration</b><small>Tasks, approvals and notes</small></span></a>
+            <a href="/download.html"><i data-lucide="smartphone"></i><span><b>Apps</b><small>iOS, Android, Web and management access</small></span></a>
           </div>
         </div>
-        <a href="/features.html#security">Security</a>
-        <a href="/features.html#developers">Developers</a>
-        <a href="/features.html#enterprise">Enterprise</a>
+        <a href="/features.html#enterprise">Deployment</a>
         <a href="/pricing.html">Pricing</a>
         <a href="/faq.html">FAQ</a>
+        <a href="/cases/">Cases</a>
+        <a href="/blog/">Technical articles</a>
       </nav>
       <div class="nav-actions">
         <a class="nav-signin" href="/download.html">Sign in</a>
@@ -61,13 +62,13 @@ export const renderCoreHeader = () => `<header class="site-header" id="siteHeade
       </div>
     </div>
     <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
-      <a href="/features.html#communication">AI Communication</a>
-      <a href="/features.html#growth">Customer Growth</a>
-      <a href="/features.html#marketing">AI Marketing</a>
-      <a href="/features.html#agents">AI Agents</a>
-      <a href="/features.html#features">Team Collaboration</a>
+      <a href="/features.html">Features</a>
+      <a href="/download.html">Apps</a>
+      <a href="/features.html#enterprise">Deployment</a>
       <a href="/pricing.html">Pricing</a>
       <a href="/faq.html">FAQ</a>
+      <a href="/cases/">Cases</a>
+      <a href="/blog/">Technical articles</a>
       <a href="/#cta">Start free <i data-lucide="arrow-up-right"></i></a>
       <div class="mobile-languages" aria-label="Choose language">
         <a href="/" hreflang="en" data-locale-link="en">EN</a>
@@ -82,17 +83,16 @@ export const renderFinalCta = () => `<section class="final-cta" id="cta">
       <div class="cta-glow" aria-hidden="true"></div>
       <div class="page-shell reveal">
         <span class="brand-mark cta-mark" aria-hidden="true"><span></span><span></span></span>
-        <h2>AI powers every conversation.</h2>
-        <p>Bring your team, customers and AI agents together — and turn every connection into momentum.</p>
-        <div><a class="button button-white" href="mailto:hello@aliao.site?subject=Start%20Free%20with%20Aliao%20AI" data-track-id="aliao_cta_start">Start Free <i data-lucide="arrow-right"></i></a><a class="button button-glass" href="mailto:sales@aliao.site?subject=Book%20an%20Aliao%20AI%20Demo" data-track-id="aliao_cta_demo">Book Demo <i data-lucide="calendar"></i></a></div>
-        <small>Get started in minutes. No credit card required.</small>
+        <h2>Evaluate Aliao for your communication stack.</h2>
+        <p>Explore the product apps or contact enterprise sales about customization, hosted service and private deployment.</p>
+        <div><a class="button button-white" href="/download.html" data-track-id="aliao_cta_start">Explore product <i data-lucide="arrow-right"></i></a><a class="button button-glass" href="mailto:sales@aliao.site?subject=Aliao%20Enterprise%20Evaluation" data-track-id="aliao_cta_demo">Contact enterprise sales <i data-lucide="mail"></i></a></div>
       </div>
     </section>`;
 
 export const renderCoreFooter = () => `<footer class="site-footer">
     <div class="page-shell footer-main">
-      <div class="footer-brand"><a class="brand" href="/" aria-label="Aliao AI home"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span><span>Aliao<sup>AI</sup></span></a><p>One platform. Infinite connections.</p><div><a href="https://www.linkedin.com" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a><a href="https://x.com" aria-label="X"><i data-lucide="twitter"></i></a><a href="https://github.com" aria-label="GitHub"><i data-lucide="github"></i></a></div></div>
-      <div class="footer-links"><div><b>Product</b><a href="/features.html#communication">AI Messaging</a><a href="/features.html#growth">Customer Engagement</a><a href="/features.html#agents">AI Agents</a><a href="/features.html#features">Team Workspace</a><a href="/pricing.html">Pricing</a><a href="/features.html#marketing">AI Marketing</a></div><div><b>Resources</b><a href="/faq.html">FAQ</a><a href="/features.html#developers">API Reference</a><a href="/features.html#enterprise">Enterprise</a></div><div><b>Company</b><a href="mailto:hello@aliao.site">About</a><a href="/blog/">Blog</a><a href="mailto:careers@aliao.site">Careers</a><a href="/features.html#security">Security</a><a href="mailto:hello@aliao.site">Contact</a></div></div>
+      <div class="footer-brand"><a class="brand" href="/" aria-label="Aliao AI home"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span><span>Aliao<sup>AI</sup></span></a><p>Customizable business communication systems.</p></div>
+      <div class="footer-links"><div><b>Product</b><a href="/features.html">Features</a><a href="/features.html#communication">Business IM</a><a href="/features.html#growth">Customer operations</a><a href="/download.html">Apps</a><a href="/pricing.html">Pricing</a><a href="/features.html#enterprise">Deployment</a></div><div><b>Resources</b><a href="/faq.html">FAQ</a><a href="/cases/">Cases</a><a href="/blog/">Technical articles</a><a href="/compare/">Comparisons</a></div><div><b>Company</b><a href="mailto:hello@aliao.site">About</a><a href="mailto:hello@aliao.site">Contact</a><a href="mailto:sales@aliao.site">Enterprise sales</a></div></div>
     </div>
     <div class="page-shell footer-bottom"><span>© 2026 Aliao AI. All rights reserved.</span><div><a href="mailto:legal@aliao.site">Privacy</a><a href="mailto:legal@aliao.site">Terms</a><a href="mailto:legal@aliao.site">Cookies</a><nav class="footer-language" aria-label="Choose language"><i data-lucide="globe-2"></i><a href="/" hreflang="en" data-locale-link="en">EN</a><a href="/zh/" hreflang="zh-CN" data-locale-link="zh-CN">中文</a><a href="/ar/" hreflang="ar-AE" data-locale-link="ar-AE">العربية</a></nav></div></div>
   </footer>`;

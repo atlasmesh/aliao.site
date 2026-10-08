@@ -31,7 +31,7 @@
   <meta name="twitter:image:alt" content="Aliao AI 企业即时通讯与客户运营平台">
   <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
-  <link rel="stylesheet" href="/css/aliao-ai.css?v=20260916-2">
+  <link rel="stylesheet" href="/css/aliao-ai.css?v=20261009-1">
   
   <!-- @generated:structured-data:start -->
 <script type="application/ld+json" id="structured-data">
@@ -111,7 +111,7 @@
           "name": "什么是 Aliao AI？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Aliao AI 是一个统一通讯平台，融合企业消息、AI Agent、客户运营、私域社群、CRM 与营销自动化，以一个上下文感知系统替代彼此割裂的单点工具。"
+            "text": "Aliao AI 是可定制的企业即时通讯系统，覆盖客户服务、私域运营及 iOS、Android、Web 配套应用，支持托管与私有化部署。"
           }
         },
         {
@@ -140,10 +140,10 @@
         },
         {
           "@type": "Question",
-          "name": "使用 AI 时，Aliao 如何保护我们的数据？",
+          "name": "采购方应如何评估 AI 数据控制？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "客户数据默认不会用于训练共享模型。企业控制能力包括模型路由审批、数据驻留、保留策略、人工审批与完整审计轨迹。"
+            "text": "请与 Aliao 销售确认所选实施方案中的模型路由、数据驻留、保留、人工审批与审计要求。"
           }
         },
         {
@@ -161,7 +161,7 @@
 </script>
 <!-- @generated:structured-data:end -->
 </head>
-<body>
+<body class="home-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
 
   <!-- @generated:core-header:start -->
@@ -175,18 +175,19 @@
         <div class="nav-menu">
           <button type="button">产品 <i data-lucide="chevron-down"></i></button>
           <div class="nav-dropdown">
+            <a href="/zh/features.html"><i data-lucide="layout-grid"></i><span><b>全部功能</b><small>产品能力与集成</small></span></a>
             <a href="/zh/features.html#communication"><i data-lucide="message-square"></i><span><b>AI 通讯</b><small>消息、通话与协作</small></span></a>
             <a href="/zh/features.html#growth"><i data-lucide="users"></i><span><b>AI 客户增长</b><small>客户生命周期与运营</small></span></a>
             <a href="/zh/features.html#marketing"><i data-lucide="wand-sparkles"></i><span><b>AI 营销</b><small>营销活动与自动化</small></span></a>
             <a href="/zh/features.html#agents"><i data-lucide="bot"></i><span><b>AI Agent</b><small>工具调用与工作流</small></span></a>
-            <a href="/zh/features.html#features"><i data-lucide="grid-2x2"></i><span><b>团队协作</b><small>任务、审批和备注</small></span></a>
+            <a href="/download.html"><i data-lucide="smartphone"></i><span><b>应用</b><small>iOS、Android、Web 与管理端入口</small></span></a>
           </div>
         </div>
-        <a href="/zh/features.html#security">安全</a>
-        <a href="/zh/features.html#developers">开发者</a>
-        <a href="/zh/features.html#enterprise">企业版</a>
+        <a href="/zh/features.html#enterprise">部署</a>
         <a href="/zh/pricing.html">价格</a>
         <a href="/zh/faq.html">常见问题</a>
+        <a href="/cases/">案例</a>
+        <a href="/blog/">技术文章</a>
       </nav>
       <div class="nav-actions">
         <a class="nav-signin" href="/download.html">登录</a>
@@ -207,13 +208,13 @@
       </div>
     </div>
     <nav class="mobile-nav" id="mobileNav" aria-label="移动导航" hidden>
-      <a href="/zh/features.html#communication">AI 通讯</a>
-      <a href="/zh/features.html#growth">客户增长</a>
-      <a href="/zh/features.html#marketing">AI 营销</a>
-      <a href="/zh/features.html#agents">AI Agent</a>
-      <a href="/zh/features.html#features">团队协作</a>
+      <a href="/zh/features.html">功能</a>
+      <a href="/download.html">应用</a>
+      <a href="/zh/features.html#enterprise">部署</a>
       <a href="/zh/pricing.html">价格</a>
       <a href="/zh/faq.html">常见问题</a>
+      <a href="/cases/">案例</a>
+      <a href="/blog/">技术文章</a>
       <a href="/zh/#cta">免费开始 <i data-lucide="arrow-up-right"></i></a>
       <div class="mobile-languages" aria-label="选择语言">
         <a href="/" hreflang="en" data-locale-link="en">EN</a>
@@ -225,21 +226,19 @@
 <!-- @generated:core-header:end -->
 
   <main id="main">
-    <section class="hero">
+    <section class="hero home-hero">
       <div class="hero-noise" aria-hidden="true"></div>
       <div class="hero-glow glow-a" aria-hidden="true"></div>
       <div class="hero-glow glow-b" aria-hidden="true"></div>
       <div class="page-shell hero-inner">
-        <a class="release-pill reveal" href="#agents"><span>NEW</span> Aliao Agent Studio 现已开放 <i data-lucide="arrow-right"></i></a>
-        <h1 class="reveal">面向现代团队的 <br>AI 通讯 <em>智能平台。</em></h1>
-        <p class="hero-copy reveal">将即时通讯、AI Agent、客户会话、私域社群与营销自动化统一到一个智能平台。</p>
+        <h1 class="reveal">定制与托管的<br><em>企业即时通讯系统。</em></h1>
+        <p class="hero-copy reveal">Aliao 提供可定制的企业即时通讯、客服与私域运营系统，覆盖 iOS、Android 和 Web，并支持托管或私有化部署。</p>
         <div class="hero-actions reveal">
-          <a class="button button-white" href="#cta" data-track-id="aliao_hero_start">免费开始 <i data-lucide="arrow-right"></i></a>
-          <a class="button button-glass" href="mailto:sales@aliao.site?subject=Book%20an%20Aliao%20AI%20Demo" data-track-id="aliao_hero_demo">预约演示 <i data-lucide="calendar"></i></a>
+          <a class="button button-white" href="/download.html" data-track-id="aliao_hero_start">体验产品 <i data-lucide="arrow-right"></i></a>
+          <a class="button button-glass" href="mailto:sales@aliao.site?subject=Aliao%20Enterprise%20Evaluation" data-track-id="aliao_hero_demo">联系企业销售 <i data-lucide="mail"></i></a>
         </div>
-        <p class="hero-note reveal">免费开始 · 无需信用卡 · 几分钟即可完成设置</p>
 
-        <div class="hero-product reveal" aria-hidden="true" inert>
+        <div class="hero-product reveal" aria-hidden="true" inert hidden>
           <div class="product-halo" aria-hidden="true"></div>
           <div class="app-frame">
             <div class="app-bar">
@@ -261,55 +260,53 @@
               <aside class="inbox-panel">
                 <div class="panel-title"><div><small>WORKSPACE</small><strong>统一收件箱</strong></div><button type="button"><i data-lucide="plus"></i></button></div>
                 <label class="search-box"><i data-lucide="search"></i><span>搜索会话</span><kbd>⌘ K</kbd></label>
-                <div class="inbox-tabs"><button class="active" type="button">全部 <span>12</span></button><button type="button">我的</button><button type="button">未分配</button></div>
-                <div class="conversation active"><span class="avatar avatar-violet">OL</span><div><b>Olivia Lin</b><p>We'd like to upgrade our plan...</p></div><time>1m</time><i></i></div>
-                <div class="conversation"><span class="avatar avatar-amber">MK</span><div><b>Marcus Klein</b><p>Does Aliao support WhatsApp?</p></div><time>8m</time></div>
-                <div class="conversation"><span class="avatar avatar-mint">NC</span><div><b>Nova Community</b><p>Sarah mentioned you in #launch</p></div><time>12m</time></div>
-                <div class="conversation"><span class="avatar avatar-blue">JP</span><div><b>James Park</b><p>Shared a file: Q3-brief.pdf</p></div><time>24m</time></div>
-                <div class="conversation"><span class="avatar avatar-rose">AM</span><div><b>Atelier Muse</b><p>Campaign performance looks great!</p></div><time>1h</time></div>
+                <div class="inbox-tabs"><button class="active" type="button">全部</button><button type="button">我的</button><button type="button">未分配</button></div>
+                <div class="conversation active"><span class="avatar avatar-violet">CS</span><div><b>客户服务</b><p>Plan and deployment question</p></div><i></i></div>
+                <div class="conversation"><span class="avatar avatar-amber">IM</span><div><b>Internal messaging</b><p>Team conversation</p></div></div>
+                <div class="conversation"><span class="avatar avatar-mint">PC</span><div><b>Private community</b><p>Community operations</p></div></div>
+                <div class="conversation"><span class="avatar avatar-blue">AP</span><div><b>应用</b><p>iOS, Android and Web access</p></div></div>
+                <div class="conversation"><span class="avatar avatar-rose">AI</span><div><b>AI assistance</b><p>Conversation workflow</p></div></div>
               </aside>
               <section class="message-panel">
                 <div class="message-head">
-                  <div><span class="avatar avatar-violet">OL</span><span><b>Olivia Lin</b><small><i></i> 当前在线 · Acme Inc.</small></span></div>
+                  <div><span class="avatar avatar-violet">CS</span><span><b>Customer conversation</b><small><i></i> Hosted service evaluation</small></span></div>
                   <div><button type="button"><i data-lucide="phone"></i></button><button type="button"><i data-lucide="video"></i></button><button type="button"><i data-lucide="panel-right"></i></button></div>
                 </div>
                 <div class="message-stream">
-                  <div class="stream-date">Today, 10:24 AM</div>
-                  <div class="incoming message-bubble"><span class="avatar avatar-violet">OL</span><div><small>Olivia · 10:24</small><p>Hi! We're growing fast and would like to upgrade our plan. Can you help?</p></div></div>
-                  <div class="ai-summary"><span><i data-lucide="sparkles"></i></span><div><b>AI 会话摘要</b><p>高意向扩容线索。Acme 有 86 个活跃席位，本月消息额度已使用 92%。</p><div><em>扩容</em><em>高意向</em><em>现有客户</em></div></div><button type="button">加入 CRM</button></div>
-                  <div class="outgoing message-bubble"><div><small>You · 10:25</small><p>Absolutely — I can help you find the right plan. How many teammates are you adding?</p><span>已读</span></div></div>
-                  <div class="incoming message-bubble"><span class="avatar avatar-violet">OL</span><div><small>Olivia · 10:26</small><p>Around 50 this quarter, plus WhatsApp support for our customer team.</p></div></div>
+                  <div class="stream-date">Illustrative product interface</div>
+                  <div class="incoming message-bubble"><span class="avatar avatar-violet">CS</span><div><small>Customer</small><p>Can we evaluate hosted service and private deployment?</p></div></div>
+                  <div class="ai-summary"><span><i data-lucide="sparkles"></i></span><div><b>Conversation brief</b><p>Deployment requirements can be routed to the enterprise team for confirmation.</p><div><em>部署</em><em>Enterprise review</em></div></div><button type="button">加入 CRM</button></div>
+                  <div class="outgoing message-bubble"><div><small>Team</small><p>Yes — we can review the available deployment choices and implementation scope.</p><span>已读</span></div></div>
                 </div>
                 <div class="ai-composer">
-                  <div class="ai-suggestion"><i data-lucide="sparkles"></i><span><b>AI 回复已生成</b> 已根据 Acme 的用量与增长计划定制</span><button type="button">使用回复 <i data-lucide="arrow-right"></i></button></div>
-                  <div class="composer-row"><button type="button"><i data-lucide="plus"></i></button><span>回复 Olivia…</span><button type="button"><i data-lucide="mic"></i></button><button class="send" type="button"><i data-lucide="arrow-up"></i></button></div>
+                  <div class="ai-suggestion"><i data-lucide="sparkles"></i><span><b>AI 回复已生成</b> Review before sending</span><button type="button">使用回复 <i data-lucide="arrow-right"></i></button></div>
+                  <div class="composer-row"><button type="button"><i data-lucide="plus"></i></button><span>Reply to customer...</span><button type="button"><i data-lucide="mic"></i></button><button class="send" type="button"><i data-lucide="arrow-up"></i></button></div>
                 </div>
               </section>
               <aside class="customer-panel">
-                <div class="customer-top"><span class="avatar avatar-violet large">OL</span><b>Olivia Lin</b><small>VP of Customer · Acme Inc.</small></div>
+                <div class="customer-top"><span class="avatar avatar-violet large">CS</span><b>Evaluation context</b><small>Illustrative interface</small></div>
                 <div class="customer-actions"><button type="button"><i data-lucide="mail"></i></button><button type="button"><i data-lucide="phone"></i></button><button type="button"><i data-lucide="more-horizontal"></i></button></div>
-                <div class="customer-block"><span>AI 线索评分 <i data-lucide="sparkles"></i></span><div class="score-row"><strong>92</strong><div><i><b style="width:92%"></b></i><small>极有可能转化</small></div></div></div>
-                <div class="customer-block"><span>客户画像</span><div class="profile-list"><div><span>公司</span><b>Acme Inc.</b></div><div><span>套餐</span><b>成长版</b></div><div><span>席位</span><b>86</b></div><div><span>生命周期</span><b><em>扩容</em></b></div></div></div>
-                <div class="customer-block"><span>最近动态</span><p><i data-lucide="check-circle-2"></i> 访问了升级页面 <small>2m ago</small></p><p><i data-lucide="mail"></i> 点击了第三季度活动 <small>2d ago</small></p></div>
+                <div class="customer-block"><span>REQUIREMENTS <i data-lucide="sparkles"></i></span><div class="profile-list"><div><span>部署</span><b>Under review</b></div><div><span>套餐</span><b>企业版</b></div><div><span>应用</span><b>iOS / Android / Web</b></div><div><span>Scope</span><b><em>Confirm with sales</em></b></div></div></div>
+                <div class="customer-block"><span>NEXT STEP</span><p><i data-lucide="check-circle-2"></i> Review implementation scope</p><p><i data-lucide="mail"></i> 联系企业销售</p></div>
               </aside>
             </div>
           </div>
-          <div class="floating-card ai-card"><span><i data-lucide="sparkles"></i></span><div><small>ALIAO AI</small><b>检测到线索意向</b></div><em>92%</em></div>
+          <div class="floating-card ai-card"><span><i data-lucide="sparkles"></i></span><div><small>ALIAO AI</small><b>Conversation context ready</b></div></div>
           <div class="floating-card agent-card"><span class="pulse-dot"></span><div><small>AGENT 运行中</small><b>跟进已安排</b></div><i data-lucide="check"></i></div>
         </div>
       </div>
     </section>
 
-    <section class="logo-wall" aria-label="Trusted customers">
+    <section class="logo-wall" aria-label="产品范围">
       <div class="page-shell">
-        <p>深受面向未来的创新团队信赖</p>
+        <p>产品范围</p>
         <div class="logos">
-          <span><i data-lucide="triangle"></i> NORTHSTAR</span>
-          <span><i data-lucide="hexagon"></i> vertex</span>
-          <span><i data-lucide="circle-dot"></i> HELIO</span>
-          <span><i data-lucide="asterisk"></i> Formless</span>
-          <span><i data-lucide="boxes"></i> PARALLEL</span>
-          <span><i data-lucide="orbit"></i> continuum</span>
+          <span><i data-lucide="message-square"></i> 企业即时通讯</span>
+          <span><i data-lucide="headphones"></i> 客户服务</span>
+          <span><i data-lucide="users"></i> 私域社群</span>
+          <span><i data-lucide="smartphone"></i> iOS / Android / Web</span>
+          <span><i data-lucide="cloud"></i> 托管服务</span>
+          <span><i data-lucide="server"></i> 私有化部署</span>
         </div>
       </div>
     </section>
@@ -317,14 +314,14 @@
     <section class="why-section section-light" id="solutions">
       <div class="page-shell">
         <div class="section-header centered reveal">
-          <span class="kicker"><i data-lucide="sparkles"></i> 为什么选择 Aliao</span>
-          <h2>沟通曾经彼此割裂。<br><em>现在，一切更加智能。</em></h2>
-          <p>团队、客户、社群与 AI 不应分散在不同工具中。Aliao 将每一次对话汇聚到同一个上下文感知系统。</p>
+          <span class="kicker"><i data-lucide="scan-search"></i> 产品定义</span>
+          <h2>清晰的产品边界。<br><em>多种交付选择。</em></h2>
+          <p>Aliao 将可定制的企业即时通讯、客户服务、私域运营和配套应用整合在同一产品范围内。</p>
         </div>
         <div class="why-grid">
-          <article class="why-card reveal"><span>01</span><div class="why-icon"><i data-lucide="combine"></i></div><h3>统一的业务上下文</h3><p>每条消息、客户信号与团队决策都会沉淀为共享智能，而不是新的数据孤岛。</p></article>
-          <article class="why-card reveal"><span>02</span><div class="why-icon"><i data-lucide="brain-circuit"></i></div><h3>让 AI 进入每一次对话</h3><p>用理解团队、业务与目标的 AI 完成总结、翻译、搜索、回复与行动。</p></article>
-          <article class="why-card reveal"><span>03</span><div class="why-icon"><i data-lucide="workflow"></i></div><h3>从对话直接走向行动</h3><p>自动将对话转化为工作流、营销活动、任务与收入，同时保留真实的人情温度。</p></article>
+          <article class="why-card reveal"><span>产品</span><div class="why-icon"><i data-lucide="message-square"></i></div><h3>可定制的企业 IM</h3><p>提供单聊、群聊、语音、视频、文件、搜索与 AI 辅助会话工作流。</p></article>
+          <article class="why-card reveal"><span>运营</span><div class="why-icon"><i data-lucide="users"></i></div><h3>客服与私域运营</h3><p>客服工作流、客户画像、群组、CRM 与营销运营共享会话上下文。</p></article>
+          <article class="why-card reveal"><span>交付</span><div class="why-icon"><i data-lucide="server-cog"></i></div><h3>托管或私有化部署</h3><p>可使用托管套餐，或与销售团队评估区域独享托管、私有 VPC 与本地部署。</p></article>
         </div>
       </div>
     </section>
@@ -333,9 +330,9 @@
       <div class="ambient ambient-violet" aria-hidden="true"></div>
       <div class="page-shell product-layout">
         <div class="product-copy reveal">
-          <span class="section-number">01 / AI 通讯</span>
-          <h2>让每一次对话，<br><em>都由 AI 驱动。</em></h2>
-          <p>从即时消息到关键决策无缝衔接。Aliao 让沟通始终快速、可搜索，并保留完整上下文。</p>
+          <span class="section-number">企业 IM</span>
+          <h2>面向内部协作与<br><em>客户沟通的即时通讯。</em></h2>
+          <p>Aliao 提供单聊与群聊、语音与视频、文件、搜索及多端访问。</p>
           <ul class="check-list">
             <li><i data-lucide="check"></i><span><b>AI 消息</b> — 单聊、群聊、语音与视频</span></li>
             <li><i data-lucide="check"></i><span><b>AI Copilot</b> — 总结、回复、翻译与搜索</span></li>
@@ -344,37 +341,37 @@
           </ul>
           <a class="arrow-link" href="#features">探索 AI 消息 <i data-lucide="arrow-right"></i></a>
         </div>
-        <div class="communication-demo reveal" aria-hidden="true" inert>
+        <div class="communication-demo reveal" aria-hidden="true" inert hidden>
           <div class="demo-window dark-window">
             <div class="demo-top"><span>launch-room</span><div><i data-lucide="search"></i><i data-lucide="users"></i></div></div>
             <div class="demo-chat">
-              <div class="demo-msg"><span class="avatar avatar-mint">SK</span><div><small>Sarah Kim <em>9:41 AM</em></small><p>Can someone summarize where we landed on the launch timeline?</p></div></div>
-              <div class="demo-ai"><div class="ai-label"><i data-lucide="sparkles"></i> Aliao AI</div><h4>发布决策摘要</h4><ul><li>正式发布日期确定为 <b>September 18</b></li><li>9 月 4 日将 Beta 用户扩展至 2,000 人</li><li>最终安全审查由 Marcus 负责</li></ul><div class="source-row"><span>6 conversations</span><span>3 docs</span><span>2 meetings</span></div></div>
-              <div class="demo-msg"><span class="avatar avatar-blue">JD</span><div><small>James Du <em>9:42 AM</em></small><p>Perfect. @Aliao create the launch checklist and assign owners.</p></div></div>
-              <div class="action-toast"><i data-lucide="check-circle-2"></i><span><b>已创建 12 项任务</b><small>负责人已通知 · 截止日期已添加</small></span><button type="button">查看</button></div>
+              <div class="demo-msg"><span class="avatar avatar-mint">TM</span><div><small>Team member</small><p>Can you summarize the decision and next steps?</p></div></div>
+              <div class="demo-ai"><div class="ai-label"><i data-lucide="sparkles"></i> Aliao AI</div><h4>Decision summary</h4><ul><li>Decision context collected from the workspace</li><li>Next steps prepared for review</li><li>Human approval remains available</li></ul><div class="source-row"><span>Conversations</span><span>Documents</span><span>Meetings</span></div></div>
+              <div class="demo-msg"><span class="avatar avatar-blue">TM</span><div><small>Team member</small><p>Prepare a checklist for review.</p></div></div>
+              <div class="action-toast"><i data-lucide="check-circle-2"></i><span><b>Draft checklist ready</b><small>Review before publishing</small></span><button type="button">查看</button></div>
             </div>
             <div class="demo-input"><span>Message #launch-room</span><div><i data-lucide="paperclip"></i><i data-lucide="smile"></i><i data-lucide="mic"></i></div></div>
           </div>
           <div class="translation-chip"><i data-lucide="languages"></i><span>由日语翻译</span><b>EN</b></div>
-          <div class="search-chip"><i data-lucide="search"></i><span><small>AI 搜索</small>0.4 秒内找到</span></div>
+          <div class="search-chip"><i data-lucide="search"></i><span><small>AI 搜索</small>Workspace context found</span></div>
         </div>
       </div>
     </section>
 
     <section class="product-section growth-section section-light" id="growth">
       <div class="page-shell product-layout reverse">
-        <div class="growth-demo reveal" aria-hidden="true" inert>
+        <div class="growth-demo reveal" aria-hidden="true" inert hidden>
           <div class="growth-shell">
             <div class="growth-sidebar"><span class="mini-brand">A</span><i data-lucide="layout-dashboard"></i><i data-lucide="users"></i><i data-lucide="megaphone"></i><i data-lucide="bar-chart-3"></i></div>
-            <div class="growth-main"><div class="growth-head"><div><small>客户增长</small><h4>客户概览</h4></div><button type="button"><i data-lucide="plus"></i> 新建分组</button></div><div class="metric-row"><div><span>客户总数</span><b>48,291</b><em>+12.8%</em></div><div><span>本月活跃</span><b>32,840</b><em>+8.4%</em></div><div><span>有效线索</span><b>4,912</b><em>+21.2%</em></div></div><div class="growth-chart"><div class="chart-top"><b>客户活跃度</b><span>最近 30 天 <i data-lucide="chevron-down"></i></span></div><div class="chart-area"><div class="y-lines"><i></i><i></i><i></i><i></i></div><div class="chart-bars"><i style="height:30%"></i><i style="height:44%"></i><i style="height:39%"></i><i style="height:57%"></i><i style="height:51%"></i><i style="height:70%"></i><i style="height:64%"></i><i style="height:82%"></i><i style="height:76%"></i><i style="height:95%"></i></div></div></div><div class="segment-row"><span><i></i>VIP 客户</span><b>2,490</b><em>2 分钟前自动更新</em></div></div>
+            <div class="growth-main"><div class="growth-head"><div><small>客户运营</small><h4>Conversation context</h4></div><button type="button"><i data-lucide="plus"></i> 新建分组</button></div><div class="metric-row"><div><span>Customer profiles</span><b>Unified</b><em>Conversation context</em></div><div><span>Segments</span><b>Dynamic</b><em>Workflow input</em></div><div><span>生命周期</span><b>Connected</b><em>Shared operations</em></div></div><div class="growth-chart"><div class="chart-top"><b>客户活跃度</b><span>Selected period <i data-lucide="chevron-down"></i></span></div><div class="chart-area"><div class="y-lines"><i></i><i></i><i></i><i></i></div></div></div><div class="segment-row"><span><i></i>Private community</span><b>CRM</b><em>客户运营</em></div></div>
           </div>
-          <div class="growth-float profile-float"><span class="avatar avatar-amber">MK</span><div><small>客户 360°</small><b>Marcus Klein</b><p>高意向 · 潜在价值 $24k</p></div><i data-lucide="arrow-up-right"></i></div>
-          <div class="growth-float tag-float"><i data-lucide="tags"></i><span><small>AI 智能分组</small><b>已匹配 1,248 位客户</b></span></div>
+          <div class="growth-float profile-float"><span class="avatar avatar-amber">CP</span><div><small>客户画像</small><b>Shared context</b><p>Identity · activity · lifecycle</p></div><i data-lucide="arrow-up-right"></i></div>
+          <div class="growth-float tag-float"><i data-lucide="tags"></i><span><small>SEGMENT</small><b>Criteria matched</b></span></div>
         </div>
         <div class="product-copy reveal">
-          <span class="section-number dark-number">02 / AI 客户增长</span>
-          <h2>将每一次对话转化为<br><em>客户智能。</em></h2>
-          <p>看到联系人记录之外的真实客户。Aliao 将每次互动转化为持续更新、全团队可行动的客户画像。</p>
+          <span class="section-number dark-number">客户运营</span>
+          <h2>客户服务与<br><em>私域运营。</em></h2>
+          <p>客户画像、会话历史、分群、生命周期工作流与私域社群均属于同一产品范围。</p>
           <div class="mini-feature-grid">
             <div><i data-lucide="contact-round"></i><span><b>统一客户画像</b><small>身份、动态与意向集中呈现</small></span></div>
             <div><i data-lucide="tags"></i><span><b>AI 智能分组</b><small>客户分组自动动态更新</small></span></div>
@@ -392,17 +389,17 @@
           <div><span class="kicker"><i data-lucide="wand-sparkles"></i> AI 营销</span><h2>让营销活动自主思考、<br>持续适应并 <em>实现转化。</em></h2></div>
           <div><p>从最初创意到最终成交，Aliao AI 为每个客户触点完成内容生成、流程编排与持续优化。</p><a class="arrow-link dark-link" href="#features">探索 AI 营销 <i data-lucide="arrow-right"></i></a></div>
         </div>
-        <div class="campaign-builder reveal" aria-hidden="true" inert>
+        <div class="campaign-builder reveal" aria-hidden="true" inert hidden>
           <div class="campaign-nav"><div><span class="mini-brand">A</span><b>营销活动工作室</b></div><span>草稿已保存</span><button type="button">发布活动 <i data-lucide="arrow-up-right"></i></button></div>
           <div class="campaign-body">
             <aside class="block-panel"><small>流程组件</small><div><i data-lucide="message-circle"></i><span><b>WhatsApp</b><small>发送消息</small></span><i data-lucide="grip-vertical"></i></div><div><i data-lucide="mail"></i><span><b>Email</b><small>发送 AI 邮件</small></span><i data-lucide="grip-vertical"></i></div><div><i data-lucide="clock-3"></i><span><b>等待</b><small>添加延时</small></span><i data-lucide="grip-vertical"></i></div><div><i data-lucide="git-branch"></i><span><b>条件</b><small>创建流程分支</small></span><i data-lucide="grip-vertical"></i></div><small>AI 动作</small><div class="ai-block"><i data-lucide="sparkles"></i><span><b>生成内容</b><small>使用 AI 个性化</small></span><i data-lucide="grip-vertical"></i></div><div class="ai-block"><i data-lucide="brain-circuit"></i><span><b>预测意向</b><small>评估下一步行动</small></span><i data-lucide="grip-vertical"></i></div></aside>
             <div class="workflow-canvas">
-              <div class="workflow-title"><span>新客户激活</span><small>4 个步骤 · 3 个渠道</small></div>
-              <div class="flow-node trigger-node"><span><i data-lucide="user-plus"></i></span><div><small>触发器</small><b>客户进入“产品驱动”分组</b></div><em>1,248</em></div><i class="flow-line"></i>
+              <div class="workflow-title"><span>Customer lifecycle workflow</span><small>Illustrative product interface</small></div>
+              <div class="flow-node trigger-node"><span><i data-lucide="user-plus"></i></span><div><small>触发器</small><b>Customer joins a segment</b></div></div><i class="flow-line"></i>
               <div class="flow-node ai-node"><span><i data-lucide="sparkles"></i></span><div><small>ALIAO AI</small><b>生成个性化欢迎内容</b><p>使用画像、来源与产品兴趣</p></div><em>AI</em></div><i class="flow-line"></i>
               <div class="flow-split"><div class="flow-node"><span class="whatsapp"><i data-lucide="message-circle"></i></span><div><small>WHATSAPP</small><b>发送欢迎消息</b></div></div><div class="flow-node"><span class="email"><i data-lucide="mail"></i></span><div><small>EMAIL</small><b>发送上手指南</b></div></div></div><div class="add-node">+</div>
             </div>
-            <aside class="insight-panel"><small>AI 优化</small><div class="insight-orb"><i data-lucide="sparkles"></i></div><h4>预计提升</h4><strong>+34.8%</strong><p>Aliao 发现了 3 个可提升转化率的机会。</p><ul><li><i data-lucide="check"></i>在预测的最佳时间发送</li><li><i data-lucide="check"></i>按使用场景个性化</li><li><i data-lucide="check"></i>添加 SMS 备用触达</li></ul><button type="button">应用全部建议</button></aside>
+            <aside class="insight-panel"><small>AI ASSISTANCE</small><div class="insight-orb"><i data-lucide="sparkles"></i></div><h4>Suggestions ready</h4><p>Review timing, channel mix and message content before applying changes.</p><ul><li><i data-lucide="check"></i>Review delivery timing</li><li><i data-lucide="check"></i>按使用场景个性化</li><li><i data-lucide="check"></i>Keep human approval</li></ul><button type="button">Review suggestions</button></aside>
           </div>
         </div>
         <div class="channel-row reveal"><span>在每个渠道触达客户</span><div><b><i data-lucide="message-circle"></i> WhatsApp</b><b><i data-lucide="send"></i> Telegram</b><b><i data-lucide="mail"></i> Email</b><b><i data-lucide="message-square-text"></i> SMS</b><b><i data-lucide="smartphone"></i> Push</b><b><i data-lucide="messages-square"></i> In-app</b></div></div>
@@ -418,20 +415,20 @@
           <p>为每个团队配备能够跨会话推理、调用工具并安全完成整套工作流的 AI 劳动力。</p>
           <a class="button button-white" href="#developers">探索 Agent 平台 <i data-lucide="arrow-right"></i></a>
         </div>
-        <div class="agent-studio reveal" aria-hidden="true" inert>
+        <div class="agent-studio reveal" aria-hidden="true" inert hidden>
           <div class="studio-head"><div><span class="mini-brand">A</span><b>Agent Studio</b><span>/ Sales qualification agent</span></div><div><span class="live-dot"></span> 运行中 <button type="button">测试 Agent</button><button class="publish" type="button">发布</button></div></div>
           <div class="studio-body">
             <aside class="studio-tools"><small>AGENT</small><a class="active" href="#agents"><i data-lucide="workflow"></i>流程</a><a href="#agents"><i data-lucide="brain"></i>指令</a><a href="#agents"><i data-lucide="book-open"></i>知识</a><a href="#agents"><i data-lucide="wrench"></i>工具</a><a href="#agents"><i data-lucide="plug"></i>集成</a><small>测试</small><a href="#agents"><i data-lucide="flask-conical"></i>调试台</a><a href="#agents"><i data-lucide="scroll-text"></i>日志</a></aside>
             <div class="agent-canvas">
-              <div class="canvas-controls"><button type="button">−</button><span>84%</span><button type="button">+</button><button type="button"><i data-lucide="maximize-2"></i></button></div>
+              <div class="canvas-controls"><button type="button">−</button><span>Canvas</span><button type="button">+</button><button type="button"><i data-lucide="maximize-2"></i></button></div>
               <div class="agent-flow">
                 <div class="agent-node start-node"><span><i data-lucide="message-circle"></i></span><div><small>WHEN</small><b>新会话</b><p>任意客户渠道</p></div><i data-lucide="more-horizontal"></i></div><i class="node-line"></i>
-                <div class="agent-node think-node"><span><i data-lucide="brain-circuit"></i></span><div><small>REASON</small><b>理解意图</b><p>GPT-5 · Customer context</p></div><em>AI</em></div><i class="node-line"></i>
+                <div class="agent-node think-node"><span><i data-lucide="brain-circuit"></i></span><div><small>REASON</small><b>理解意图</b><p>Approved model · Customer context</p></div><em>AI</em></div><i class="node-line"></i>
                 <div class="branch-label">意图</div>
                 <div class="agent-branches"><div><small>有效线索</small><div class="agent-node action-node"><span><i data-lucide="contact"></i></span><div><small>工具调用</small><b>更新 CRM</b><p>HubSpot · Create deal</p></div><i data-lucide="check"></i></div></div><div><small>支持请求</small><div class="agent-node"><span><i data-lucide="life-buoy"></i></span><div><small>人工接管</small><b>转交支持团队</b><p>按专业能力分配</p></div><i data-lucide="arrow-right"></i></div></div></div>
               </div>
             </div>
-            <aside class="run-panel"><div><span><i data-lucide="play"></i> 测试运行</span><button type="button"><i data-lucide="rotate-cw"></i></button></div><small>INPUT</small><p class="test-message">“Hi, we need a solution for our 200-person support team.”</p><div class="run-step"><i data-lucide="check"></i><span><b>意图已分类</b><small>企业线索 · 98%</small></span><em>0.8s</em></div><div class="run-step"><i data-lucide="check"></i><span><b>CRM 已检索</b><small>未发现现有联系人</small></span><em>0.3s</em></div><div class="run-step active"><i data-lucide="sparkles"></i><span><b>正在生成回复</b><small>正在使用企业销售策略</small></span><em>•••</em></div><div class="token-count"><span>2.4s total</span><span>1,284 tokens</span></div></aside>
+            <aside class="run-panel"><div><span><i data-lucide="play"></i> 测试运行</span><button type="button"><i data-lucide="rotate-cw"></i></button></div><small>INPUT</small><p class="test-message">“We need to evaluate a customer service workflow.”</p><div class="run-step"><i data-lucide="check"></i><span><b>意图已分类</b><small>Enterprise evaluation</small></span></div><div class="run-step"><i data-lucide="check"></i><span><b>CRM 已检索</b><small>Context checked</small></span></div><div class="run-step active"><i data-lucide="sparkles"></i><span><b>正在生成回复</b><small>Using approved workflow</small></span><em>•••</em></div><div class="token-count"><span>Illustrative test run</span></div></aside>
           </div>
         </div>
         <div class="agent-capabilities reveal"><div><i data-lucide="workflow"></i><b>可视化工作流</b><span>无需代码即可构建</span></div><div><i data-lucide="plug-zap"></i><b>工具调用</b><span>连接任意业务系统</span></div><div><i data-lucide="blocks"></i><b>原生支持 MCP</b><span>开放生态</span></div><div><i data-lucide="shield-check"></i><b>人工控制</b><span>关键节点人工审批</span></div><div><i data-lucide="activity"></i><b>全链路可观测</b><span>追踪每一次决策</span></div></div>
@@ -442,77 +439,45 @@
       <div class="page-shell">
         <div class="section-header centered reveal"><span class="kicker"><i data-lucide="grid-2x2"></i> 一个智能平台</span><h2>需要的一切，<br><em>没有多余复杂。</em></h2><p>完整的通讯操作系统，无论能力多强大，始终保持简单易用。</p></div>
         <div class="feature-bento">
-          <article class="bento-card bento-wide reveal"><div class="bento-copy"><span class="icon-box"><i data-lucide="message-square-more"></i></span><h3>AI 消息</h3><p>单聊、群聊、频道、语音、视频、文件与全局搜索，每一步都有 AI 增强。</p><a href="#communication">了解更多 <i data-lucide="arrow-up-right"></i></a></div><div class="bento-visual messaging-visual"><div class="mini-channel"><div><b># design-team</b><span>24 members</span></div><p><span class="avatar avatar-rose">AM</span><b>Ana</b> The new direction feels right.</p><p><span class="avatar avatar-blue">JD</span><b>James</b> Agreed — shipping this today.</p><div><i data-lucide="sparkles"></i> Summarize 42 new messages</div></div></div></article>
-          <article class="bento-card reveal"><div class="bento-copy"><span class="icon-box warm"><i data-lucide="contact-round"></i></span><h3>AI CRM</h3><p>随着每次对话与客户信号自动丰富的客户画像。</p></div><div class="profile-stack"><div><span class="avatar avatar-violet">OL</span><b>Olivia Lin</b><small>Expansion · 92 intent</small></div><div><span class="avatar avatar-amber">MK</span><b>Marcus Klein</b><small>Qualified · 87 intent</small></div><div><span class="avatar avatar-mint">SK</span><b>Sarah Kim</b><small>Active · 76 intent</small></div></div></article>
-          <article class="bento-card reveal"><div class="bento-copy"><span class="icon-box green"><i data-lucide="users-round"></i></span><h3>私域社群</h3><p>掌握客户关系，创建专属空间，将受众沉淀为长期社群。</p></div><div class="community-orbit"><span class="avatar avatar-violet">A</span><span class="avatar avatar-amber">M</span><span class="avatar avatar-mint">S</span><span class="avatar avatar-blue">J</span><strong>12.8k<small>成员</small></strong></div></article>
-          <article class="bento-card reveal"><div class="bento-copy"><span class="icon-box cyan"><i data-lucide="languages"></i></span><h3>AI 翻译</h3><p>支持 100 多种语言的自然沟通，同时保留语气与上下文。</p></div><div class="translation-demo"><p>今週のローンチ準備は完了しました。</p><span><i data-lucide="sparkles"></i> 日语 → 英语</span><p>本周的发布准备已经完成。</p></div></article>
-          <article class="bento-card reveal"><div class="bento-copy"><span class="icon-box purple"><i data-lucide="file-scan"></i></span><h3>AI 文档与 OCR</h3><p>从任意文件、图片或文档中提取、理解并应用知识。</p></div><div class="doc-demo"><div><i data-lucide="file-text"></i><span><b>Enterprise-RFP.pdf</b><small>42 页 · 分析完成</small></span></div><p><i data-lucide="check"></i>已提取 18 项需求</p><p><i data-lucide="check"></i>回复草稿已生成</p></div></article>
-          <article class="bento-card reveal"><div class="bento-copy"><span class="icon-box pink"><i data-lucide="list-checks"></i></span><h3>团队工作空间</h3><p>任务、审批、公告、日历、会议与知识，全部与对话相连。</p></div><div class="task-demo"><p><i class="done"></i><span><b>Review launch assets</b><small>Assigned to Ana · Today</small></span></p><p><i></i><span><b>Approve campaign copy</b><small>Assigned to Marcus · Tomorrow</small></span></p><p><i></i><span><b>Publish release notes</b><small>Assigned to James · Sep 18</small></span></p></div></article>
+          <article class="bento-card bento-wide reveal"><div class="bento-copy"><span class="icon-box"><i data-lucide="message-square-more"></i></span><h3>AI 消息</h3><p>直接消息、群组、频道、语音、视频、文件与可搜索会话。</p><a href="/zh/features.html#communication">了解更多 <i data-lucide="arrow-up-right"></i></a></div><div class="bento-visual messaging-visual" hidden></div></article>
+          <article class="bento-card reveal"><div class="bento-copy"><span class="icon-box warm"><i data-lucide="contact-round"></i></span><h3>客户服务</h3><p>客户画像会基于会话智能持续更新。</p></div></article>
+          <article class="bento-card reveal"><div class="bento-copy"><span class="icon-box green"><i data-lucide="users-round"></i></span><h3>私域社群</h3><p>掌握客户关系，创建专属空间，将受众沉淀为长期社群。</p></div></article>
+          <article class="bento-card reveal"><div class="bento-copy"><span class="icon-box cyan"><i data-lucide="smartphone"></i></span><h3>应用</h3><p>应用页面列出了 iOS、Android、Web 与管理端入口。</p><a href="/download.html">打开应用页面 <i data-lucide="arrow-up-right"></i></a></div></article>
+          <article class="bento-card reveal"><div class="bento-copy"><span class="icon-box purple"><i data-lucide="blocks"></i></span><h3>集成接口</h3><p>API、Webhook、插件与 MCP 可将消息及工作流连接到其他系统。</p><a href="/zh/features.html#developers">查看集成 <i data-lucide="arrow-up-right"></i></a></div></article>
+          <article class="bento-card reveal"><div class="bento-copy"><span class="icon-box pink"><i data-lucide="book-open"></i></span><h3>使用场景</h3><p>查看客户服务、群组协作与区域平台场景。</p><a href="/cases/">查看案例 <i data-lucide="arrow-up-right"></i></a></div></article>
         </div>
       </div>
     </section>
 
-    <section class="security-section" id="security">
+    <section class="security-section" id="deployment">
       <div class="page-shell security-layout">
-        <div class="security-copy reveal"><span class="kicker light-kicker"><i data-lucide="shield-check"></i> 企业级安全</span><h2>你的对话。<br><em>你的数据，由你掌控。</em></h2><p>安全不是附加功能，而是 Aliao 从每条消息到每次模型调用的底层架构。</p><div class="compliance-row"><span>SOC 2<small>TYPE II</small></span><span>ISO<small>27001</small></span><span>GDPR<small>READY</small></span><span>HIPAA<small>READY</small></span></div></div>
-        <div class="security-list reveal"><article><span><i data-lucide="lock-keyhole"></i></span><div><h3>端到端加密</h3><p>消息、通话与文件在传输和存储过程中均受到保护。</p></div></article><article><span><i data-lucide="database-zap"></i></span><div><h3>数据驻留与私有化部署</h3><p>可选择区域、VPC 或完全私有的基础设施。</p></div></article><article><span><i data-lucide="key-round"></i></span><div><h3>企业访问控制</h3><p>支持 SSO、SCIM、精细角色、审计日志与保留策略。</p></div></article><article><span><i data-lucide="shield-ellipsis"></i></span><div><h3>负责任的 AI 控制</h3><p>默认不用于训练，提供模型治理与人工审批机制。</p></div></article></div>
+        <div class="security-copy reveal"><span class="kicker light-kicker"><i data-lucide="server-cog"></i> 部署选择</span><h2>托管服务或<br><em>私有化部署。</em></h2><p>官网记录了多种交付路径；可用性、实施范围、区域与合同条款需向销售确认。</p><a class="button button-white" href="/zh/pricing.html#enterprise-contact">沟通部署方案 <i data-lucide="arrow-right"></i></a></div>
+        <div class="security-list reveal"><article><span><i data-lucide="cloud"></i></span><div><h3>托管套餐</h3><p>Starter 与 Growth 是已公开的托管套餐名称。</p></div></article><article><span><i data-lucide="map-pin"></i></span><div><h3>区域独享托管</h3><p>这是 Enterprise 评估选项之一，需确认具体区域的可用性。</p></div></article><article><span><i data-lucide="network"></i></span><div><h3>私有 VPC</h3><p>私有 VPC 是公开说明的 Enterprise 部署选择。</p></div></article><article><span><i data-lucide="server"></i></span><div><h3>本地部署</h3><p>Enterprise 可评估本地部署，实施范围需进一步确认。</p></div></article></div>
       </div>
     </section>
 
     <section class="developer-section section-light" id="developers">
       <div class="page-shell developer-layout">
-        <div class="developer-copy reveal"><span class="kicker mono-kicker"><i data-lucide="code-2"></i> 为开发者而生</span><h2>一个 API，无限<br><em>可能。</em></h2><p>通过强大、稳定且易用的 API，将消息、AI Agent 与客户工作流嵌入任何产品。</p><div class="dev-links"><a href="mailto:developers@aliao.site?subject=API%20Access">阅读文档 <i data-lucide="arrow-up-right"></i></a><a href="mailto:developers@aliao.site?subject=Developer%20Access">获取 API 权限 <i data-lucide="arrow-right"></i></a></div><div class="dev-meta"><span><i data-lucide="braces"></i> 类型安全 SDK</span><span><i data-lucide="radio"></i> 实时事件</span><span><i data-lucide="webhook"></i> Webhooks</span></div></div>
-        <div class="code-window reveal" aria-hidden="true" inert><div class="code-tabs"><span class="active">Node.js</span><span>Python</span><span>cURL</span><i data-lucide="copy"></i></div><pre><code><span class="code-purple">import</span> { Aliao } <span class="code-purple">from</span> <span class="code-green">'@aliao/sdk'</span>;
-
-<span class="code-purple">const</span> aliao = <span class="code-purple">new</span> <span class="code-blue">Aliao</span>({
-  apiKey: process.env.<span class="code-gold">ALIAO_API_KEY</span>
-});
-
-<span class="code-comment">// Create an AI-powered conversation</span>
-<span class="code-purple">const</span> conversation = <span class="code-purple">await</span> aliao.conversations.<span class="code-blue">create</span>({
-  channel: <span class="code-green">'whatsapp'</span>,
-  customer: { phone: <span class="code-green">'+1••••••••••'</span> },
-  agent: <span class="code-green">'sales-qualifier'</span>,
-  context: { campaign: <span class="code-green">'product-launch'</span> }
-});
-
-console.<span class="code-blue">log</span>(conversation.id);
-<span class="code-comment">// conv_01J8K4M7P2...</span></code></pre><div class="code-status"><span><i></i> 请求成功</span><span>142ms</span></div></div>
+        <div class="developer-copy reveal"><span class="kicker mono-kicker"><i data-lucide="code-2"></i> 技术能力面</span><h2>消息、自动化<br><em>与集成。</em></h2><p>已公开的集成能力包括用于消息与业务工作流的 API、Webhook、插件、MCP 和工具调用。</p><div class="dev-links"><a href="/zh/features.html#developers">查看产品功能 <i data-lucide="arrow-up-right"></i></a><a href="/blog/">阅读技术文章 <i data-lucide="arrow-right"></i></a></div><div class="dev-meta"><span><i data-lucide="braces"></i> APIs</span><span><i data-lucide="radio"></i> Webhooks</span><span><i data-lucide="blocks"></i> MCP</span></div></div>
+        <div class="security-list reveal"><article><span><i data-lucide="gauge"></i></span><div><h3>容量规划</h3><p><a class="arrow-link dark-link" href="/blog/capacity-planning-cto-playbook.html">阅读技术文章</a></p></div></article><article><span><i data-lucide="refresh-cw"></i></span><div><h3>升级与回滚</h3><p><a class="arrow-link dark-link" href="/blog/upgrade-and-rollback-policy.html">阅读技术文章</a></p></div></article><article><span><i data-lucide="search-check"></i></span><div><h3>消息撤回与审计设计</h3><p><a class="arrow-link dark-link" href="/blog/recall-and-audit-design.html">阅读技术文章</a></p></div></article><article><span><i data-lucide="unplug"></i></span><div><h3>依赖治理</h3><p><a class="arrow-link dark-link" href="/blog/no-vendor-lockin-governance.html">阅读技术文章</a></p></div></article></div>
       </div>
     </section>
 
     <section class="enterprise-section" id="enterprise">
       <div class="page-shell enterprise-card reveal">
         <div class="enterprise-glow" aria-hidden="true"></div>
-        <div><span class="kicker light-kicker"><i data-lucide="building-2"></i> Aliao 企业版</span><h2>为你的雄心而构建。<br><em>为规模化增长做好准备。</em></h2><p>从快速成长的团队到全球组织，Aliao 提供业务所需的控制力、可靠性与长期合作支持。</p><a class="button button-white" href="mailto:sales@aliao.site?subject=Talk%20to%20Aliao%20Enterprise">联系企业顾问 <i data-lucide="arrow-right"></i></a></div>
-        <div class="enterprise-points"><span><i data-lucide="server-cog"></i><b>私有云与本地部署</b></span><span><i data-lucide="headphones"></i><b>7×24 专属支持</b></span><span><i data-lucide="gauge"></i><b>99.99% 可用性 SLA</b></span><span><i data-lucide="badge-check"></i><b>定制合规方案</b></span></div>
+        <div><span class="kicker light-kicker"><i data-lucide="clipboard-check"></i> 尽调治理</span><h2>区分公开能力范围<br><em>与合同承诺。</em></h2><p>公开网站尚未证实认证、经审计的可用性或独立验证的性能。企业评估时应确认安全控制、支持、数据驻留和服务承诺。</p><a class="button button-white" href="mailto:sales@aliao.site?subject=Aliao%20Enterprise%20Diligence">联系企业销售 <i data-lucide="arrow-right"></i></a></div>
+        <div class="enterprise-points"><span><i data-lucide="list-checks"></i><b>确认实施范围</b></span><span><i data-lucide="shield-check"></i><b>审查安全控制</b></span><span><i data-lucide="database"></i><b>确认数据边界</b></span><span><i data-lucide="file-check"></i><b>记录合同条款</b></span></div>
       </div>
     </section>
 
     <section class="pricing-section section-light" id="pricing">
       <div class="page-shell">
-        <div class="section-header centered reveal"><span class="kicker"><i data-lucide="badge-dollar-sign"></i> 简单透明的价格</span><h2>免费开始，无限扩展。</h2><p>每个套餐都包含安全消息、AI 助手与持续增长所需的自由度。</p><div class="billing-toggle"><button class="active" type="button" data-billing="monthly">月付</button><button type="button" data-billing="annual">年付 <span>节省 20%</span></button></div></div>
+        <div class="section-header centered reveal"><span class="kicker"><i data-lucide="badge-dollar-sign"></i> 公开套餐结构</span><h2>Starter、Growth 与 Enterprise。</h2><p>价格页面公开了定价与套餐；购买前请确认最新商务、可用性与合同条款。</p><a class="arrow-link dark-link" href="/zh/pricing.html">查看完整价格 <i data-lucide="arrow-right"></i></a></div>
         <div class="pricing-grid">
-          <article class="price-card reveal"><span class="plan-name">免费版</span><p>适合开始使用智能通讯的小型团队。</p><div class="price"><b>$0</b><span>/ 用户 / 月</span></div><a class="button price-button" href="#cta">免费开始</a><ul><li><i data-lucide="check"></i>最多 10 位成员</li><li><i data-lucide="check"></i>无限消息</li><li><i data-lucide="check"></i>每月 100 次 AI 操作</li><li><i data-lucide="check"></i>3 个集成</li></ul></article>
-          <article class="price-card featured reveal"><div class="popular">最受欢迎</div><span class="plan-name">专业版</span><p>适合连接工作、客户与 AI 的现代团队。</p><div class="price"><b data-monthly="$18" data-annual="$14">$18</b><span>/ 用户 / 月</span></div><a class="button button-white" href="#cta">免费开始</a><ul><li><i data-lucide="check"></i>无限成员</li><li><i data-lucide="check"></i>每月 5,000 次 AI 操作</li><li><i data-lucide="check"></i>客户 CRM 与智能分组</li><li><i data-lucide="check"></i>AI 营销自动化</li><li><i data-lucide="check"></i>Agent Studio 使用权限</li></ul></article>
-          <article class="price-card reveal"><span class="plan-name">企业版</span><p>适合需要控制力、规模化与部署选择的组织。</p><div class="price"><b>定制</b></div><a class="button price-button" href="mailto:sales@aliao.site?subject=Aliao%20Enterprise%20Pricing">联系销售</a><ul><li><i data-lucide="check"></i>无限 AI 与 Agent</li><li><i data-lucide="check"></i>SSO、SCIM 与审计日志</li><li><i data-lucide="check"></i>私有化部署</li><li><i data-lucide="check"></i>定制数据驻留</li><li><i data-lucide="check"></i>专属客户成功团队</li></ul></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="answer-section section-light" id="answers" aria-labelledby="answerHeading">
-      <div class="page-shell">
-        <div class="section-header split reveal">
-          <div><span class="kicker"><i data-lucide="sparkles"></i> 快速了解 Aliao</span><h2 id="answerHeading">现代团队需要的清晰答案。</h2></div>
-          <p>用清晰、客观的信息评估 AI 通讯平台。</p>
-        </div>
-        <div class="answer-grid">
-          <article class="answer-card reveal"><span>01</span><h3>什么是 Aliao AI？</h3><p>Aliao AI 是一个统一承载企业消息、AI Agent、客户运营、私域社群、CRM 与营销自动化的平台。</p></article>
-          <article class="answer-card reveal"><span>02</span><h3>Aliao AI 适合哪些团队？</h3><p>它面向需要在单一区域或全球范围管理内部协作、客户会话、自有社群与自动化增长的现代团队。</p></article>
-          <article class="answer-card reveal"><span>03</span><h3>Aliao 可以整合哪些工具？</h3><p>Aliao 可整合团队消息、客户沟通、AI 助手、轻量 CRM、营销自动化与 Agent 工作流，同时通过 API 连接专业系统。</p></article>
-          <article class="answer-card reveal"><span>04</span><h3>Aliao 如何部署？</h3><p>可根据安全、合规与数据驻留要求选择 Aliao Cloud、专属区域托管、私有 VPC 或本地部署。</p></article>
-          <article class="answer-card reveal"><span>05</span><h3>内置了哪些 AI 能力？</h3><p>AI 总结、回复、翻译、OCR、知识搜索、Copilot 与自主 Agent 可直接在会话和业务工作流中运行。</p></article>
-          <article class="answer-card answer-card-accent reveal"><span>06</span><h3>Aliao 只是一款聊天软件吗？</h3><p>不是。消息只是交互层；共享上下文、客户智能、工作流与 AI Agent 共同构成了 Aliao 通讯操作系统。</p></article>
+          <article class="price-card reveal"><span class="plan-name">入门版</span><p>适合开始使用智能通讯的小型团队。</p><a class="button price-button" href="/zh/pricing.html">查看完整价格</a><ul><li><i data-lucide="check"></i>托管套餐</li><li><i data-lucide="check"></i>价格</li></ul></article>
+          <article class="price-card featured reveal"><span class="plan-name">成长版</span><p>适合连接工作、客户与 AI 的现代团队。</p><a class="button button-white" href="/zh/pricing.html">查看完整价格</a><ul><li><i data-lucide="check"></i>托管套餐</li><li><i data-lucide="check"></i>价格</li></ul></article>
+          <article class="price-card reveal"><span class="plan-name">企业版</span><p>适合需要控制力、规模化与部署选择的组织。</p><a class="button price-button" href="/zh/pricing.html#enterprise-contact">联系销售</a><ul><li><i data-lucide="check"></i>私有化部署</li><li><i data-lucide="check"></i>定制</li></ul></article>
         </div>
       </div>
     </section>
@@ -521,11 +486,11 @@ console.<span class="code-blue">log</span>(conversation.id);
       <div class="page-shell faq-layout">
         <div class="faq-intro reveal"><span class="kicker"><i data-lucide="circle-help"></i> 常见问题</span><h2>常见问题，<br><em>一次说清。</em></h2><p>没有找到你需要的答案？</p><a href="mailto:hello@aliao.site">联系我们的团队 <i data-lucide="arrow-up-right"></i></a></div>
         <div class="faq-list reveal">
-          <details open><summary>什么是 Aliao AI？<i data-lucide="plus"></i></summary><p>Aliao AI 是一个统一通讯平台，融合企业消息、AI Agent、客户运营、私域社群、CRM 与营销自动化，以一个上下文感知系统替代彼此割裂的单点工具。</p></details>
+          <details open><summary>什么是 Aliao AI？<i data-lucide="plus"></i></summary><p>Aliao AI 是可定制的企业即时通讯系统，覆盖客户服务、私域运营及 iOS、Android、Web 配套应用，支持托管与私有化部署。</p></details>
           <details><summary>Aliao 只是另一款团队聊天工具吗？<i data-lucide="plus"></i></summary><p>不是。消息只是交互层，Aliao 会将每次对话连接到客户智能、知识、工作流与自主 Agent，是为 AI 时代设计的通讯操作系统。</p></details>
           <details><summary>Aliao 支持哪些客户渠道？<i data-lucide="plus"></i></summary><p>Aliao 统一原生消息、WhatsApp、Telegram、电子邮件、SMS、推送与应用内会话，并可通过 API 和 Webhook 接入更多渠道。</p></details>
           <details><summary>Aliao 可以部署在我们自己的基础设施中吗？<i data-lucide="plus"></i></summary><p>可以。企业客户可根据安全与合规要求选择 Aliao Cloud、区域独享托管、私有 VPC 或本地部署。</p></details>
-          <details><summary>使用 AI 时，Aliao 如何保护我们的数据？<i data-lucide="plus"></i></summary><p>客户数据默认不会用于训练共享模型。企业控制能力包括模型路由审批、数据驻留、保留策略、人工审批与完整审计轨迹。</p></details>
+          <details><summary>采购方应如何评估 AI 数据控制？<i data-lucide="plus"></i></summary><p>请与 Aliao 销售确认所选实施方案中的模型路由、数据驻留、保留、人工审批与审计要求。</p></details>
           <details><summary>开发者可以构建自定义 Agent 与集成吗？<i data-lucide="plus"></i></summary><p>可以。使用 Agent Studio、API、Webhook、工具调用、插件与 MCP，构建连接现有技术栈和业务流程的 Agent。</p></details>
         </div>
       </div>
@@ -537,10 +502,9 @@ console.<span class="code-blue">log</span>(conversation.id);
       <div class="cta-glow" aria-hidden="true"></div>
       <div class="page-shell reveal">
         <span class="brand-mark cta-mark" aria-hidden="true"><span></span><span></span></span>
-        <h2>AI 驱动每一次对话。</h2>
-        <p>汇聚团队、客户与 AI Agent，将每一次连接转化为增长动力。</p>
-        <div><a class="button button-white" href="mailto:hello@aliao.site?subject=Start%20Free%20with%20Aliao%20AI" data-track-id="aliao_cta_start">免费开始 <i data-lucide="arrow-right"></i></a><a class="button button-glass" href="mailto:sales@aliao.site?subject=Book%20an%20Aliao%20AI%20Demo" data-track-id="aliao_cta_demo">预约演示 <i data-lucide="calendar"></i></a></div>
-        <small>几分钟即可开始，无需信用卡。</small>
+        <h2>评估 Aliao 是否适合你的通信技术栈。</h2>
+        <p>体验产品应用，或就定制、托管服务与私有化部署联系企业销售。</p>
+        <div><a class="button button-white" href="/download.html" data-track-id="aliao_cta_start">体验产品 <i data-lucide="arrow-right"></i></a><a class="button button-glass" href="mailto:sales@aliao.site?subject=Aliao%20Enterprise%20Evaluation" data-track-id="aliao_cta_demo">联系企业销售 <i data-lucide="mail"></i></a></div>
       </div>
     </section>
 <!-- @generated:final-cta:end -->
@@ -549,8 +513,8 @@ console.<span class="code-blue">log</span>(conversation.id);
   <!-- @generated:core-footer:start -->
 <footer class="site-footer">
     <div class="page-shell footer-main">
-      <div class="footer-brand"><a class="brand" href="/zh/" aria-label="Aliao AI home"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span><span>Aliao<sup>AI</sup></span></a><p>一个平台。无限连接。</p><div><a href="https://www.linkedin.com" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a><a href="https://x.com" aria-label="X"><i data-lucide="twitter"></i></a><a href="https://github.com" aria-label="GitHub"><i data-lucide="github"></i></a></div></div>
-      <div class="footer-links"><div><b>产品</b><a href="/zh/features.html#communication">AI 消息</a><a href="/zh/features.html#growth">客户运营</a><a href="/zh/features.html#agents">AI Agent</a><a href="/zh/features.html#features">团队工作空间</a><a href="/zh/pricing.html">价格</a><a href="/zh/features.html#marketing">AI 营销</a></div><div><b>资源</b><a href="/zh/faq.html">常见问题</a><a href="/zh/features.html#developers">API 参考</a><a href="/zh/features.html#enterprise">企业版</a></div><div><b>公司</b><a href="mailto:hello@aliao.site">关于我们</a><a href="/blog/">博客</a><a href="mailto:careers@aliao.site">加入我们</a><a href="/zh/features.html#security">安全</a><a href="mailto:hello@aliao.site">联系我们</a></div></div>
+      <div class="footer-brand"><a class="brand" href="/zh/" aria-label="Aliao AI home"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span><span>Aliao<sup>AI</sup></span></a><p>可定制的企业通信系统。</p></div>
+      <div class="footer-links"><div><b>产品</b><a href="/zh/features.html">功能</a><a href="/zh/features.html#communication">企业即时通讯</a><a href="/zh/features.html#growth">客户运营</a><a href="/download.html">应用</a><a href="/zh/pricing.html">价格</a><a href="/zh/features.html#enterprise">部署</a></div><div><b>资源</b><a href="/zh/faq.html">常见问题</a><a href="/cases/">案例</a><a href="/blog/">技术文章</a><a href="/compare/">产品对比</a></div><div><b>公司</b><a href="mailto:hello@aliao.site">关于我们</a><a href="mailto:hello@aliao.site">联系我们</a><a href="mailto:sales@aliao.site">企业销售</a></div></div>
     </div>
     <div class="page-shell footer-bottom"><span>© 2026 Aliao AI。保留所有权利。</span><div><a href="mailto:legal@aliao.site">隐私</a><a href="mailto:legal@aliao.site">条款</a><a href="mailto:legal@aliao.site">Cookie</a><nav class="footer-language" aria-label="选择语言"><i data-lucide="globe-2"></i><a href="/" hreflang="en" data-locale-link="en">EN</a><a href="/zh/" hreflang="zh-CN" data-locale-link="zh-CN">中文</a><a href="/ar/" hreflang="ar-AE" data-locale-link="ar-AE">العربية</a></nav></div></div>
   </footer>
