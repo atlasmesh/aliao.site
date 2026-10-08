@@ -1,9 +1,13 @@
 name: Visual baselines
 
-# Manual only. Generates Linux baselines on the same runner image as the
-# Quality workflow and uploads them for review. Nothing is committed here.
+# Generates Linux baselines on the same runner image as the Quality workflow
+# and uploads them for review. Nothing is committed here. Runs manually, and
+# once whenever this file changes (so it works before it reaches the default branch).
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/visual-baselines.yml
 
 permissions:
   contents: read
