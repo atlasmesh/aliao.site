@@ -1,0 +1,89 @@
+name: Quality
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Generation, quality, performance and visual gates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Install ripgrep for the shell checks
+        run: sudo apt-get update && sudo apt-get install -y ripgrep
+
+      - name: Check generated pages
+        run: npm run generate -- --check
+
+      - name: Check JavaScript syntax
+        run: git ls-files -z -- '*.js' '*.mjs' '*.cjs' | xargs -0 -n1 node --check
+
+      - name: Run required shell and Node checks
+        run: |
+          bash scripts/check-seo.sh
+          node scripts/check-seo-geo.mjs
+          bash scripts/check-cta.sh
+          bash scripts/check-pricing-structure.sh
+          bash scripts/check-pricing.sh
+          bash scripts/check-css-architecture.sh
+
+      - name: Check external asset audit freshness
+        run: |
+          npm run audit:assets
+          git diff --exit-code -- docs/ASSET_AUDIT.md
+
+      - name: Check production response headers
+        run: npm run test:headers
+
+      - name: Check whitespace errors
+        run: git diff --check
+
+      - name: Run performance budgets
+        run: npm run test:performance
+
+      - name: Run route, accessibility and keyboard tests
+        run: npm run test:quality
+
+      - name: Detect committed Linux visual baselines
+        id: baselines
+        run: |
+          if ls tests/visual/__snapshots__/*-linux.png >/dev/null 2>&1; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::No Linux visual baselines committed; run the 'Visual baselines' workflow and commit its artifact."
+          fi
+
+      - name: Run visual regression tests
+        id: visual
+        if: ${{ steps.baselines.outputs.present == 'true' }}
+        run: npm run test:visual
+
+      - name: Upload visual failure artifacts
+        if: ${{ failure() && steps.visual.outcome == 'failure' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-test-results-${{ github.run_attempt }}
+          path: test-results/
+          if-no-files-found: warn
+          retention-days: 14

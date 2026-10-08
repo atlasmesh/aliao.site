@@ -7,7 +7,7 @@ export default defineConfig({
   retries: 0,
   workers: 1,
   reporter: [["line"]],
-  snapshotPathTemplate: "{testDir}/{testFileDir}/__snapshots__/{arg}{ext}",
+  snapshotPathTemplate: "{testDir}/{testFileDir}/__snapshots__/{arg}-{platform}{ext}",
   expect: {
     timeout: 10_000,
     toHaveScreenshot: {

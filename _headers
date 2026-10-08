@@ -1,0 +1,46 @@
+# Production response headers (Cloudflare Workers static assets).
+# Policy and rationale: docs/HEADER_POLICY_DRAFT.md. Validated by `npm run test:headers`.
+#
+# Cloudflare MERGES headers from every matching rule instead of overriding, so
+# Cache-Control must only ever be declared by one non-overlapping rule per path.
+# Security headers live in the catch-all rule and never repeat Cache-Control.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# HTML: always revalidate so content and metadata updates are not held back.
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ar/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/blog/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/cases/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/compare/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/pricing/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/zh/
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Unversioned static files: short lifetime so changes can still be rolled out.
+# Use max-age=31536000, immutable only after filenames carry a content fingerprint.
+/css/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/js/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/assets/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400

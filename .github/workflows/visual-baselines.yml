@@ -1,0 +1,46 @@
+name: Visual baselines
+
+# Generates Linux baselines on the same runner image as the Quality workflow
+# and uploads them for review. Nothing is committed here. Runs manually, and
+# once whenever this file changes (so it works before it reaches the default branch).
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/visual-baselines.yml
+
+permissions:
+  contents: read
+
+jobs:
+  baselines:
+    name: Generate Linux visual baselines
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Generate Linux baselines
+        run: npm run test:visual:update
+
+      - name: Upload baselines for review
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-baselines-linux
+          path: tests/visual/__snapshots__/*-linux.png
+          if-no-files-found: error
+          retention-days: 14
