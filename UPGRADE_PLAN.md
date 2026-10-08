@@ -84,7 +84,7 @@ tests/quality/              Route, WCAG and keyboard release gates
 
 ### Post-2.7 follow-up
 
-- Review and translate `docs/HEADER_POLICY_DRAFT.md` into the selected production deployment layer, then verify real staging responses.
+- Response headers are declared in `_headers` (2.8 branch) and gated by `test:headers`; verify real staging responses after deploy.
 - Implement the reviewed font self-hosting plan as a separate visual-change work package, including licence artifacts, local WOFF2 files and unchanged-baseline review.
 
 ## Required verification

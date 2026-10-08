@@ -1,8 +1,8 @@
 # Production Header Policy Draft
 
-Status: **proposal only — not active production configuration**
+Status: **declared in `_headers` (PR for review) — becomes active only after merge and deploy; verify on staging first**
 
-The repository currently declares its static asset binding in `wrangler.jsonc`, but neither that manifest nor the Worker entry point declares production response headers. No deployable `_headers` file is checked in. `scripts/serve-static.mjs` deliberately remains a hosting-neutral local test server and is not evidence of production behaviour.
+The repository declares its static asset binding in `wrangler.jsonc`. The proposal below is now expressed in the root `_headers` file, which Cloudflare Workers static assets read at deploy time. Note that Cloudflare merges headers from all matching rules instead of overriding them, so each path must match exactly one `Cache-Control` rule. `scripts/serve-static.mjs` deliberately remains a hosting-neutral local test server and is not evidence of production behaviour.
 
 `npm run test:headers` therefore reports the policy as **undeclared**, emits a CI warning and exits successfully. Once an active declarative production policy is added, the same check becomes a failing validation gate.
 

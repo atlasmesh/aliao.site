@@ -9,7 +9,7 @@ const draftPath = "docs/HEADER_POLICY_DRAFT.md";
 const minimumStaticMaxAge = 60 * 60;
 const maximumUnversionedMaxAge = 30 * 24 * 60 * 60;
 const minimumFingerprintedMaxAge = 365 * 24 * 60 * 60;
-const ignoredDirectories = new Set(["node_modules", "playwright-report", "test-results"]);
+const ignoredDirectories = new Set(["__MACOSX", "dist", "node_modules", "playwright-report", "test-results"]);
 const staticExtensions = new Set([
   ".avif", ".css", ".gif", ".ico", ".jpeg", ".jpg", ".js", ".mjs", ".mp3", ".mp4",
   ".ogg", ".png", ".svg", ".webm", ".webmanifest", ".webp", ".woff", ".woff2",

@@ -2,6 +2,14 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 2.8.0 (in progress) — 2026-10-08
+
+### Production response headers
+
+- Added a root `_headers` file: `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin` on all responses, revalidating `Cache-Control` for HTML and index routes, and a one-hour cache with stale-while-revalidate for unversioned `/css/`, `/js/` and `/assets/` files.
+- `npm run test:headers` now validates 43 HTML routes and 26 static assets instead of warning, and was confirmed to fail when the policy is broken. It ignores git-ignored build output (`dist/`, `__MACOSX/`).
+- Not yet verified against a deployed Cloudflare response: check `HEAD`/`GET` on a staging URL before production rollout.
+
 ## 2.7.0 (in progress) — 2026-10-08
 
 ### Continuous integration
