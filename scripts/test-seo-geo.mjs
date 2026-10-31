@@ -3,6 +3,8 @@ import fs from "node:fs";
 import { test } from "node:test";
 import { faqItems } from "./lib/core-components.mjs";
 import { metadataIssues, readHead, schemaIssues, publicClaimIssues, factSummaryIssues, salesConfirmation } from "./lib/seo-geo-checks.mjs";
+import { secondaryPages, secondaryLocales, secondarySchemaIssues } from "./lib/secondary-pages.mjs";
+import { localizationIssues } from "./lib/localization-checks.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = (file) => fs.readFileSync(new URL(file, root), "utf8");
@@ -18,9 +20,9 @@ const schema = JSON.parse(html.match(/<script type="application\/ld\+json" id="s
 const schemaContext = { homeDescription: readHead(html).meta("description")[0], pricingHtml: read("pricing.html"), faqPairs: faqItems };
 const facts = JSON.parse(read("data/public-facts.json"));
 
-test("all 12 actual metadata sets pass, including reordered attributes and decoded entities", () => {
+test("all 15 multilingual metadata sets pass, including reordered attributes and decoded entities", () => {
   for (const locale of locales) {
-    for (const name of ["index", "features", "faq", "pricing"]) {
+    for (const name of ["index", "features", "faq", "pricing", "download"]) {
       const route = name === "index" ? "/" : `/${name}.html`;
       const model = { ...locale, route, canonical: `https://aliao.site${locale.prefix}${route}` };
       assert.deepEqual(check(read(`${locale.prefix.slice(1) || "."}/${name}.html`), model), []);
@@ -101,7 +103,7 @@ test("discovery summaries retain registry facts and channel confirmation indepen
 });
 
 test("known unsupported claims fail in three languages while evidence boundaries remain valid", () => {
-  for (const text of ["Industry-leading messaging", "SOC 2 certified", "99.99% uptime SLA", "Trusted by 5000 customers", "全球最佳平台", "已获 ISO 27001 认证", "服务 5000 家企业", "الأفضل عالمياً", "معتمد من ISO", "نخدم 5000 عميل"]) {
+  for (const text of ["Industry-leading messaging", "SOC 2 certified", "99.99% uptime SLA", "Trusted by 5000 customers", "全球最佳平台", "已获 ISO 27001 认证", "服务 5000 家企业", "الأفضل عالمياً", "معتمد من ISO", "نخدم 5000 عميل", "消息延迟下降 37%", "故障定位时长下降 42%", "交付周期：6 周", "24h 内响应", "官方签名", "稳定发布中", "基于真实交付结果", "支持与企业系统深度集成", "Latency reduced by 37%", "انخفاض زمن الاستجابة 37٪"]) {
     assert.ok(publicClaimIssues(text).length, text);
   }
   for (const [lang, text] of [
@@ -114,4 +116,52 @@ test("known unsupported claims fail in three languages while evidence boundaries
     assert.equal(salesConfirmation("Confirmed", lang), false);
   }
   assert.deepEqual(publicClaimIssues("Unlimited messages; unlimited members. 无限消息；无限成员。"), []);
+});
+
+test("17 Chinese resources have honest alternates and schema derived from visible FAQs", () => {
+  for (const page of secondaryPages) {
+    const source = read(page.file);
+    const checkMetadata = (html) => metadataIssues(html, page, secondaryLocales, (pathname) => fs.existsSync(new URL(`.${pathname}`, root)));
+    assert.deepEqual(checkMetadata(source), [], page.file);
+    assert.ok(checkMetadata(source.replace('hreflang="zh-CN"', 'hreflang="en"')).length);
+    assert.ok(checkMetadata(source.replace('name="twitter:description"', 'name="unrelated"')).length);
+    const data = JSON.parse(source.match(/<script type="application\/ld\+json" id="secondary-structured-data">([\s\S]*?)<\/script>/)[1]);
+    assert.deepEqual(secondarySchemaIssues(data, source, page), []);
+    const fakeCase = structuredClone(data);
+    fakeCase["@graph"][0]["@type"] = "CaseStudy";
+    assert.ok(secondarySchemaIssues(fakeCase, source, page).length);
+    const faq = data["@graph"].find((node) => node["@type"] === "FAQPage");
+    if (faq) {
+      faq.mainEntity[0].acceptedAnswer.text = "Unrelated legacy schema answer";
+      assert.ok(secondarySchemaIssues(data, source, page).length);
+    }
+  }
+});
+
+test("Arabic prose cannot retain generic English but permits brands and technical schema values", () => {
+  for (const text of ["APIs", "MCP", "VPC خاص", "تحديث CRM", "Get access", "Contact sales"]) {
+    assert.ok(localizationIssues(`<p>${text}</p>`, "ar-AE").length, text);
+  }
+  for (const text of ["Aliao AI", "Agent Studio", "الوصول عبر iOS وAndroid", "WhatsApp وTelegram", "أكّد الوصول مع المبيعات"]) {
+    assert.deepEqual(localizationIssues(`<p>${text}</p>`, "ar-AE"), [], text);
+  }
+  assert.deepEqual(localizationIssues('<script type="application/ld+json">{"operatingSystem":"Web, iOS, Android"}</script>', "ar-AE"), []);
+});
+
+test("localized page families retain matching structure, CTA destinations and sibling language routes", () => {
+  const body = (html) => html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/)[1].replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+  const tags = (html) => [...body(html).matchAll(/<\/?([a-z][\w-]*)\b/gi)].map(([tag]) => tag);
+  const links = (html) => [...body(html).matchAll(/href="([^"]+)"/g)].map(([, href]) => href.replace(/^\/(?:zh|ar)(?=\/)/, ""));
+  for (const name of ["index", "features", "faq", "pricing", "download"]) {
+    const english = read(`${name}.html`);
+    for (const prefix of ["zh", "ar"]) {
+      const source = read(`${prefix}/${name}.html`);
+      assert.deepEqual(tags(source), tags(english), `${prefix}/${name} structure`);
+      assert.deepEqual(links(source), links(english), `${prefix}/${name} CTAs`);
+      for (const tag of source.match(/<a\b[^>]*data-locale-link="[^"]+"[^>]*>/g)) {
+        const href = tag.match(/href="([^"]+)"/)[1];
+        assert.ok(name === "index" ? /\/$/.test(href) : href.endsWith(`/${name}.html`), tag);
+      }
+    }
+  }
 });

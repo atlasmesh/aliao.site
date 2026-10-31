@@ -32,6 +32,7 @@ export const localizedTextIssues = (raw, lang, location = "text") => {
     report("untranslated generic terminology");
   }
   if (lang === "zh-CN" && /AI\s*(?:代理|机器人)|智能代理/u.test(text)) report("use 智能体 for generic AI agent terminology");
+  if (lang === "ar-AE" && /\b(?:APIs?|CRM|MCP|VPC|IM|English|EN)\b/.test(genericCopy)) report("untranslated Arabic terminology");
   return issues;
 };
 
@@ -40,6 +41,18 @@ export const localizationIssues = (html, lang) => {
   const issues = [];
   const checkText = (raw, location) => {
     issues.push(...localizedTextIssues(raw, lang, location));
+    const readable = /^(?:prose|aria-label|title|placeholder|alt|keywords)$/.test(location)
+      || /^content:(?:description|og:(?:title|description|image:alt)|twitter:(?:title|description|image:alt))$/.test(location)
+      || /^JSON-LD.*\.(?:name|text|description|alternateName|featureList\.\d+)$/.test(location);
+    if (lang === "ar-AE" && readable) {
+      const text = decodeText(raw).trim();
+      // Product/brand names, the compact brand mark, URLs and keyboard keys
+      // retain their spelling. Generic English prose must be translated.
+      const remainder = /^(?:A|AI|⌘ K)$/.test(text) ? "" : text
+        .replace(/\b(?:https?:\/\/|[\w.-]+\.[a-z]{2,}\/)[^\s<>]*/gi, "")
+        .replace(/\b(?:Aliao(?: AI| Cloud)?|Agent Studio|iOS|Android|iPhone|iPad|WhatsApp|Telegram)\b/gi, "");
+      if (/[a-z]/i.test(remainder)) issues.push(`${location}: untranslated English in Arabic: ${text}`);
+    }
   };
 
   const prose = html.replace(/<!--[\s\S]*?-->|<(script|style|pre|code)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
@@ -47,7 +60,7 @@ export const localizationIssues = (html, lang) => {
     if (!token.startsWith("<")) checkText(token, "prose");
     else {
       for (const match of token.matchAll(/\s(aria-label|title|placeholder|alt|content)=(?:"([^"]*)"|'([^']*)')/g)) {
-        const location = match[1] === "content" && /<meta\s[^>]*name=["']keywords["']/i.test(token) ? "keywords" : match[1];
+        const location = match[1] === "content" ? (/<meta\s[^>]*name=["']keywords["']/i.test(token) ? "keywords" : `content:${token.match(/(?:name|property)=["']([^"']+)/)?.[1]}`) : match[1];
         checkText(match[2] ?? match[3], location);
       }
     }

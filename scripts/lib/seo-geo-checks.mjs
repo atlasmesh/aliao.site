@@ -1,6 +1,6 @@
 import { decodeText, plainText } from "./localization-checks.mjs";
 
-// These checks target the generated core pages, not arbitrary HTML parsing.
+// These checks target the site's generated pages, not arbitrary HTML parsing.
 export const attributes = (tag) => Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)]
   .map(([, name, double, single]) => [name.toLowerCase(), decodeText(double ?? single)]));
 
@@ -103,7 +103,7 @@ export const schemaIssues = (data, page, { homeDescription, pricingHtml, faqPair
   };
   graph.forEach(walk);
   const get = (type) => graph.find((node) => node?.["@type"] === type);
-  const home = page.canonical.replace(/(?:features|faq|pricing)\.html$/, "");
+  const home = page.canonical.replace(/(?:features|faq|pricing|download)\.html$/, "");
   const base = "https://aliao.site/";
   const expect = (label, actual, expected) => {
     if (JSON.stringify(actual) !== JSON.stringify(expected)) issues.push(`${label}: schema mismatch`);
@@ -147,6 +147,11 @@ export const publicClaimIssues = (text) => {
     /\b(?:trusted by|serving)\s+[\d,.]+\+?\s+(?:customers|companies|businesses)\b/i,
     /(?:全球最佳|全球领先|行业领先|最强|绝对安全|零停机|保证可用|已获.{0,12}认证|已通过.{0,12}认证|服务\s*[\d,]+\+?\s*(?:家客户|家企业))/u,
     /(?:الأفضل عالمياً|الأفضل عالميًا|الرائد عالمياً|مضمون بالكامل|بدون توقف|معتمد من|حاصل.{0,12}شهادة|نخدم\s*[\d,٠-٩]+\s*عميل)/u,
+    /(?:延迟|定位时长|效率|吞吐量).{0,12}(?:下降|降低|提升|提高)\s*\d+(?:\.\d+)?\s*[%％]/u,
+    /(?:latency|response time|throughput).{0,24}(?:improved|reduced|increased|decreased).{0,8}\d+(?:\.\d+)?\s*%/i,
+    /(?:انخفاض|تحسن|زيادة).{0,20}(?:زمن الاستجابة|الأداء).{0,12}[\d٠-٩]+\s*[%٪]/u,
+    /(?:交付周期：\s*\d+\s*周|\d+\s*h\s*内响应|稳定发布中|官方签名|基于真实交付结果)/u,
+    /(?:支持与企业系统深度集成|支持快速接入和企业级二开|支持归档、审计[与和]追溯)/u,
   ];
   return patterns.filter((pattern) => pattern.test(text)).map((pattern) => `unsupported public claim: ${text.match(pattern)[0]}`);
 };

@@ -12,6 +12,8 @@ https://aliao.site/ar/features.html|ar/features.html|weekly|0.8
 https://aliao.site/ar/faq.html|ar/faq.html|weekly|0.7
 https://aliao.site/ar/pricing.html|ar/pricing.html|weekly|0.8
 https://aliao.site/download.html|download.html|weekly|0.8
+https://aliao.site/zh/download.html|zh/download.html|weekly|0.8
+https://aliao.site/ar/download.html|ar/download.html|weekly|0.8
 https://aliao.site/compare/|compare/index.html|weekly|0.8
 https://aliao.site/compare/blu-ying-rongyun-huanxin.html|compare/blu-ying-rongyun-huanxin.html|monthly|0.7
 https://aliao.site/compare/workplus-lansin-360.html|compare/workplus-lansin-360.html|monthly|0.7

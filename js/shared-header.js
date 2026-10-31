@@ -21,25 +21,25 @@
       '<a class="skip-link" href="#main">跳到主要内容</a>' +
       '<header class="header" id="top">' +
       '<div class="container header-inner">' +
-      '<a class="brand" href="/index.html" aria-label="Aliao AI 返回首页">' +
+      '<a class="brand" href="/zh/" aria-label="Aliao AI 返回首页">' +
       '<span class="brand-mark-v2" aria-hidden="true"></span>' +
       '<span class="brand-name-v2">Aliao<sup>AI</sup></span>' +
       "</a>" +
       '<nav class="nav" id="mainNav" aria-label="主导航">' +
       '<button class="nav-close" type="button" aria-label="关闭菜单"><span></span><span></span></button>' +
-      '<a href="/features.html">产品</a>' +
-      '<a href="/features.html#agents">AI Agent</a>' +
-      '<a href="/features.html#developers">开发者</a>' +
-      '<a href="/download.html">下载</a>' +
-      '<a href="/index.html#security">安全</a>' +
-      '<a href="/pricing.html">价格</a>' +
+      '<a href="/zh/features.html">产品</a>' +
+      '<a href="/zh/features.html#agents">AI 智能体</a>' +
+      '<a href="/zh/features.html#developers">开发者</a>' +
+      '<a href="/zh/download.html">下载</a>' +
+      '<a href="/zh/#security">安全</a>' +
+      '<a href="/zh/pricing.html">价格</a>' +
       '<a href="/compare/"' + compareCurrent + ">对比</a>" +
-      '<a href="/cases/index.html"' + casesCurrent + ">案例</a>" +
-      '<a href="/faq.html">FAQ</a>' +
+      '<a href="/cases/index.html"' + casesCurrent + ">场景示例</a>" +
+      '<a href="/zh/faq.html">常见问题</a>' +
       "</nav>" +
       '<div class="nav-actions">' +
-      '<a class="btn btn-outline" href="/index.html#cta">Start Free</a>' +
-      '<a class="btn btn-primary" href="mailto:sales@aliao.site">Book Demo</a>' +
+      '<a class="btn btn-outline" href="/zh/#cta">免费开始</a>' +
+      '<a class="btn btn-primary" href="mailto:sales@aliao.site">联系销售</a>' +
       "</div>" +
       '<button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>' +
       "</div>" +
@@ -94,14 +94,14 @@
 
   function renderCasesSubtabs() {
     const map = [
-      ["./index.html", "全部案例", currentFile === "index.html"],
+      ["./index.html", "全部示例", currentFile === "index.html"],
       ["./regional-platform.html", "区域平台", currentFile === "regional-platform.html"],
       ["./customer-service.html", "企业客服", currentFile === "customer-service.html"],
       ["./group-collaboration.html", "集团协同", currentFile === "group-collaboration.html"]
     ];
     return (
       '<section class="subtabs-section"><div class="container">' +
-      '<nav class="subtabs" aria-label="案例标签">' +
+      '<nav class="subtabs" aria-label="示例标签">' +
       map.map((i) => tabLink(i[0], i[1], i[2])).join("") +
       "</nav></div></section>"
     );

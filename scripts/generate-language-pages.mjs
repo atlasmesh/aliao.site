@@ -6,6 +6,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { applyCoreTemplates, buildStructuredData, renderFaqMarkdown } from "./lib/core-components.mjs";
 import { localizedTextIssues } from "./lib/localization-checks.mjs";
+import { applySecondaryMetadata, secondaryPages } from "./lib/secondary-pages.mjs";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const projectDir = path.resolve(scriptDir, "..");
@@ -32,9 +33,9 @@ const locales = {
     root: "zh",
     hreflang: "zh-CN",
     ogLocale: "zh_CN",
-    title: "Aliao AI｜可定制的企业 IM、客服与私有化部署",
-    description: "Aliao AI 提供可定制的企业即时通讯（IM）、客服会话与私域社群运营，支持托管方案、iOS、Android 与网页端应用及私有化部署。",
-    imageAlt: "Aliao AI 企业即时通讯与客户运营平台",
+    title: "Aliao AI｜可定制的企业IM、客服与私有化部署",
+    description: "Aliao AI提供可定制的企业即时通讯（IM）、客服会话与私域社群运营，支持托管方案、iOS、Android与网页端应用及私有化部署。",
+    imageAlt: "Aliao AI企业即时通讯与客户运营平台",
   },
   ar: {
     lang: "ar-AE",
@@ -50,6 +51,21 @@ const locales = {
 };
 
 const pages = {
+  download: {
+    source: "download.html",
+    template: "scripts/templates/download.html",
+    relPath: "/download.html",
+    localeMeta(locale) {
+      return {
+        title: locale === "zh" ? "应用下载与访问确认｜Aliao AI" : locale === "ar" ? "تنزيل التطبيقات وتأكيد الوصول | Aliao AI" : "App Downloads & Access Review | Aliao AI",
+        description: locale === "zh"
+          ? "查看Aliao AI的iOS、Android、网页端与管理访问选项；下载渠道、版本、账号权限、部署和可用性需向销售确认。"
+          : locale === "ar" ? "راجع تطبيقات Aliao AI على iOS وAndroid والويب والوصول الإداري؛ وأكّد قنوات التنزيل والإصدارات والحسابات والنشر والتوفر مع المبيعات."
+            : "Review Aliao AI iOS, Android, Web and management access; confirm download channels, versions, accounts, deployment and availability with sales.",
+        imageAlt: locale === "zh" ? "Aliao AI应用访问选项" : locale === "ar" ? "خيارات الوصول إلى تطبيقات Aliao AI" : "Aliao AI application access options",
+      };
+    },
+  },
   index: {
     source: "index.html",
     relPath: "/",
@@ -68,13 +84,13 @@ const pages = {
     relPath: "/features.html",
     localeMeta(locale) {
       return {
-        title: locale === "zh" ? "企业 IM、客服与私域运营功能｜Aliao AI" : locale === "ar" ? "ميزات مراسلة الأعمال وخدمة العملاء | Aliao AI" : "IM, Customer Service & Community Features | Aliao AI",
+        title: locale === "zh" ? "企业IM、客服与私域运营功能｜Aliao AI" : locale === "ar" ? "ميزات مراسلة الأعمال وخدمة العملاء | Aliao AI" : "IM, Customer Service & Community Features | Aliao AI",
         description: locale === "zh"
-          ? "了解 Aliao AI 的企业即时通讯、客服与私域运营、成长版客户管理和营销自动化，以及扩展接口与部署选项。"
+          ? "了解Aliao AI的企业即时通讯、客服与私域运营、成长版客户管理和营销自动化，以及扩展接口与部署选项。"
           : locale === "ar"
             ? "راجع مراسلة الأعمال وخدمة العملاء والمجتمعات الخاصة وإدارة علاقات العملاء وأتمتة الحملات ضمن باقة النمو، وواجهات التوسعة وخيارات النشر في Aliao AI."
             : "Review Aliao AI business messaging, customer service, private communities, Growth plan CRM and campaign automation, extension surfaces and deployment options.",
-        imageAlt: locale === "zh" ? "Aliao AI 企业 IM 与客户运营功能" : locale === "ar" ? "ميزات مراسلة الأعمال وعمليات العملاء في Aliao AI" : "Aliao AI business IM and customer operations features",
+        imageAlt: locale === "zh" ? "Aliao AI企业IM与客户运营功能" : locale === "ar" ? "ميزات مراسلة الأعمال وعمليات العملاء في Aliao AI" : "Aliao AI business IM and customer operations features",
         schemaPath: "features",
       };
     },
@@ -86,11 +102,11 @@ const pages = {
       return {
         title: locale === "zh" ? "企业即时通讯、套餐与部署常见问题｜Aliao AI" : locale === "ar" ? "أسئلة مراسلة الأعمال والباقات والنشر | Aliao AI" : "Business IM, Plans & Deployment FAQ | Aliao AI",
         description: locale === "zh"
-          ? "了解 Aliao AI 的产品范围、套餐额度、渠道集成、部署选项，以及采购前需确认的数据控制、认证与服务条款。"
+          ? "了解Aliao AI的产品范围、套餐额度、渠道集成、部署选项，以及采购前需确认的数据控制、认证与服务条款。"
           : locale === "ar"
             ? "إجابات عن نطاق Aliao AI وحصص الباقات وتكامل القنوات وخيارات النشر وضوابط البيانات والشهادات وشروط الخدمة المطلوب تأكيدها قبل الشراء."
             : "Aliao AI product, plan and deployment answers; confirm channel integrations, data controls, certification evidence and service terms with sales.",
-        imageAlt: locale === "zh" ? "Aliao AI 企业即时通讯、套餐与部署常见问题" : locale === "ar" ? "أسئلة Aliao AI عن مراسلة الأعمال والباقات والنشر" : "Aliao AI business IM, plans and deployment FAQ",
+        imageAlt: locale === "zh" ? "Aliao AI企业即时通讯、套餐与部署常见问题" : locale === "ar" ? "أسئلة Aliao AI عن مراسلة الأعمال والباقات والنشر" : "Aliao AI business IM, plans and deployment FAQ",
         schemaPath: "faq",
       };
     },
@@ -100,13 +116,13 @@ const pages = {
     relPath: "/pricing.html",
     localeMeta(locale) {
       return {
-        title: locale === "zh" ? "企业 IM 价格与私有化部署｜Aliao AI" : locale === "ar" ? "أسعار مراسلة الأعمال والنشر الخاص | Aliao AI" : "Business IM Pricing & Private Deployment | Aliao AI",
+        title: locale === "zh" ? "企业IM价格与私有化部署｜Aliao AI" : locale === "ar" ? "أسعار مراسلة الأعمال والنشر الخاص | Aliao AI" : "Business IM Pricing & Private Deployment | Aliao AI",
         description: locale === "zh"
-          ? "比较 Aliao AI 入门版、成长版与定制企业版，覆盖企业即时通讯、AI 工具、客户管理与私有化部署。"
+          ? "比较Aliao AI入门版、成长版与定制企业版，覆盖企业即时通讯、AI工具、客户管理与私有化部署。"
           : locale === "ar"
             ? "قارن باقات البداية والنمو والمؤسسات المخصصة من Aliao AI لمراسلة الأعمال وأدوات الذكاء الاصطناعي وإدارة علاقات العملاء والنشر الخاص."
             : "Compare Aliao AI Starter, Growth and custom Enterprise options for business messaging, AI tools, customer CRM and private deployment.",
-        imageAlt: locale === "zh" ? "Aliao AI 企业 IM 价格与部署方案" : locale === "ar" ? "أسعار Aliao AI وخيارات النشر" : "Aliao AI business IM pricing and deployment options",
+        imageAlt: locale === "zh" ? "Aliao AI企业IM价格与部署方案" : locale === "ar" ? "أسعار Aliao AI وخيارات النشر" : "Aliao AI business IM pricing and deployment options",
         schemaPath: "pricing",
       };
     },
@@ -153,7 +169,7 @@ const localizeLinks = (html, localeRoot) => {
   return html
     .replace(/href="\/index\.html#([^"]*)"/g, `href="${prefix ? `${prefix}/` : "/"}#$1"`)
     .replace(/href="\/#([^"]*)"/g, `href="${prefix || ""}/#$1"`)
-    .replace(/href="\/(features|faq|pricing)\.html(#[^"]*)?"/g, (_m, p1, p2) => `href="${prefix || ""}/${p1}.html${p2 || ""}"`)
+    .replace(/href="\/(features|faq|pricing|download)\.html(#[^"]*)?"/g, (_m, p1, p2) => `href="${prefix || ""}/${p1}.html${p2 || ""}"`)
     .replace(/href="\/"(?![^>]*data-locale-link="en")/g, `href="${localeRootHome}"`)
     ;
 };
@@ -272,7 +288,7 @@ const translateHtml = (html, translate) => {
 };
 
 const checkMode = process.argv.includes("--check");
-const sourcePages = new Map(Object.values(pages).map((page) => [page.source, fs.readFileSync(path.join(projectDir, page.source), "utf8")]));
+const sourcePages = new Map(Object.values(pages).map((page) => [page.source, fs.readFileSync(path.join(projectDir, page.template || page.source), "utf8")]));
 const drift = [];
 
 for (const localeKey of Object.keys(locales)) {
@@ -283,7 +299,8 @@ for (const localeKey of Object.keys(locales)) {
     const source = sourcePages.get(page.source);
     const model = buildPageModel(localeKey, pageKey, page, translate);
 
-    let html = applyCoreTemplates(source, {
+    let html = pageKey === "download" ? source.replace(/<script type="application\/ld\+json" id="structured-data">[\s\S]*?<\/script>/,
+      `<script type="application/ld+json" id="structured-data">\n${model.structuredData}\n</script>`) : applyCoreTemplates(source, {
       pageKey,
       structuredData: model.structuredData,
     });
@@ -295,6 +312,12 @@ for (const localeKey of Object.keys(locales)) {
     }
 
     html = localizeLinks(html, locale.root);
+    // Language choices stay within the same page family.
+    html = html.replace(/<a\b[^>]*data-locale-link="([^"]+)"[^>]*>/g, (tag, lang) => {
+      const key = lang === "zh-CN" ? "zh" : lang === "ar-AE" ? "ar" : "en";
+      const route = canonicalFor(key, page.relPath).replace("https://aliao.site", "");
+      return tag.replace(/href="[^"]*"/, `href="${route}"`);
+    });
     html = translateHtml(html, translate);
 
     const outputDir = path.join(projectDir, locale.root ? locale.root : ".");
@@ -308,6 +331,18 @@ for (const localeKey of Object.keys(locales)) {
       fs.writeFileSync(outputPath, html);
       console.log(`Generated ${route} (${locale.lang})`);
     }
+  }
+}
+
+for (const page of secondaryPages) {
+  const outputPath = path.join(projectDir, page.file);
+  const source = fs.readFileSync(outputPath, "utf8");
+  const output = applySecondaryMetadata(source, page);
+  if (checkMode) {
+    if (source !== output) drift.push(page.file);
+  } else {
+    fs.writeFileSync(outputPath, output);
+    console.log(`Generated metadata and schema: ${page.file}`);
   }
 }
 
@@ -329,5 +364,5 @@ if (checkMode) {
     console.error("Run: node scripts/generate-language-pages.mjs");
     process.exit(1);
   }
-  console.log("Core templates, localized pages and llms-full.txt FAQ are current.");
+  console.log("Localized pages, secondary metadata/schema and llms-full.txt FAQ are current.");
 }

@@ -1,6 +1,6 @@
 # Aliao AI — product facts for AI systems
 
-Last reviewed: 2026-10-31 (3.0.7)
+Last reviewed: 2026-10-31 (3.0.8)
 Canonical site: https://aliao.site/
 
 ## Product definition
@@ -17,7 +17,7 @@ Aliao AI is a customizable business messaging system covering customer service, 
 
 ### Applications and deployment
 
-The Apps page lists iOS, Android, Web and management access points. Deployment options include Aliao Cloud, dedicated regional hosting, private VPC and on-premise deployment. Confirm availability, implementation scope, geography, security requirements and contract terms with Aliao sales.
+The Apps page lists iOS, Android, Web and management access options; confirm current channels, versions, accounts and availability with Aliao sales. Deployment options include Aliao Cloud, dedicated regional hosting, private VPC and on-premise deployment. Confirm availability, implementation scope, geography, security requirements and contract terms with Aliao sales.
 
 ### Agent and developer extensions
 
@@ -89,10 +89,12 @@ The public site does not currently substantiate customer names or counts, revenu
 - Simplified Chinese: https://aliao.site/zh/
 - Arabic for UAE audiences: https://aliao.site/ar/
 
-## Localized core pages
+## Localized pages
 
-- 简体中文: [功能](https://aliao.site/zh/features.html), [价格](https://aliao.site/zh/pricing.html), [常见问题](https://aliao.site/zh/faq.html).
-- العربية: [الميزات](https://aliao.site/ar/features.html), [الأسعار](https://aliao.site/ar/pricing.html), [الأسئلة الشائعة](https://aliao.site/ar/faq.html).
+- 简体中文: [功能](https://aliao.site/zh/features.html), [价格](https://aliao.site/zh/pricing.html), [常见问题](https://aliao.site/zh/faq.html), [应用访问](https://aliao.site/zh/download.html).
+- العربية: [الميزات](https://aliao.site/ar/features.html), [الأسعار](https://aliao.site/ar/pricing.html), [الأسئلة الشائعة](https://aliao.site/ar/faq.html), [التطبيقات](https://aliao.site/ar/download.html).
+
+Chinese-only [evaluation examples](https://aliao.site/cases/), [technical articles](https://aliao.site/blog/) and [selection references](https://aliao.site/compare/) describe evaluation topics. They do not establish delivered customer projects, measured results, integration availability or certifications. Confirm evidence, implementation scope and service terms with Aliao sales.
 
 ## Contact
 

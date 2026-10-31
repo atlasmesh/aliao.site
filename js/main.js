@@ -75,7 +75,7 @@
       const modalConfigs = {
         wechat_contact: {
           title: "微信商务咨询",
-          description: "这是微信专用入口，可直接复制微信号并在微信添加。",
+          description: "可通过微信咨询；服务范围与响应时间需向销售确认。",
           subtitle: "微信咨询",
           content: '<div class="modal-doc-content">' +
             '<p class="modal-qr-wrap"><img class="modal-qr-image" src="/imges/wx_xiaomeng.png" width="161" height="162" alt="微信商务咨询二维码" loading="lazy" decoding="async"></p>' +
@@ -92,26 +92,14 @@
           modalClass: "modal-contact-panel",
           content: '<div class="modal-doc-content contact-panel">' +
             '<section class="contact-item">' +
-            '<h4>电话咨询</h4>' +
-            '<a class="contact-row contact-link" href="tel:4008888888">' +
-            '<span class="contact-main">400-888-8888</span><span class="contact-side">24h 内响应</span></a>' +
-            "</section>" +
-            '<section class="contact-item">' +
             '<h4>商务邮箱</h4>' +
             '<a class="contact-row contact-link" href="mailto:sales@aliao.site">' +
-            '<span class="contact-main">sales@aliao.site</span><span class="contact-side">24h 内响应</span></a>' +
+            '<span class="contact-main">sales@aliao.site</span><span class="contact-side">响应时间需向销售确认</span></a>' +
             "</section>" +
             '<section class="contact-item">' +
             '<h4>TG 在线</h4>' +
             '<a class="contact-row contact-link" href="https://t.me/aliaoai" target="_blank" rel="noopener noreferrer">' +
-            '<span class="contact-main">点击发起对话</span><span class="contact-side">支持售前/售后</span></a>' +
-            "</section>" +
-            '<section class="contact-item">' +
-            '<h4>官方客服</h4>' +
-            '<div class="contact-row">' +
-            '<span class="contact-main" id="contactServiceId">123456</span>' +
-            '<button class="btn btn-outline contact-copy-btn" type="button" id="contactCopyBtn">复制</button>' +
-            "</div>" +
+            '<span class="contact-main">点击发起对话</span><span class="contact-side">服务范围需向销售确认</span></a>' +
             "</section>" +
             '<div class="contact-panel-actions">' +
             '<button class="btn btn-outline" type="button" id="contactCloseBtn">关闭</button>' +
@@ -120,29 +108,21 @@
         },
         demo_hub: {
           title: "下载客户端",
-          description: "",
-          subtitle: "",
+          description: "下载渠道、版本、演示账号及可用性需向销售确认。",
+          subtitle: "访问评估",
           modalClass: "modal-demo-hub",
           demoHub: true,
           content: '<div class="modal-doc-content demo-hub-grid">' +
             '<a class="demo-hub-card" data-download="0" href="' + BIZ_LINKS.webDemo + '" target="_blank" rel="noopener noreferrer">' +
             '<span class="demo-hub-icon demo-logo demo-logo--demo">DEMO</span>' +
-            '<h4>网页端 Demo</h4><p>浏览器直接体验</p></a>' +
+            '<h4>网页端访问</h4><p>网页访问需向销售确认</p></a>' +
             '<a class="demo-hub-card" data-download="0" href="' + BIZ_LINKS.consoleDemo + '" target="_blank" rel="noopener noreferrer">' +
             '<span class="demo-hub-icon demo-logo demo-logo--demo">DEMO</span>' +
-            '<h4>电脑端 Demo</h4><p>Windows / macOS 体验</p></a>' +
+            '<h4>管理端访问</h4><p>管理访问需向销售确认</p></a>' +
             '<a class="demo-hub-card" data-download="1" href="' + BIZ_LINKS.iosDownload + '" target="_blank" rel="noopener noreferrer">' +
-            '<span class="demo-hub-icon demo-logo demo-logo--apple">A</span><h4>iOS · App Store</h4></a>' +
+            '<span class="demo-hub-icon demo-logo demo-logo--apple">A</span><h4>iOS访问咨询</h4></a>' +
             '<a class="demo-hub-card" data-download="1" href="' + BIZ_LINKS.androidDownload + '" target="_blank" rel="noopener noreferrer">' +
-            '<span class="demo-hub-icon demo-logo demo-logo--huawei">H</span><h4>华为应用市场</h4></a>' +
-            '<a class="demo-hub-card" data-download="1" href="' + BIZ_LINKS.androidDownload + '" target="_blank" rel="noopener noreferrer">' +
-            '<span class="demo-hub-icon demo-logo demo-logo--qq">Q</span><h4>腾讯应用宝</h4></a>' +
-            '<a class="demo-hub-card" data-download="1" href="' + BIZ_LINKS.androidDownload + '" target="_blank" rel="noopener noreferrer">' +
-            '<span class="demo-hub-icon demo-logo demo-logo--mi">Mi</span><h4>Android 下载</h4></a>' +
-            '<a class="demo-hub-card" data-download="1" href="' + BIZ_LINKS.androidDownload + '" target="_blank" rel="noopener noreferrer">' +
-            '<span class="demo-hub-icon demo-logo demo-logo--vivo">vivo</span><h4>vivo 应用商店</h4></a>' +
-            '<a class="demo-hub-card" data-download="1" href="' + BIZ_LINKS.androidDownload + '" target="_blank" rel="noopener noreferrer">' +
-            '<span class="demo-hub-icon demo-logo demo-logo--honor">HONOR</span><h4>荣耀应用市场</h4></a>' +
+            '<span class="demo-hub-icon demo-logo demo-logo--demo">A</span><h4>Android访问咨询</h4></a>' +
             "</div>"
         },
       };
@@ -182,17 +162,7 @@
       if (contactKeys.has(key)) {
         this.open("contact_panel");
         setTimeout(() => {
-          const copyBtn = $("#contactCopyBtn");
           const closeBtn = $("#contactCloseBtn");
-          copyBtn?.addEventListener("click", async () => {
-            const val = $("#contactServiceId")?.textContent?.trim() || "123456";
-            try {
-              await navigator.clipboard.writeText(val);
-              copyBtn.textContent = "已复制";
-            } catch (_) {
-              copyBtn.textContent = "复制失败";
-            }
-          });
           closeBtn?.addEventListener("click", () => this.closeActive(), { once: true });
         }, 0);
         return true;

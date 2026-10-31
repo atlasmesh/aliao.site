@@ -58,7 +58,7 @@ export const renderCoreHeader = () => `<header class="site-header" id="siteHeade
         <a href="/features.html#enterprise">Deployment</a>
         <a href="/pricing.html">Pricing</a>
         <a href="/faq.html">FAQ</a>
-        <a href="/cases/">Cases</a>
+        <a href="/cases/">Evaluation examples</a>
         <a href="/blog/">Technical articles</a>
       </nav>
       <div class="nav-actions">
@@ -85,7 +85,7 @@ export const renderCoreHeader = () => `<header class="site-header" id="siteHeade
       <a href="/features.html#enterprise">Deployment</a>
       <a href="/pricing.html">Pricing</a>
       <a href="/faq.html">FAQ</a>
-      <a href="/cases/">Cases</a>
+      <a href="/cases/">Evaluation examples</a>
       <a href="/blog/">Technical articles</a>
       <a href="/#cta">Start free <i data-lucide="arrow-up-right"></i></a>
       <div class="mobile-languages" role="group" aria-label="Choose language">
@@ -119,7 +119,7 @@ export const renderHomepageCapabilityGrid = () => `<div class="feature-bento">
 export const renderCoreFooter = () => `<footer class="site-footer">
     <div class="page-shell footer-main">
       <div class="footer-brand"><a class="brand" href="/" aria-label="Aliao AI home"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span><span>Aliao<sup>AI</sup></span></a><p>Customizable business communication systems.</p></div>
-      <div class="footer-links"><div><b>Product</b><a href="/features.html">Features</a><a href="/features.html#communication">Business IM</a><a href="/features.html#growth">Customer operations</a><a href="/download.html">Apps</a><a href="/pricing.html">Pricing</a><a href="/features.html#enterprise">Deployment</a></div><div><b>Resources</b><a href="/faq.html">FAQ</a><a href="/cases/">Cases</a><a href="/blog/">Technical articles</a><a href="/compare/">Comparisons</a></div><div><b>Company</b><a href="mailto:hello@aliao.site">About</a><a href="mailto:hello@aliao.site">Contact</a><a href="mailto:sales@aliao.site">Enterprise sales</a></div></div>
+      <div class="footer-links"><div><b>Product</b><a href="/features.html">Features</a><a href="/features.html#communication">Business IM</a><a href="/features.html#growth">Customer operations</a><a href="/download.html">Apps</a><a href="/pricing.html">Pricing</a><a href="/features.html#enterprise">Deployment</a></div><div><b>Resources</b><a href="/faq.html">FAQ</a><a href="/cases/">Evaluation examples</a><a href="/blog/">Technical articles</a><a href="/compare/">Comparisons</a></div><div><b>Company</b><a href="mailto:hello@aliao.site">About</a><a href="mailto:hello@aliao.site">Contact</a><a href="mailto:sales@aliao.site">Enterprise sales</a></div></div>
     </div>
     <div class="page-shell footer-bottom"><span>© 2026 Aliao AI. All rights reserved.</span><div><a href="mailto:legal@aliao.site">Privacy</a><a href="mailto:legal@aliao.site">Terms</a><a href="mailto:legal@aliao.site">Cookies</a><nav class="footer-language" aria-label="Choose language"><i data-lucide="globe-2"></i><a href="/" hreflang="en" data-locale-link="en">EN</a><a href="/zh/" hreflang="zh-CN" data-locale-link="zh-CN">中文</a><a href="/ar/" hreflang="ar-AE" data-locale-link="ar-AE">العربية</a></nav></div></div>
   </footer>`;
@@ -240,7 +240,7 @@ export const buildStructuredData = ({ canonicalUrl, description, lang, pageKey, 
   ];
 
   if (pageKey !== "index") {
-    const labels = { features: "Features", faq: "FAQ", pricing: "Pricing" };
+    const labels = { features: "Features", faq: "FAQ", pricing: "Pricing", download: "Apps" };
     graph.push({
       "@type": "BreadcrumbList",
       "@id": `${canonicalUrl}#breadcrumb`,

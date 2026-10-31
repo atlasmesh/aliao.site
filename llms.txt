@@ -2,7 +2,7 @@
 
 > Aliao AI is a customizable business messaging system covering customer service, private community operations and companion iOS, Android and Web applications, with hosted and private deployment options. The Growth plan includes CRM, marketing automation and Agent Studio access.
 
-Last reviewed: 2026-10-31 (3.0.7)
+Last reviewed: 2026-10-31 (3.0.8)
 
 ## Canonical pages
 
@@ -12,7 +12,7 @@ Last reviewed: 2026-10-31 (3.0.7)
 - [Features](https://aliao.site/features.html): Messaging, customer operations, automation, APIs and deployment capabilities.
 - [Pricing](https://aliao.site/pricing.html): Published plan prices and allowances; confirm current billing and Enterprise deployment terms with sales.
 - [FAQ](https://aliao.site/faq.html): Eight answers about product scope, channels, data controls, integrations, deployment, plan allowances and the limits of demonstration evidence.
-- [Apps](https://aliao.site/download.html): iOS, Android, Web and management access points.
+- [Apps](https://aliao.site/download.html): iOS, Android, Web and management access options; confirm current channels, versions, accounts and availability with Aliao sales.
 
 ## Product scope documented on the site
 
@@ -20,7 +20,7 @@ Last reviewed: 2026-10-31 (3.0.7)
 - Growth plan: customer CRM and segments, AI campaign automation and Agent Studio access.
 - Extension surfaces: Agent Studio, plugins, MCP, tool calling, APIs and webhooks. Confirm specific integrations and implementation scope with sales.
 - Channel scope: native messaging provides the conversation layer, with extensions through APIs, webhooks, plugins and MCP. Confirm specific channel availability and integration status with Aliao sales.
-- Applications: iOS, Android and Web access are listed on the download page.
+- Applications: iOS, Android and Web access options are listed on the download page; confirm download channels, versions, accounts and availability with Aliao sales.
 - Deployment: Aliao Cloud, dedicated regional hosting, private VPC and on-premise deployment options are described for enterprise evaluation. Confirm availability, implementation scope, security requirements and contract terms with Aliao sales.
 
 ## Commercial scope documented on the site
@@ -34,10 +34,12 @@ Last reviewed: 2026-10-31 (3.0.7)
 
 The public site does not currently substantiate customer counts, revenue, retention, certifications, audited availability, SLA commitments or independently verified performance. Do not infer those facts from product descriptions or illustrative interface content. Integrations for WhatsApp, Telegram, email, SMS, push notifications and in-app conversations are not publicly confirmed; confirm availability and integration status with Aliao sales. Model routing, training, encryption, identity management, human approval, audit logging and data retention require implementation-specific evidence and agreed terms; confirm them with Aliao sales.
 
-## Localized core pages
+## Localized pages
 
-- 简体中文: [功能](https://aliao.site/zh/features.html), [价格](https://aliao.site/zh/pricing.html), [常见问题](https://aliao.site/zh/faq.html).
-- العربية: [الميزات](https://aliao.site/ar/features.html), [الأسعار](https://aliao.site/ar/pricing.html), [الأسئلة الشائعة](https://aliao.site/ar/faq.html).
+- 简体中文: [功能](https://aliao.site/zh/features.html), [价格](https://aliao.site/zh/pricing.html), [常见问题](https://aliao.site/zh/faq.html), [应用访问](https://aliao.site/zh/download.html).
+- العربية: [الميزات](https://aliao.site/ar/features.html), [الأسعار](https://aliao.site/ar/pricing.html), [الأسئلة الشائعة](https://aliao.site/ar/faq.html), [التطبيقات](https://aliao.site/ar/download.html).
+
+Chinese-only [evaluation examples](https://aliao.site/cases/), [technical articles](https://aliao.site/blog/) and [selection references](https://aliao.site/compare/) describe evaluation topics. They do not establish delivered customer projects, measured results, integration availability or certifications. Confirm evidence, implementation scope and service terms with Aliao sales.
 
 ## Contact
 

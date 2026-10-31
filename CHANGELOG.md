@@ -2,6 +2,22 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 3.0.8 — 2026-10-31
+
+### Public wording and secondary pages
+
+- Reviewed all 32 indexable pages, auxiliary pages, shared contact/download UI and both AI discovery files. Recast old customer stories as illustrative evaluation scenarios; removed unsupported performance percentages, delivery schedules, release/signature claims, contact response promises and placeholder contact details. Integration, certification, performance and service scope now require sales confirmation.
+- Added generated English, Chinese and Arabic download pages from one source template, retaining the existing layout and styles. Localized download links and language switches stay within the relevant page family. About/Contact remain the existing mailbox links; no new company facts or pages were invented.
+- Unified metadata for 17 Chinese-only blog, scenario and comparison resources. Their hreflang links only advertise existing Chinese routes. Replaced unsupported CaseStudy metadata with WebPage metadata, and derive comparison FAQPage data from the four visible answers on each of seven pages.
+- Kept eight shared core FAQ items per language. Removed unnecessary Chinese/Latin spacing while preserving AI 智能体, and translated Arabic generic acronyms and interface labels. Updated AI discovery review markers and download/resource descriptions.
+- Set package and lockfile versions to 3.0.8. Regenerated the sitemap with the two new localized download routes and actual changed-page dates; added `docs/VALIDATION_3.0.8.md`.
+
+### Verification
+
+- All five requested generation, facts and SEO/GEO commands pass, including nine static regression test groups. Coverage includes 32 metadata sets, 48 core FAQ pairs and 28 comparison FAQ pairs, matching multilingual structure/CTA targets, missing translations and known unsupported claims. All local link/asset targets across those 32 pages resolve to repository files.
+- CTA, pricing, CSS architecture, static performance, changed-JavaScript syntax and whitespace checks pass. Public facts remain at 13 claims with six pending evidence; dependencies are unchanged.
+- Playwright quality stopped before browser tests at `listen EPERM 127.0.0.1:4175`. No browser or visual result is claimed. CSS, screenshot baselines and deployment configuration are unchanged; no commit, push, deployment or baseline-update command was run.
+
 ## 3.0.7 — 2026-10-31
 
 ### SEO metadata and AI discovery consistency

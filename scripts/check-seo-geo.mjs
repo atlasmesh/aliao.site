@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { faqItems, renderFaqMarkdown } from "./lib/core-components.mjs";
 import { attributes, readHead, metadataIssues, schemaIssues, salesConfirmation, publicClaimIssues, factSummaryIssues } from "./lib/seo-geo-checks.mjs";
 import { localizationIssues, plainText } from "./lib/localization-checks.mjs";
+import { secondaryPages, secondaryLocales, secondarySchemaIssues, comparisonFaqPairs } from "./lib/secondary-pages.mjs";
 
 const projectDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const localeRoutes = [
@@ -18,6 +19,7 @@ const pageFamilies = [
   { source: "features.html", route: "/features.html", breadcrumb: true },
   { source: "faq.html", route: "/faq.html", faq: true, breadcrumb: true },
   { source: "pricing.html", route: "/pricing.html", breadcrumb: true },
+  { source: "download.html", route: "/download.html", breadcrumb: true },
 ];
 const pages = localeRoutes.flatMap((locale) => pageFamilies.map((page) => ({
   ...page,
@@ -37,7 +39,7 @@ const facts = JSON.parse(fs.readFileSync(path.join(projectDir, "data/public-fact
 const version = JSON.parse(fs.readFileSync(path.join(projectDir, "package.json"), "utf8")).version;
 const faqByLanguage = new Map();
 const stuckBreakPattern = /[^\s>]<br\b[^>]*>[^\s<]/i;
-const excludedHtmlDirectories = new Set(["coverage", "dist", "node_modules", "playwright-report", "test-results"]);
+const excludedHtmlDirectories = new Set(["coverage", "dist", "node_modules", "playwright-report", "test-results", "scripts", "__MACOSX"]);
 
 const hasStuckHeadingBreak = (headingHtml) => {
   if (stuckBreakPattern.test(headingHtml)) return true;
@@ -62,6 +64,9 @@ for (const fullPath of collectHtmlFiles(projectDir)) {
   headings.forEach((heading, index) => {
     if (hasStuckHeadingBreak(heading[2])) failures.push(`${relativePath}: H${heading[1]} #${index + 1} has words joined across <br>`);
   });
+  // Include old resources and auxiliary routes, including embedded structured data.
+  failures.push(...publicClaimIssues(plainText(html.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "")))
+    .map((issue) => `${relativePath}: ${issue}`));
 }
 
 const visibleFaq = (html) => {
@@ -122,7 +127,7 @@ for (const page of pages) {
   if (webPage?.name !== title) failures.push(`${page.file}: title and WebPage name mismatch`);
   if (webPage?.description !== description) failures.push(`${page.file}: meta and WebPage description mismatch`);
   if (application?.description !== description) failures.push(`${page.file}: meta and SoftwareApplication description mismatch`);
-  const localeHome = page.canonical.replace(/(?:features|faq|pricing)\.html$/, "");
+  const localeHome = page.canonical.replace(/(?:features|faq|pricing|download)\.html$/, "");
   if (website?.url !== localeHome) failures.push(`${page.file}: WebSite locale URL mismatch`);
   if (webPage?.url !== page.canonical) failures.push(`${page.file}: WebPage canonical mismatch`);
   if (webPage?.inLanguage !== page.lang) failures.push(`${page.file}: WebPage language mismatch`);
@@ -150,6 +155,30 @@ for (const page of pages) {
   if (page.breadcrumb && (!Array.isArray(breadcrumb?.itemListElement) || breadcrumb.itemListElement.length !== 2)) failures.push(`${page.file}: incomplete BreadcrumbList schema`);
   if (page.phrase && !html.includes(page.phrase)) failures.push(`${page.file}: missing static localized answer content`);
   if (page.staticLocale && html.includes('id="i18n-boot"')) failures.push(`${page.file}: still depends on localization boot script`);
+}
+
+let comparisonPairs = 0;
+for (const page of secondaryPages) {
+  const html = fs.readFileSync(path.join(projectDir, page.file), "utf8");
+  failures.push(...metadataIssues(html, page, secondaryLocales, (pathname) => fs.existsSync(path.join(projectDir, pathname))).map((issue) => `${page.file}: ${issue}`));
+  failures.push(...localizationIssues(html, page.lang).map((issue) => `${page.file}: ${issue}`));
+  const blocks = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
+  try {
+    if (blocks.length !== 1) failures.push(`${page.file}: expected one secondary JSON-LD block`);
+    else failures.push(...secondarySchemaIssues(JSON.parse(blocks[0][1]), html, page).map((issue) => `${page.file}: ${issue}`));
+  } catch (error) { failures.push(`${page.file}: invalid secondary schema (${error.message})`); }
+  const pairs = comparisonFaqPairs(html);
+  if (page.file.startsWith("compare/") && pairs.length !== 4) failures.push(`${page.file}: expected 4 visible comparison FAQs`);
+  comparisonPairs += pairs.length;
+  if (!salesConfirmation(publicText(html), page.lang)) failures.push(`${page.file}: missing visible sales confirmation`);
+  if (page.file.startsWith("cases/") && !publicText(html).includes("不代表已交付客户项目")) failures.push(`${page.file}: missing illustrative scenario boundary`);
+}
+
+// No indexable routes may silently escape the metadata/content audit.
+const indexable = fs.readFileSync(path.join(projectDir, "scripts/seo-pages.txt"), "utf8").split("\n").filter((line) => line && !line.startsWith("#")).map((line) => line.split("|")[1]);
+if (JSON.stringify([...indexable].sort()) !== JSON.stringify([...pages, ...secondaryPages].map((page) => page.file).sort())) failures.push("SEO inventory differs from audited page inventory");
+for (const file of ["js/main.js", "js/shared-header.js"]) {
+  failures.push(...publicClaimIssues(fs.readFileSync(path.join(projectDir, file), "utf8")).map((issue) => `${file}: ${issue}`));
 }
 
 const normalizeHref = (href) => href.replace(/^\/(?:zh|ar)(?=\/)/, "");
@@ -217,4 +246,4 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log("SEO + GEO passed: 12 metadata sets, schema identities/offers, 48 FAQ pairs, registry summaries and evidence boundaries.");
+console.log(`SEO + GEO passed: ${pages.length + secondaryPages.length} metadata sets, schema identities/offers, 48 core + ${comparisonPairs} comparison FAQ pairs, registry summaries and site-wide evidence boundaries.`);
