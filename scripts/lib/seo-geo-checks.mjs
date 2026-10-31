@@ -116,7 +116,7 @@ export const schemaIssues = (data, page, { homeDescription }) => {
     if (JSON.stringify(actual) !== JSON.stringify(expected)) issues.push(`${label}: schema mismatch`);
   };
   const organization = get("Organization"), website = get("WebSite"), webPage = get("WebPage"), app = get("SoftwareApplication");
-  expect("Organization identity", [organization?.["@id"], organization?.name, organization?.url, organization?.email, organization?.description], [`${base}#organization`, "Aliao AI", base, "hello@aliao.site", homeDescription]);
+  expect("Organization identity", [organization?.["@id"], organization?.name, organization?.url, organization?.email, organization?.description], [`${base}#organization`, "Aliao AI", base, "hello@aliao.ai", homeDescription]);
   expect("WebSite identity", [website?.["@id"], website?.name, website?.publisher], [`${home}#website`, "Aliao AI", { "@id": `${base}#organization` }]);
   expect("WebPage references", [webPage?.["@id"], webPage?.isPartOf, webPage?.about], [`${page.canonical}#webpage`, { "@id": `${home}#website` }, { "@id": `${base}#software` }]);
   expect("Application identity", [app?.["@id"], app?.name, app?.url, app?.brand, app?.applicationCategory, app?.operatingSystem], [`${base}#software`, "Aliao AI", home, { "@id": `${base}#organization` }, "BusinessApplication", "Web, iOS, Android"]);

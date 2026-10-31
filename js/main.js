@@ -15,9 +15,9 @@
     iosDownload: "https://app.7688.us/jianliao",
     androidDownload: "https://app.7688.us/jianliao",
     consoleDemo: "https://web.jianliao.net",
-    webDemo: "https://app.aliao.site/",
+    webDemo: "https://app.aliao.ai/",
     consoleBlocked: "/403",
-    docs: "https://docs.aliao.site",
+    docs: "https://docs.aliao.ai",
     telegram: "https://t.me/aliaoai",
     notice: "/#faq"
   };
@@ -93,8 +93,8 @@
           content: '<div class="modal-doc-content contact-panel">' +
             '<section class="contact-item">' +
             '<h4>商务邮箱</h4>' +
-            '<a class="contact-row contact-link" href="mailto:sales@aliao.site">' +
-            '<span class="contact-main">sales@aliao.site</span><span class="contact-side">响应时间需向销售确认</span></a>' +
+            '<a class="contact-row contact-link" href="mailto:sales@aliao.ai">' +
+            '<span class="contact-main">sales@aliao.ai</span><span class="contact-side">响应时间需向销售确认</span></a>' +
             "</section>" +
             '<section class="contact-item">' +
             '<h4>TG 在线</h4>' +
@@ -686,7 +686,7 @@
 
       $$("[data-copy-domain]").forEach((el) => {
         el.addEventListener("click", async () => {
-          const val = el.getAttribute("data-copy-domain") || "aliao.site";
+          const val = el.getAttribute("data-copy-domain") || "aliao.ai";
           try {
             await navigator.clipboard.writeText(val);
             this.toast("已复制: " + val);
@@ -697,7 +697,7 @@
         el.addEventListener("keydown", async (e) => {
           if (e.key !== "Enter" && e.key !== " ") return;
           e.preventDefault();
-          const val = el.getAttribute("data-copy-domain") || "aliao.site";
+          const val = el.getAttribute("data-copy-domain") || "aliao.ai";
           try {
             await navigator.clipboard.writeText(val);
             this.toast("已复制: " + val);

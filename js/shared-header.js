@@ -39,7 +39,7 @@
       "</nav>" +
       '<div class="nav-actions">' +
       '<a class="btn btn-outline" href="/zh/#cta">免费开始</a>' +
-      '<a class="btn btn-primary" href="mailto:sales@aliao.site">联系销售</a>' +
+      '<a class="btn btn-primary" href="mailto:sales@aliao.ai">联系销售</a>' +
       "</div>" +
       '<button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>' +
       "</div>" +

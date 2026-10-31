@@ -78,7 +78,7 @@ test("URL generation preserves query, fragments, external links and asset extens
   assert.equal(canonicalPath("/zh/index.html"), "/zh/");
   assert.equal(canonicalUrl("./topic.html?a=1#section", "https://www.aliao.ai/blog/"), "/blog/topic?a=1#section");
   assert.equal(canonicalUrl("../index.html#faq", "https://www.aliao.ai/blog/"), "/#faq");
-  for (const value of ["https://example.org/guide.html", "mailto:hello@aliao.site", "/assets/og-aliao-ai.png", "#faq"]) assert.equal(canonicalUrl(value), value);
+  for (const value of ["https://example.org/guide.html", "mailto:hello@aliao.ai", "/assets/og-aliao-ai.png", "#faq"]) assert.equal(canonicalUrl(value), value);
   const html = '<a href="/pricing.html?x=1&amp;y=2#enterprise-contact">Contact sales</a><a href="https://example.org/doc.html">External</a>';
   const output = normalizeHtmlUrls(html, "https://www.aliao.ai/");
   assert.equal(output, html.replace("/pricing.html", "/pricing"));

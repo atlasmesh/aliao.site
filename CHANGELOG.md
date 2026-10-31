@@ -2,6 +2,12 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 3.1.3 — 2026-11-01
+
+### Contact details
+
+- Move all sales/hello/legal/developers mail links to @aliao.ai and point the web app and docs links to https://app.aliao.ai/ and https://docs.aliao.ai; only the Worker legacy-host redirect and its tests still mention aliao.site.
+
 ## 3.1.2 — 2026-11-01
 
 ### Production domain

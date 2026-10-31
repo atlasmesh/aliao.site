@@ -103,7 +103,7 @@ export const renderFinalCta = () => `<section class="final-cta" id="cta">
         <span class="brand-mark cta-mark" aria-hidden="true"><span></span><span></span></span>
         <h2>Evaluate Aliao for your communication stack.</h2>
         <p>Explore the product apps or contact enterprise sales about customization, hosted service and private deployment.</p>
-        <div><a class="button button-white" href="/download" data-track-id="aliao_cta_start">Explore product <i data-lucide="arrow-right"></i></a><a class="button button-glass" href="mailto:sales@aliao.site?subject=Aliao%20Enterprise%20Evaluation" data-track-id="aliao_cta_demo">Contact enterprise sales <i data-lucide="mail"></i></a></div>
+        <div><a class="button button-white" href="/download" data-track-id="aliao_cta_start">Explore product <i data-lucide="arrow-right"></i></a><a class="button button-glass" href="mailto:sales@aliao.ai?subject=Aliao%20Enterprise%20Evaluation" data-track-id="aliao_cta_demo">Contact enterprise sales <i data-lucide="mail"></i></a></div>
       </div>
     </section>`;
 
@@ -119,9 +119,9 @@ export const renderHomepageCapabilityGrid = () => `<div class="feature-bento">
 export const renderCoreFooter = () => `<footer class="site-footer">
     <div class="page-shell footer-main">
       <div class="footer-brand"><a class="brand" href="/" aria-label="Aliao AI home"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span><span>Aliao<sup>AI</sup></span></a><p>Customizable business communication systems.</p></div>
-      <div class="footer-links"><div><b>Product</b><a href="/features">Features</a><a href="/features#communication">Business IM</a><a href="/features#growth">Customer operations</a><a href="/download">Apps</a><a href="/pricing">Pricing</a><a href="/features#enterprise">Deployment</a></div><div><b>Resources</b><a href="/faq">FAQ</a><a href="/cases/">Evaluation examples</a><a href="/blog/">Technical articles</a><a href="/compare/">Comparisons</a></div><div><b>Company</b><a href="mailto:hello@aliao.site">About</a><a href="mailto:hello@aliao.site">Contact</a><a href="mailto:sales@aliao.site">Enterprise sales</a></div></div>
+      <div class="footer-links"><div><b>Product</b><a href="/features">Features</a><a href="/features#communication">Business IM</a><a href="/features#growth">Customer operations</a><a href="/download">Apps</a><a href="/pricing">Pricing</a><a href="/features#enterprise">Deployment</a></div><div><b>Resources</b><a href="/faq">FAQ</a><a href="/cases/">Evaluation examples</a><a href="/blog/">Technical articles</a><a href="/compare/">Comparisons</a></div><div><b>Company</b><a href="mailto:hello@aliao.ai">About</a><a href="mailto:hello@aliao.ai">Contact</a><a href="mailto:sales@aliao.ai">Enterprise sales</a></div></div>
     </div>
-    <div class="page-shell footer-bottom"><span>© 2026 Aliao AI. All rights reserved.</span><div><a href="mailto:legal@aliao.site">Privacy</a><a href="mailto:legal@aliao.site">Terms</a><a href="mailto:legal@aliao.site">Cookies</a><nav class="footer-language" aria-label="Choose language"><i data-lucide="globe-2"></i><a href="/" hreflang="en" data-locale-link="en">EN</a><a href="/zh/" hreflang="zh-CN" data-locale-link="zh-CN">中文</a><a href="/ar/" hreflang="ar-AE" data-locale-link="ar-AE">العربية</a></nav></div></div>
+    <div class="page-shell footer-bottom"><span>© 2026 Aliao AI. All rights reserved.</span><div><a href="mailto:legal@aliao.ai">Privacy</a><a href="mailto:legal@aliao.ai">Terms</a><a href="mailto:legal@aliao.ai">Cookies</a><nav class="footer-language" aria-label="Choose language"><i data-lucide="globe-2"></i><a href="/" hreflang="en" data-locale-link="en">EN</a><a href="/zh/" hreflang="zh-CN" data-locale-link="zh-CN">中文</a><a href="/ar/" hreflang="ar-AE" data-locale-link="ar-AE">العربية</a></nav></div></div>
   </footer>`;
 
 export const renderPricingPlans = () => `<section class="pricing section-light" id="pricing">
@@ -185,7 +185,7 @@ export const buildStructuredData = ({ canonicalUrl, description, lang, pageKey, 
       "@id": `${baseUrl}#organization`,
       name: "Aliao AI",
       url: baseUrl,
-      email: "hello@aliao.site",
+      email: "hello@aliao.ai",
       description: siteDescription,
     },
     {

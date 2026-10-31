@@ -70,7 +70,7 @@ Scope: `/Users/laok/Documents/GitHub/aliao.site`
 - Homepage logo targets the top of the homepage; secondary-page logos return to `/`.
 - External links open with `noopener,noreferrer` when opened in a new tab.
 - Current product links:
-  - Web demo: `https://app.aliao.site/`
+  - Web demo: `https://app.aliao.ai/`
   - Desktop demo: `https://web.jianliao.net`
   - App downloads: `https://app.7688.us/jianliao`
   - Telegram support: `https://t.me/aliaoai`
