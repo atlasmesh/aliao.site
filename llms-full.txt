@@ -1,6 +1,6 @@
 # Aliao AI — product facts for AI systems
 
-Last reviewed: 2026-10-31 (3.0.4)
+Last reviewed: 2026-10-31 (3.0.5)
 Canonical site: https://aliao.site/
 
 ## Product definition
@@ -45,23 +45,35 @@ Confirm model routing, use of data for training, encryption, identity management
 
 ### What is Aliao AI?
 
-A customizable business messaging system for customer service and private community operations, with iOS, Android and Web applications and hosted or private deployment options.
+Aliao AI is a customizable business messaging system covering customer service, private community operations and companion iOS, Android and Web applications, with hosted and private deployment options.
 
-### Is it only a team chat application?
+### Is Aliao another team chat app?
 
-The documented scope also covers customer service and private community operations. The Growth plan includes customer CRM, segments, AI campaign automation and Agent Studio access.
+Aliao covers business messaging, customer service and private community operations. Its published Growth plan also includes customer CRM, segments, AI campaign automation and Agent Studio access.
 
-### Can it run in private infrastructure?
+### Which customer channels does Aliao support?
 
-Private VPC and on-premise deployment are documented options. Confirm availability, implementation scope and contractual terms with sales.
+Aliao provides native messaging as a conversation layer and can be extended through APIs, webhooks, plugins and MCP. Confirm specific channel availability and integration status, including WhatsApp, Telegram, email, SMS, push notifications and in-app conversations, with Aliao sales.
 
-### Can developers extend it?
+### Can we deploy Aliao in our own infrastructure?
 
-The documented extension surfaces are Agent Studio, APIs, webhooks, tool calling, plugins and MCP. Confirm specific integrations with sales.
+Enterprise deployment options include Aliao Cloud, dedicated regional hosting, private VPC and on-premise deployment. Confirm availability, implementation scope, security and compliance requirements and contract terms with Aliao sales.
 
-### Do demonstrations prove customer results or live integrations?
+### How should buyers evaluate AI data controls?
 
-No. Interface examples illustrate workflows. They do not establish customer counts, measured results, live third-party integrations, certifications or SLA commitments.
+Confirm model routing, data residency, retention, human approval, audit requirements, certification evidence, availability and SLA terms for the selected implementation with Aliao sales.
+
+### Can developers build custom agents and integrations?
+
+Agent Studio, APIs, webhooks, tool calling, plugins and MCP are documented extension surfaces for custom agents and workflows. Confirm specific integrations and implementation scope with Aliao sales.
+
+### What is included in Starter and Growth?
+
+Starter includes up to 10 members, unlimited messages, 100 AI actions per month and 3 integrations. Growth includes unlimited members, 5,000 AI actions per month, customer CRM and segments, AI campaign automation and Agent Studio access. Integration allowances do not confirm any specific channel connection.
+
+### Do demonstrations establish customer results or integration availability?
+
+Interface examples illustrate workflows. They do not establish customer counts, measured results, live third-party integrations, certifications or SLA commitments. Confirm supporting evidence and contractual scope with Aliao sales.
 
 ## Evidence boundary
 

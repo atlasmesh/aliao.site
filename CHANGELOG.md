@@ -2,6 +2,22 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 3.0.5 — 2026-10-31
+
+### Localized spacing and shared FAQ answers
+
+- Removed leftover spaces from seven Chinese translation entries, including 网页端 and 服务等级协议, and corrected Chinese sentence joining in the structured offer description. Regenerated all 12 core routes through `scripts/generate-language-pages.mjs`; only Chinese HTML bytes changed. Arabic spacing and terminology checks pass without copy changes.
+- Added lightweight prose, accessibility-text, metadata and JSON-LD checks for Chinese word spacing, repeated spaces, Arabic punctuation spacing and untranslated generic agent/webhook/SLA/plan terms to the existing SEO gate. Product names and technical platform identifiers retain their intentional spelling and spacing.
+- Made the eight direct answers in `llms-full.txt` use the same `faqItems` source as the pages and FAQPage JSON-LD, with generation-drift checking. Aligned the short AI summary's model-routing and human-approval confirmation wording. Static SEO checks now verify all 48 visible/schema FAQ pairs and the eight AI discovery answers.
+- Confirmed that `/download.html` is a shared Chinese legacy page; localized download routes do not exist, and download/blog/case/comparison pages are outside the language generator. No new routes or metadata changes were introduced. Set package and lockfile versions to 3.0.5; see `docs/VALIDATION_3.0.5.md` for scope and existing legacy-copy limitations.
+
+### Verification
+
+- Generation drift, facts, headers, performance, asset audit, SEO/GEO, Pricing/CTA, CSS architecture, JavaScript syntax and whitespace checks pass. Asset audit records 73 source files, four external domains and four references; budgets are unchanged.
+- Twelve negative spacing/terminology fixtures are rejected and six valid examples pass. All 12 core pages match 3.0.4 after whitespace removal; canonical, hreflang, OG and other meta/link attributes are unchanged. No new public business claims were introduced.
+- Quality discovers 42 tests, but execution stops at preview-server startup with `listen EPERM` on `127.0.0.1:4175`. No browser pass is claimed; visual tests and `test:visual:update` were not run.
+- CSS, public-facts evidence/statuses and deployment configuration remain unchanged. An external commit advanced HEAD from `6f6f7a3` to `b92a669` with four Linux baseline updates during this task; those updates were preserved, with no additional baseline changes. No commit, push, deployment or baseline-update command was performed by this task.
+
 ## 3.0.4 — 2026-10-31
 
 ### Public claims, procurement FAQ and localization

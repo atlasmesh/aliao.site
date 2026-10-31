@@ -13,6 +13,9 @@ export const faqItems = [
   ["Do demonstrations establish customer results or integration availability?", "Interface examples illustrate workflows. They do not establish customer counts, measured results, live third-party integrations, certifications or SLA commitments. Confirm supporting evidence and contractual scope with Aliao sales."],
 ];
 
+// AI discovery answers share the same source as visible FAQ lists and JSON-LD.
+export const renderFaqMarkdown = () => faqItems.map(([question, answer]) => `### ${question}\n\n${answer}`).join("\n\n");
+
 const renderFaqList = (pageKey) => `<div class="faq-list${pageKey === "index" ? " reveal" : ""}">
 ${faqItems.map(([question, answer], index) => `          <details${index === 0 ? " open" : ""}><summary>${question}<i data-lucide="plus"></i></summary><p>${answer}</p></details>`).join("\n")}
         </div>`;
@@ -228,7 +231,10 @@ export const buildStructuredData = ({ canonicalUrl, description, lang, pageKey, 
         url: `${siteUrl}pricing.html`,
         price: "0",
         priceCurrency: "USD",
-        description: `${translate("Starter includes up to 10 members, unlimited messages, 100 AI actions per month and 3 integrations.")} ${translate("Integration allowances do not confirm specific channel availability; confirm current commercial terms with sales.")}`,
+        description: [
+          "Starter includes up to 10 members, unlimited messages, 100 AI actions per month and 3 integrations.",
+          "Integration allowances do not confirm specific channel availability; confirm current commercial terms with sales.",
+        ].map(translate).join(lang === "zh-CN" ? "" : " "),
       },
     },
   ];

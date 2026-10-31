@@ -1,0 +1,60 @@
+// Check prose, accessible text, metadata and parsed JSON-LD without changing
+// intentional spaces around Latin product names, numbers or Arabic words.
+export const decodeText = (value) => value.replace(/&(#x[\da-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi, (entity, name) => {
+  if (name[0] === "#") {
+    const code = name[1].toLowerCase() === "x" ? parseInt(name.slice(2), 16) : Number(name.slice(1));
+    return code <= 0x10ffff ? String.fromCodePoint(code) : entity;
+  }
+  return { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\u00a0" }[name.toLowerCase()];
+});
+
+export const plainText = (html) => decodeText(html.replace(/<[^>]*>/g, "")).replace(/\s+/g, " ").trim();
+
+export const localizationIssues = (html, lang) => {
+  if (lang !== "zh-CN" && lang !== "ar-AE") return [];
+  const issues = [];
+  const checkText = (raw, location) => {
+    const text = decodeText(raw).trim();
+    if (!text) return;
+    const report = (reason) => issues.push(`${location}: ${reason}: ${text}`);
+    // Horizontal spaces are significant; source indentation between lines is not.
+    if (/\S[\t\p{Zs}]{2,}\S/u.test(text)) report("repeated spaces in localized text");
+    if (lang === "zh-CN" && /\p{Script=Han}\s+(?=[\p{Script=Han}，。！？；：、）】》])|[，。！？；：、（【《]\s+(?=\p{Script=Han})/u.test(text)) {
+      report("isolated space between Chinese words or punctuation");
+    }
+    if (lang === "ar-AE" && /\p{Script=Arabic}/u.test(text) && /\s+[،؛؟.!?:](?:\s|$)|\s+[،؛؟]/u.test(text)) {
+      report("space before Arabic punctuation");
+    }
+    const genericCopy = text.replace(/\b(?:Agent Studio|AI Agent)\b/g, "");
+    // Keep schema platform identifiers and legacy search keyword inventories.
+    if (location !== "keywords" && !location.endsWith(".operatingSystem") && /\b(?:agents?|webhooks?|SLA|Starter|Growth|Web)\b/i.test(genericCopy)) {
+      report("untranslated generic terminology");
+    }
+  };
+
+  const prose = html.replace(/<!--[\s\S]*?-->|<(script|style|pre|code)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
+  for (const token of prose.match(/<[^>]+>|[^<]+/g) || []) {
+    if (!token.startsWith("<")) checkText(token, "prose");
+    else {
+      for (const match of token.matchAll(/\s(aria-label|title|placeholder|alt|content)=(?:"([^"]*)"|'([^']*)')/g)) {
+        const location = match[1] === "content" && /<meta\s[^>]*name=["']keywords["']/i.test(token) ? "keywords" : match[1];
+        checkText(match[2] ?? match[3], location);
+      }
+    }
+  }
+
+  const walk = (value, location) => {
+    if (typeof value === "string") checkText(value, location);
+    else if (value && typeof value === "object") {
+      for (const [key, child] of Object.entries(value)) walk(child, `${location}.${key}`);
+    }
+  };
+  for (const script of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      walk(JSON.parse(script[1]), "JSON-LD");
+    } catch (error) {
+      issues.push(`invalid JSON-LD: ${error.message}`);
+    }
+  }
+  return issues;
+};

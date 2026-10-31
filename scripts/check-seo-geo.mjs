@@ -3,6 +3,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { faqItems, renderFaqMarkdown } from "./lib/core-components.mjs";
+import { localizationIssues, plainText } from "./lib/localization-checks.mjs";
 
 const projectDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const localeRoutes = [
@@ -30,6 +32,7 @@ const pages = localeRoutes.flatMap((locale) => pageFamilies.map((page) => ({
 
 const requiredTypes = new Set(["Organization", "WebSite", "WebPage", "SoftwareApplication"]);
 const failures = [];
+const faqByLanguage = new Map();
 const stuckBreakPattern = /[^\s>]<br\b[^>]*>[^\s<]/i;
 const excludedHtmlDirectories = new Set(["coverage", "dist", "node_modules", "playwright-report", "test-results"]);
 
@@ -66,6 +69,7 @@ const metaContent = (html, attribute, value) => html.match(new RegExp(`<meta\\s+
 
 for (const page of pages) {
   const html = fs.readFileSync(path.join(projectDir, page.file), "utf8");
+  failures.push(...localizationIssues(html, page.lang).map((issue) => `${page.file}: ${issue}`));
   const title = html.match(/<title>([^<]*)<\/title>/i)?.[1];
   const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]*)"/i)?.[1];
   const description = metaContent(html, "name", "description");
@@ -124,7 +128,18 @@ for (const page of pages) {
   if (website?.url !== localeHome) failures.push(`${page.file}: WebSite locale URL mismatch`);
   if (webPage?.url !== page.canonical) failures.push(`${page.file}: WebPage canonical mismatch`);
   if (webPage?.inLanguage !== page.lang) failures.push(`${page.file}: WebPage language mismatch`);
-  if (page.faq && (!Array.isArray(faq?.mainEntity) || faq.mainEntity.length < 6)) failures.push(`${page.file}: incomplete FAQ schema`);
+  if (page.faq) {
+    const faqList = html.match(/<div class="faq-list[^"\n]*">([\s\S]*?)<\/div>/)?.[1] || "";
+    const visiblePairs = [...faqList.matchAll(/<details\b[^>]*>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/g)]
+      .map(([, question, answer]) => [plainText(question), plainText(answer)]);
+    const schemaPairs = (Array.isArray(faq?.mainEntity) ? faq.mainEntity : []).map((item) => [item.name, item.acceptedAnswer?.text]);
+    if (visiblePairs.length !== 8 || schemaPairs.length !== 8) failures.push(`${page.file}: expected 8 visible and structured FAQ answers`);
+    if (JSON.stringify(visiblePairs) !== JSON.stringify(schemaPairs)) failures.push(`${page.file}: visible FAQ and JSON-LD differ`);
+    if (faq?.inLanguage !== page.lang) failures.push(`${page.file}: FAQ language mismatch`);
+    const expected = page.lang === "en" ? faqItems : faqByLanguage.get(page.lang);
+    if (expected && JSON.stringify(visiblePairs) !== JSON.stringify(expected)) failures.push(`${page.file}: FAQ differs from shared source or locale homepage`);
+    faqByLanguage.set(page.lang, visiblePairs);
+  }
   if (page.breadcrumb && (!Array.isArray(breadcrumb?.itemListElement) || breadcrumb.itemListElement.length !== 2)) failures.push(`${page.file}: incomplete BreadcrumbList schema`);
   if (page.phrase && !html.includes(page.phrase)) failures.push(`${page.file}: missing static localized answer content`);
   if (page.staticLocale && html.includes('id="i18n-boot"')) failures.push(`${page.file}: still depends on localization boot script`);
@@ -171,9 +186,15 @@ for (const file of ["llms.txt", "llms-full.txt"]) {
   else if (!fs.readFileSync(fullPath, "utf8").includes("https://aliao.site/")) failures.push(`${file}: missing canonical site URL`);
 }
 
+if (fs.existsSync(path.join(projectDir, "llms-full.txt"))) {
+  const discovery = fs.readFileSync(path.join(projectDir, "llms-full.txt"), "utf8");
+  const discoveryAnswers = discovery.match(/## Direct answers\n\n([\s\S]*?)\n## Evidence boundary/)?.[1]?.trim();
+  if (discoveryAnswers !== renderFaqMarkdown()) failures.push("llms-full.txt: direct answers differ from the 8 shared FAQ items");
+}
+
 if (failures.length) {
   failures.forEach((failure) => console.error(`ERROR: ${failure}`));
   process.exit(1);
 }
 
-console.log("SEO + GEO structured data and static localization checks passed.");
+console.log("SEO + GEO, localized spacing/terminology, 48 FAQ pairs and AI discovery checks passed.");

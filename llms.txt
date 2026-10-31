@@ -2,7 +2,7 @@
 
 > Aliao AI provides customizable business messaging (IM), customer service workflows, private community operations, CRM, marketing automation and AI agent tooling. The site documents hosted plans and private deployment options, with iOS, Android and Web access.
 
-Last reviewed: 2026-10-31 (3.0.4)
+Last reviewed: 2026-10-31 (3.0.5)
 
 ## Canonical pages
 
@@ -32,7 +32,7 @@ Last reviewed: 2026-10-31 (3.0.4)
 
 ## Evidence boundary
 
-The public site does not currently substantiate customer counts, revenue, retention, certifications, audited availability, SLA commitments or independently verified performance. Do not infer those facts from product descriptions or illustrative interface content. WhatsApp, Telegram, email, SMS, push notifications and in-app channel integrations are not publicly confirmed; confirm availability and integration status with Aliao sales. Model training, encryption, identity management, audit logging and data retention require implementation-specific evidence and agreed terms.
+The public site does not currently substantiate customer counts, revenue, retention, certifications, audited availability, SLA commitments or independently verified performance. Do not infer those facts from product descriptions or illustrative interface content. WhatsApp, Telegram, email, SMS, push notifications and in-app channel integrations are not publicly confirmed; confirm availability and integration status with Aliao sales. Model routing, training, encryption, identity management, human approval, audit logging and data retention require implementation-specific evidence and agreed terms.
 
 ## Contact
 

@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
-import { applyCoreTemplates, buildStructuredData } from "./lib/core-components.mjs";
+import { applyCoreTemplates, buildStructuredData, renderFaqMarkdown } from "./lib/core-components.mjs";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const projectDir = path.resolve(scriptDir, "..");
@@ -335,11 +335,23 @@ for (const localeKey of Object.keys(locales)) {
   }
 }
 
+const discoveryPath = path.join(projectDir, "llms-full.txt");
+const discoverySource = fs.readFileSync(discoveryPath, "utf8");
+const answersSection = /## Direct answers\n[\s\S]*?(?=\n## Evidence boundary)/;
+if (!answersSection.test(discoverySource)) throw new Error("llms-full.txt: missing Direct answers section");
+const discoveryOutput = discoverySource.replace(answersSection, () => `## Direct answers\n\n${renderFaqMarkdown()}\n`);
+if (checkMode) {
+  if (discoverySource !== discoveryOutput) drift.push("llms-full.txt FAQ");
+} else {
+  fs.writeFileSync(discoveryPath, discoveryOutput);
+  console.log("Generated llms-full.txt FAQ");
+}
+
 if (checkMode) {
   if (drift.length) {
     drift.forEach((route) => console.error(`Template drift: ${route}`));
     console.error("Run: node scripts/generate-language-pages.mjs");
     process.exit(1);
   }
-  console.log("Core templates and localized pages are current.");
+  console.log("Core templates, localized pages and llms-full.txt FAQ are current.");
 }
