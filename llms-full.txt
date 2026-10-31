@@ -1,6 +1,6 @@
 # Aliao AI — product facts for AI systems
 
-Last reviewed: 2026-10-31 (3.0.6)
+Last reviewed: 2026-10-31 (3.0.7)
 Canonical site: https://aliao.site/
 
 ## Product definition
@@ -25,7 +25,7 @@ Agent Studio, APIs, webhooks, tool calling, plugins and MCP are documented exten
 
 ### Channels
 
-Native messaging provides the conversation layer. WhatsApp, Telegram, email, SMS, push notifications and in-app channel integrations are not publicly confirmed. Confirm each channel's availability and integration status with Aliao sales.
+Native messaging provides the conversation layer. Integrations for WhatsApp, Telegram, email, SMS, push notifications and in-app conversations are not publicly confirmed. Confirm each channel's availability and integration status with Aliao sales.
 
 ## Plans and commercial terms
 
@@ -88,6 +88,11 @@ The public site does not currently substantiate customer names or counts, revenu
 - Apps: https://aliao.site/download.html
 - Simplified Chinese: https://aliao.site/zh/
 - Arabic for UAE audiences: https://aliao.site/ar/
+
+## Localized core pages
+
+- 简体中文: [功能](https://aliao.site/zh/features.html), [价格](https://aliao.site/zh/pricing.html), [常见问题](https://aliao.site/zh/faq.html).
+- العربية: [الميزات](https://aliao.site/ar/features.html), [الأسعار](https://aliao.site/ar/pricing.html), [الأسئلة الشائعة](https://aliao.site/ar/faq.html).
 
 ## Contact
 

@@ -2,6 +2,21 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 3.0.7 — 2026-10-31
+
+### SEO metadata and AI discovery consistency
+
+- Unified each core page's search, Open Graph and Twitter title/description through the language generator. Shortened the English Features title and Home/FAQ descriptions; all 12 localized routes now fit the 60/160 character budgets while retaining procurement confirmation wording.
+- Expanded the SEO/GEO gate to reject missing, empty or duplicate metadata, inconsistent social copy, invalid card/image fields, wrong locale/direction, canonical/hreflang targets and locale alternates. Schema checks cover reviewed fields, identity/reference URLs, breadcrumbs, visible Starter offers and sales confirmation boundaries.
+- Checked both AI discovery summaries against the public-facts registry independently of the shared FAQ block. Clarified Growth scope and sales confirmation in the short summary, added all localized core-page links, and guarded plan allowances, pending channel boundaries and known unsupported claims across the core pages and discovery files.
+- Set package/lockfile and discovery review versions to 3.0.7. Added static mutation tests and `docs/VALIDATION_3.0.7.md`; the 13 facts and six pending evidence statuses are unchanged.
+
+### Verification
+
+- SEO/GEO, public facts, generation drift, four JavaScript syntax checks and whitespace checks pass. Six static test groups cover valid metadata and invalid metadata, schema, facts and claim mutations, including numeric allowance drift with thousands separators.
+- All 48 visible/schema FAQ pairs match; the eight full-discovery answers still match their shared source. All 12 body blocks excluding JSON-LD and every FAQPage node are unchanged from `99d12cc`; CSS and layout are unchanged.
+- Playwright was skipped as authorized due to the known sandbox preview-port `EPERM` limitation. No browser or production result is claimed, and no commit, push or deployment was performed.
+
 ## 3.0.6 — 2026-10-31
 
 ### Localized terminology and public wording

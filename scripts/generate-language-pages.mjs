@@ -22,10 +22,7 @@ const locales = {
     hreflang: "en",
     ogLocale: "en_US",
     title: "Aliao AI — Custom IM & Customer Service Systems",
-    description: "Aliao AI provides customizable business messaging (IM), customer service and private community operations, with hosted plans, iOS/Android/Web apps and private deployment.",
-    ogTitle: "Aliao AI — Custom IM & Customer Service Systems",
-    ogDescription: "Customizable business IM, customer service and private community operations, available through hosted plans or private deployment.",
-    twitterDescription: "Business IM, customer service, private communities and apps, with hosted and private deployment options.",
+    description: "Customizable business messaging, customer service and private communities, with iOS, Android and Web apps, hosted plans and private deployment.",
     imageAlt: "Aliao AI business messaging and customer operations platform",
   },
   zh: {
@@ -37,9 +34,6 @@ const locales = {
     ogLocale: "zh_CN",
     title: "Aliao AI｜可定制的企业 IM、客服与私有化部署",
     description: "Aliao AI 提供可定制的企业即时通讯（IM）、客服会话与私域社群运营，支持托管方案、iOS、Android 与网页端应用及私有化部署。",
-    ogTitle: "Aliao AI｜可定制的企业 IM 与客服系统",
-    ogDescription: "企业 IM、客服会话与私域社群运营，可选择托管方案或私有化部署。",
-    twitterDescription: "企业 IM、客服、私域运营与配套应用，支持托管和私有化部署。",
     imageAlt: "Aliao AI 企业即时通讯与客户运营平台",
   },
   ar: {
@@ -51,9 +45,6 @@ const locales = {
     ogLocale: "ar_AE",
     title: "Aliao AI — نظام مراسلة أعمال وخدمة عملاء قابل للتخصيص",
     description: "توفر Aliao AI مراسلة أعمال قابلة للتخصيص وخدمة عملاء وتشغيل مجتمعات خاصة، مع خطط مستضافة وتطبيقات الويب وiOS وAndroid وخيارات نشر خاص.",
-    ogTitle: "Aliao AI — مراسلة أعمال وخدمة عملاء قابلة للتخصيص",
-    ogDescription: "مراسلة أعمال وخدمة عملاء وتشغيل مجتمعات خاصة، عبر خطط مستضافة أو نشر خاص.",
-    twitterDescription: "مراسلة أعمال وخدمة عملاء ومجتمعات خاصة وتطبيقات، مع استضافة أو نشر خاص.",
     imageAlt: "منصة Aliao AI لمراسلة الأعمال وعمليات العملاء",
   },
 };
@@ -67,9 +58,6 @@ const pages = {
       return {
         title: base.title,
         description: base.description,
-        ogTitle: base.ogTitle,
-        ogDescription: base.ogDescription,
-        twitterDescription: base.twitterDescription,
         imageAlt: base.imageAlt,
         schemaPath: "",
       };
@@ -80,19 +68,12 @@ const pages = {
     relPath: "/features.html",
     localeMeta(locale) {
       return {
-        title: locale === "zh" ? "企业 IM、客服与私域运营功能｜Aliao AI" : locale === "ar" ? "ميزات مراسلة الأعمال وخدمة العملاء | Aliao AI" : "Business IM, Customer Service & Community Features | Aliao AI",
+        title: locale === "zh" ? "企业 IM、客服与私域运营功能｜Aliao AI" : locale === "ar" ? "ميزات مراسلة الأعمال وخدمة العملاء | Aliao AI" : "IM, Customer Service & Community Features | Aliao AI",
         description: locale === "zh"
           ? "了解 Aliao AI 的企业即时通讯、客服与私域运营、成长版客户管理和营销自动化，以及扩展接口与部署选项。"
           : locale === "ar"
             ? "راجع مراسلة الأعمال وخدمة العملاء والمجتمعات الخاصة وإدارة علاقات العملاء وأتمتة الحملات ضمن باقة النمو، وواجهات التوسعة وخيارات النشر في Aliao AI."
             : "Review Aliao AI business messaging, customer service, private communities, Growth plan CRM and campaign automation, extension surfaces and deployment options.",
-        ogTitle: locale === "zh" ? "Aliao AI｜企业 IM 与客户运营功能" : locale === "ar" ? "Aliao AI — مراسلة الأعمال وعمليات العملاء" : "Aliao AI — Business IM & Customer Operations",
-        ogDescription: locale === "zh"
-          ? "查看企业即时通讯、客服、私域社群、客户管理、营销自动化、扩展接口与部署选项。"
-          : locale === "ar"
-            ? "استعرض المراسلة وخدمة العملاء والمجتمعات الخاصة وإدارة علاقات العملاء والأتمتة وواجهات التوسعة وخيارات النشر."
-            : "Explore messaging, customer service, private communities, CRM, automation, APIs and deployment capabilities.",
-        twitterDescription: locale === "zh" ? "企业 IM、客服、私域运营、API 与部署能力概览。" : locale === "ar" ? "نظرة على المراسلة وخدمة العملاء والمجتمعات وواجهات API والنشر." : "Business IM, customer operations, APIs, apps and deployment capabilities.",
         imageAlt: locale === "zh" ? "Aliao AI 企业 IM 与客户运营功能" : locale === "ar" ? "ميزات مراسلة الأعمال وعمليات العملاء في Aliao AI" : "Aliao AI business IM and customer operations features",
         schemaPath: "features",
       };
@@ -108,14 +89,7 @@ const pages = {
           ? "了解 Aliao AI 的产品范围、套餐额度、渠道集成、部署选项，以及采购前需确认的数据控制、认证与服务条款。"
           : locale === "ar"
             ? "إجابات عن نطاق Aliao AI وحصص الباقات وتكامل القنوات وخيارات النشر وضوابط البيانات والشهادات وشروط الخدمة المطلوب تأكيدها قبل الشراء."
-            : "Answers about Aliao AI product scope, plan allowances, channel integrations, deployment and the data controls, certifications and service terms to confirm before purchase.",
-        ogTitle: locale === "zh" ? "Aliao AI｜企业即时通讯、套餐与部署问答" : locale === "ar" ? "Aliao AI — أسئلة المراسلة والباقات والنشر" : "Aliao AI — Business IM, Plans & Deployment FAQ",
-        ogDescription: locale === "zh"
-          ? "关于产品、套餐、集成与部署的解答，以及演示内容与采购承诺的区别。"
-          : locale === "ar"
-            ? "إجابات عن المنتج والباقات والتكامل والنشر، والفرق بين العروض التوضيحية والالتزامات التعاقدية."
-            : "Answers about products, plans, integrations, deployment and the distinction between demonstrations and contractual commitments.",
-        twitterDescription: locale === "zh" ? "了解产品范围、套餐、部署与采购确认事项。" : locale === "ar" ? "إجابات عن نطاق المنتج والباقات والنشر وما ينبغي تأكيده قبل الشراء." : "Review product scope, plans, deployment and procurement confirmation requirements.",
+            : "Aliao AI product, plan and deployment answers; confirm channel integrations, data controls, certification evidence and service terms with sales.",
         imageAlt: locale === "zh" ? "Aliao AI 企业即时通讯、套餐与部署常见问题" : locale === "ar" ? "أسئلة Aliao AI عن مراسلة الأعمال والباقات والنشر" : "Aliao AI business IM, plans and deployment FAQ",
         schemaPath: "faq",
       };
@@ -132,13 +106,6 @@ const pages = {
           : locale === "ar"
             ? "قارن باقات البداية والنمو والمؤسسات المخصصة من Aliao AI لمراسلة الأعمال وأدوات الذكاء الاصطناعي وإدارة علاقات العملاء والنشر الخاص."
             : "Compare Aliao AI Starter, Growth and custom Enterprise options for business messaging, AI tools, customer CRM and private deployment.",
-        ogTitle: locale === "zh" ? "Aliao AI｜企业 IM 价格与部署方案" : locale === "ar" ? "Aliao AI — الأسعار وخيارات النشر" : "Aliao AI — IM Pricing & Deployment Options",
-        ogDescription: locale === "zh"
-          ? "已公开的入门版与成长版价格，以及定制企业版和私有化部署选项。"
-          : locale === "ar"
-            ? "الأسعار المنشورة لباقتي البداية والنمو، وخيارات باقة المؤسسات المخصصة والنشر الخاص."
-            : "Published Starter and Growth pricing, plus custom Enterprise and private deployment options.",
-        twitterDescription: locale === "zh" ? "查看入门版、成长版、定制企业版与私有化部署。" : locale === "ar" ? "راجع باقات البداية والنمو والمؤسسات المخصصة وخيارات النشر الخاص." : "Review Starter, Growth, custom Enterprise and private deployment options.",
         imageAlt: locale === "zh" ? "Aliao AI 企业 IM 价格与部署方案" : locale === "ar" ? "أسعار Aliao AI وخيارات النشر" : "Aliao AI business IM pricing and deployment options",
         schemaPath: "pricing",
       };
@@ -243,11 +210,11 @@ const applyPageMetadata = (html, model) => {
   const openGraphBlock = openGraphLocales.map((value, index) => `  <meta property="og:locale${index ? ":alternate" : ""}" content="${value}">`);
   const metaValues = [
     ['name="description"', metadata.description],
-    ['property="og:title"', metadata.ogTitle],
-    ['property="og:description"', metadata.ogDescription],
+    ['property="og:title"', metadata.title],
+    ['property="og:description"', metadata.description],
     ['property="og:image:alt"', metadata.imageAlt],
-    ['name="twitter:title"', metadata.ogTitle],
-    ['name="twitter:description"', metadata.twitterDescription],
+    ['name="twitter:title"', metadata.title],
+    ['name="twitter:description"', metadata.description],
     ['name="twitter:image:alt"', metadata.imageAlt],
   ];
 

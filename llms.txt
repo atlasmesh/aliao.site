@@ -1,8 +1,8 @@
 # Aliao AI
 
-> Aliao AI provides customizable business messaging (IM), customer service workflows, private community operations, CRM, marketing automation and AI agent tooling. The site documents hosted plans and private deployment options, with iOS, Android and Web access.
+> Aliao AI is a customizable business messaging system covering customer service, private community operations and companion iOS, Android and Web applications, with hosted and private deployment options. The Growth plan includes CRM, marketing automation and Agent Studio access.
 
-Last reviewed: 2026-10-31 (3.0.6)
+Last reviewed: 2026-10-31 (3.0.7)
 
 ## Canonical pages
 
@@ -21,7 +21,7 @@ Last reviewed: 2026-10-31 (3.0.6)
 - Extension surfaces: Agent Studio, plugins, MCP, tool calling, APIs and webhooks. Confirm specific integrations and implementation scope with sales.
 - Channel scope: native messaging provides the conversation layer, with extensions through APIs, webhooks, plugins and MCP. Confirm specific channel availability and integration status with Aliao sales.
 - Applications: iOS, Android and Web access are listed on the download page.
-- Deployment: Aliao Cloud, dedicated regional hosting, private VPC and on-premise options are described for enterprise evaluation.
+- Deployment: Aliao Cloud, dedicated regional hosting, private VPC and on-premise deployment options are described for enterprise evaluation. Confirm availability, implementation scope, security requirements and contract terms with Aliao sales.
 
 ## Commercial scope documented on the site
 
@@ -32,7 +32,12 @@ Last reviewed: 2026-10-31 (3.0.6)
 
 ## Evidence boundary
 
-The public site does not currently substantiate customer counts, revenue, retention, certifications, audited availability, SLA commitments or independently verified performance. Do not infer those facts from product descriptions or illustrative interface content. WhatsApp, Telegram, email, SMS, push notifications and in-app channel integrations are not publicly confirmed; confirm availability and integration status with Aliao sales. Model routing, training, encryption, identity management, human approval, audit logging and data retention require implementation-specific evidence and agreed terms.
+The public site does not currently substantiate customer counts, revenue, retention, certifications, audited availability, SLA commitments or independently verified performance. Do not infer those facts from product descriptions or illustrative interface content. Integrations for WhatsApp, Telegram, email, SMS, push notifications and in-app conversations are not publicly confirmed; confirm availability and integration status with Aliao sales. Model routing, training, encryption, identity management, human approval, audit logging and data retention require implementation-specific evidence and agreed terms; confirm them with Aliao sales.
+
+## Localized core pages
+
+- 简体中文: [功能](https://aliao.site/zh/features.html), [价格](https://aliao.site/zh/pricing.html), [常见问题](https://aliao.site/zh/faq.html).
+- العربية: [الميزات](https://aliao.site/ar/features.html), [الأسعار](https://aliao.site/ar/pricing.html), [الأسئلة الشائعة](https://aliao.site/ar/faq.html).
 
 ## Contact
 

@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { faqItems, renderFaqMarkdown } from "./lib/core-components.mjs";
+import { attributes, readHead, metadataIssues, schemaIssues, salesConfirmation, publicClaimIssues, factSummaryIssues } from "./lib/seo-geo-checks.mjs";
 import { localizationIssues, plainText } from "./lib/localization-checks.mjs";
 
 const projectDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -32,6 +33,8 @@ const pages = localeRoutes.flatMap((locale) => pageFamilies.map((page) => ({
 
 const requiredTypes = new Set(["Organization", "WebSite", "WebPage", "SoftwareApplication"]);
 const failures = [];
+const facts = JSON.parse(fs.readFileSync(path.join(projectDir, "data/public-facts.json"), "utf8"));
+const version = JSON.parse(fs.readFileSync(path.join(projectDir, "package.json"), "utf8")).version;
 const faqByLanguage = new Map();
 const stuckBreakPattern = /[^\s>]<br\b[^>]*>[^\s<]/i;
 const excludedHtmlDirectories = new Set(["coverage", "dist", "node_modules", "playwright-report", "test-results"]);
@@ -61,36 +64,23 @@ for (const fullPath of collectHtmlFiles(projectDir)) {
   });
 }
 
-const canonicalFor = (locale, route) => route === "/"
-  ? `https://aliao.site${locale.prefix}/`
-  : `https://aliao.site${locale.prefix}${route}`;
-
-const metaContent = (html, attribute, value) => html.match(new RegExp(`<meta\\s+${attribute}="${value}"\\s+content="([^"]*)"`, "i"))?.[1];
+const visibleFaq = (html) => {
+  const list = html.match(/<div class="faq-list[^"\n]*">([\s\S]*?)<\/div>/)?.[1] || "";
+  return [...list.matchAll(/<details\b[^>]*>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/g)]
+    .map(([, question, answer]) => [plainText(question), plainText(answer)]);
+};
+const publicText = (html) => plainText(html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, " "));
 
 for (const page of pages) {
   const html = fs.readFileSync(path.join(projectDir, page.file), "utf8");
   failures.push(...localizationIssues(html, page.lang).map((issue) => `${page.file}: ${issue}`));
-  const title = html.match(/<title>([^<]*)<\/title>/i)?.[1];
-  const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]*)"/i)?.[1];
-  const description = metaContent(html, "name", "description");
-  const ogUrl = metaContent(html, "property", "og:url");
-  const ogLocale = metaContent(html, "property", "og:locale");
-  const ogLocaleAlternates = [...html.matchAll(/<meta\s+property="og:locale:alternate"\s+content="([^"]*)"/gi)].map((match) => match[1]);
-  const expectedOgAlternates = localeRoutes.filter((locale) => locale.ogLocale !== page.ogLocale).map((locale) => locale.ogLocale);
-  const hreflangLinks = new Map([...html.matchAll(/<link\s+rel="alternate"\s+hreflang="([^"]*)"\s+href="([^"]*)"/gi)].map((match) => [match[1], match[2]]));
-  if (canonical !== page.canonical) failures.push(`${page.file}: canonical URL mismatch`);
-  if (ogUrl !== page.canonical) failures.push(`${page.file}: Open Graph URL mismatch`);
-  if (ogLocale !== page.ogLocale) failures.push(`${page.file}: Open Graph locale mismatch`);
-  if (ogLocaleAlternates.length !== expectedOgAlternates.length || expectedOgAlternates.some((value) => !ogLocaleAlternates.includes(value))) {
-    failures.push(`${page.file}: Open Graph locale alternates mismatch`);
-  }
-  if (!metaContent(html, "property", "og:image:alt")) failures.push(`${page.file}: missing Open Graph image alt`);
-  if (!metaContent(html, "name", "twitter:image:alt")) failures.push(`${page.file}: missing Twitter image alt`);
-  localeRoutes.forEach((locale) => {
-    if (hreflangLinks.get(locale.hreflang) !== canonicalFor(locale, page.route)) failures.push(`${page.file}: ${locale.hreflang} hreflang mismatch`);
-  });
-  if (hreflangLinks.get("x-default") !== canonicalFor(localeRoutes[0], page.route)) failures.push(`${page.file}: x-default hreflang mismatch`);
-
+  const head = readHead(html);
+  const title = head.titles[0];
+  const description = head.meta("description")[0];
+  failures.push(...metadataIssues(html, page, localeRoutes, (pathname) => fs.existsSync(path.join(projectDir, pathname))).map((issue) => `${page.file}: ${issue}`));
+  failures.push(...publicClaimIssues(publicText(html) + " " + JSON.stringify([...html.matchAll(/<meta\b[^>]*>/gi)].map(([tag]) => attributes(tag).content))).map((issue) => `${page.file}: ${issue}`));
+  const jsonBlocks = [...html.matchAll(/<script\b[^>]*>/gi)].filter(([tag]) => attributes(tag).type === "application/ld+json");
+  if (jsonBlocks.length !== 1) failures.push(`${page.file}: expected exactly one JSON-LD block`);
   const block = html.match(/<script type="application\/ld\+json" id="structured-data">([\s\S]*?)<\/script>/);
   if (!block) {
     failures.push(`${page.file}: missing structured-data JSON-LD block`);
@@ -104,6 +94,14 @@ for (const page of pages) {
     failures.push(`${page.file}: invalid JSON-LD (${error.message})`);
     continue;
   }
+
+  const localeRoot = page.lang === "en" ? "" : page.lang === "zh-CN" ? "zh/" : "ar/";
+  const homeHtml = fs.readFileSync(path.join(projectDir, `${localeRoot}index.html`), "utf8");
+  const pricingHtml = fs.readFileSync(path.join(projectDir, `${localeRoot}pricing.html`), "utf8");
+  failures.push(...schemaIssues(data, page, {
+    homeDescription: readHead(homeHtml).meta("description")[0], pricingHtml, faqPairs: visibleFaq(homeHtml),
+  }).map((issue) => `${page.file}: ${issue}`));
+  failures.push(...publicClaimIssues(JSON.stringify(data)).map((issue) => `${page.file}: JSON-LD ${issue}`));
 
   const graph = Array.isArray(data["@graph"]) ? data["@graph"] : [];
   const types = new Set(graph.map((item) => item["@type"]));
@@ -129,9 +127,7 @@ for (const page of pages) {
   if (webPage?.url !== page.canonical) failures.push(`${page.file}: WebPage canonical mismatch`);
   if (webPage?.inLanguage !== page.lang) failures.push(`${page.file}: WebPage language mismatch`);
   if (page.faq) {
-    const faqList = html.match(/<div class="faq-list[^"\n]*">([\s\S]*?)<\/div>/)?.[1] || "";
-    const visiblePairs = [...faqList.matchAll(/<details\b[^>]*>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/g)]
-      .map(([, question, answer]) => [plainText(question), plainText(answer)]);
+    const visiblePairs = visibleFaq(html);
     const schemaItems = Array.isArray(faq?.mainEntity) ? faq.mainEntity : [];
     const schemaPairs = schemaItems.map((item) => [item?.name, item?.acceptedAnswer?.text]);
     if (visiblePairs.length !== 8 || schemaPairs.length !== 8) failures.push(`${page.file}: expected 8 visible and structured FAQ answers`);
@@ -143,6 +139,12 @@ for (const page of pages) {
     if (faq?.inLanguage !== page.lang) failures.push(`${page.file}: FAQ language mismatch`);
     const expected = page.lang === "en" ? faqItems : faqByLanguage.get(page.lang);
     if (expected && JSON.stringify(visiblePairs) !== JSON.stringify(expected)) failures.push(`${page.file}: FAQ differs from shared source or locale homepage`);
+    for (const index of [2, 3, 4, 5, 7]) {
+      if (!salesConfirmation(visiblePairs[index]?.[1] || "", page.lang)) failures.push(`${page.file}: FAQ #${index + 1} missing sales confirmation`);
+    }
+    const expectedNumbers = ["pricing-starter-package", "pricing-growth-package"].flatMap((id) => facts.find((fact) => fact.id === id)?.claim.match(/\d[\d,]*/g) || []);
+    const actualNumbers = visiblePairs[6]?.[1]?.match(/\d[\d,]*/g) || [];
+    if (JSON.stringify(actualNumbers) !== JSON.stringify(expectedNumbers)) failures.push(`${page.file}: FAQ plan allowances differ from facts registry`);
     faqByLanguage.set(page.lang, visiblePairs);
   }
   if (page.breadcrumb && (!Array.isArray(breadcrumb?.itemListElement) || breadcrumb.itemListElement.length !== 2)) failures.push(`${page.file}: incomplete BreadcrumbList schema`);
@@ -176,19 +178,32 @@ for (const locale of localeRoutes) {
   if (homepagePlans.length !== 3 || JSON.stringify(homepagePlans) !== JSON.stringify(pricingPlans)) {
     failures.push(`${homepageFile}: homepage plan names do not match ${pricingFile}`);
   }
+  const planCards = [...pricingBlock.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)];
+  ["pricing-starter-package", "pricing-growth-package"].forEach((id, index) => {
+    const allowances = plainText(planCards[index]?.[1]?.match(/<ul class="pricing-features">([\s\S]*?)<\/ul>/)?.[1] || "");
+    const expected = facts.find((fact) => fact.id === id)?.claim.match(/\d[\d,]*/g) || [];
+    if (JSON.stringify(allowances.match(/\d[\d,]*/g) || []) !== JSON.stringify(expected)) failures.push(`${pricingFile}: ${id} visible allowances differ from registry`);
+  });
+  const pricingBoundary = [...pricingBlock.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(([, text]) => plainText(text))
+    .find((text) => /certification|认证|الشهادات/u.test(text));
+  if (!salesConfirmation(pricingBoundary || "", locale.lang)) failures.push(`${pricingFile}: missing certification/service sales confirmation`);
 }
 
-const forbiddenHomepageClaims = /99\.99%|24\/7 dedicated support|SOC 2|ISO\s*27001|GDPR\s*READY|HIPAA\s*READY|Acme Inc\.|NORTHSTAR|HELIO|Formless|PARALLEL|continuum/i;
-for (const locale of localeRoutes) {
-  const homepageFile = locale.root ? `${locale.root}/index.html` : "index.html";
-  const homepageHtml = fs.readFileSync(path.join(projectDir, homepageFile), "utf8");
-  if (forbiddenHomepageClaims.test(homepageHtml)) failures.push(`${homepageFile}: contains an unsupported customer, certification or SLA claim`);
-}
-
+failures.push(...factSummaryIssues(faqItems.map(([, answer]) => answer).join("\n"), facts).map((issue) => `shared FAQ: ${issue}`));
 for (const file of ["llms.txt", "llms-full.txt"]) {
   const fullPath = path.join(projectDir, file);
-  if (!fs.existsSync(fullPath)) failures.push(`${file}: missing`);
-  else if (!fs.readFileSync(fullPath, "utf8").includes("https://aliao.site/")) failures.push(`${file}: missing canonical site URL`);
+  if (!fs.existsSync(fullPath)) { failures.push(`${file}: missing`); continue; }
+  const discovery = fs.readFileSync(fullPath, "utf8");
+  // Check the prose summary separately: repeated FAQ answers must not mask drift.
+  const summary = discovery.replace(/## Direct answers\n[\s\S]*?\n## Evidence boundary/, "## Evidence boundary");
+  failures.push(...factSummaryIssues(summary, facts).map((issue) => `${file}: ${issue}`));
+  failures.push(...publicClaimIssues(discovery).map((issue) => `${file}: ${issue}`));
+  if (!new RegExp(`Last reviewed: \\d{4}-\\d{2}-\\d{2} \\(${version.replaceAll(".", "\\.")}\\)`).test(discovery)) failures.push(`${file}: review version mismatch`);
+  const urls = [...discovery.matchAll(/https:\/\/aliao\.site\/[^\s)]*/g)].map(([url]) => url);
+  for (const page of pages) {
+    if (!urls.includes(page.canonical)) failures.push(`${file}: missing core canonical source ${page.canonical}`);
+  }
+  if (!/does not (?:currently )?substantiate/.test(discovery) || !/certifications/.test(discovery) || !/SLA commitments|service-level commitments/.test(discovery)) failures.push(`${file}: missing evidence boundary`);
 }
 
 if (fs.existsSync(path.join(projectDir, "llms-full.txt"))) {
@@ -202,4 +217,4 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log("SEO + GEO, localized spacing/terminology, 48 FAQ pairs and AI discovery checks passed.");
+console.log("SEO + GEO passed: 12 metadata sets, schema identities/offers, 48 FAQ pairs, registry summaries and evidence boundaries.");
