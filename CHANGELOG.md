@@ -2,6 +2,21 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 3.0.3 — 2026-10-31
+
+### Terminology, confirmation wording and FAQ consistency
+
+- Standardized generic agent references as 智能体 on Chinese home/Features/FAQ pages, preserving product and navigation names such as Agent Studio and AI Agent. Corrected the remaining generic English Agent in Arabic Features copy.
+- Moved the Features agent-capability block into the shared generator template and replaced universal system support with sales confirmation. Pricing no longer asserts popularity, unlimited Enterprise AI or a dedicated success team; Enterprise scope, channel integrations, certification evidence, availability, SLA and support terms require sales confirmation. Published Starter/Growth allowances and the public-facts registry are unchanged.
+- Updated deployment, data-control and integration answers only in shared `faqItems` and `js/i18n.js`; regenerated all 12 core pages. Added six quality cases comparing the displayed FAQ questions and answers with FAQPage JSON-LD verbatim.
+- Corrected the 3.0.2 browser record using the user-provided outside-sandbox results. Set package and lockfile versions to 3.0.3 and recorded this iteration in `docs/VALIDATION_3.0.3.md`.
+
+### Verification
+
+- Generation drift, facts, headers, performance, asset audit, SEO/GEO, CTA, Pricing, CSS architecture, changed-JavaScript syntax and whitespace checks pass. Static parsing confirms 36 FAQ pairs match schema exactly; metadata, language/direction and non-FAQ JSON-LD are unchanged across 12 routes.
+- Quality discovers 42 tests, including six new FAQ cases. Both quality and visual suites stop at preview-server startup with `listen EPERM` on `127.0.0.1:4175`; no 3.0.3 browser result is claimed.
+- CSS, registry evidence/statuses, deployment configuration and visual baselines are unchanged. No commit, push, deployment, production preflight parameter or visual-baseline update was performed.
+
 ## 3.0.2 — 2026-10-31
 
 ### Localized demonstrations and public wording
@@ -13,8 +28,8 @@ All material Aliao AI website upgrades are recorded here.
 ### Verification
 
 - Generation, facts, headers, performance, SEO/GEO, CTA, Pricing, CSS architecture, JavaScript syntax and whitespace checks pass. All 12 core routes retain their metadata and JSON-LD; 36 visible FAQ pairs match schema verbatim.
-- This sandbox blocks both quality and visual suites at preview-server startup with `EPERM` on `127.0.0.1:4175`; browser tests did not execute.
-- See `docs/VALIDATION_3.0.2.md` for this iteration's checks and the user-reported 3.0.1 rerun outside the sandbox: quality passed 36/36; all four visual cases failed with pixel differences identical on HEAD, indicating baseline drift pending the owner's decision.
+- The original sandbox attempt stopped both browser suites at preview-server startup with `EPERM` on `127.0.0.1:4175`. The user subsequently supplied the actual 3.0.2 outside-sandbox results: `test:quality` passed **36/36**.
+- `test:visual` failed all four cases: homepage desktop **264658px**; pricing desktop full page **3235 vs 3175** in height / **157567px**; FAQ mobile navigation **13071px**; Arabic mobile RTL **50580px**. These match `64bb97f` and represent existing baseline drift, pending the owner's decision on updating baselines. See `docs/VALIDATION_3.0.2.md`.
 - No commit, push, deployment or visual-baseline update was performed.
 
 ## 3.0.1 — 2026-10-30

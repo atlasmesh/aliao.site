@@ -10,7 +10,9 @@
 - `llms.txt`、`llms-full.txt`：渠道集成说明改为 “are not publicly confirmed; confirm availability and integration status with Aliao sales”。`data/public-facts.json` 字节不变，六条渠道记录仍为 `needs-founder-evidence`。
 - `package.json`、`package-lock.json`：根包及 lockfile 根包版本均为 3.0.2；更新 `CHANGELOG.md` 顶部条目及 `UPGRADE_PLAN.md` 状态表。
 
-## 本轮沙箱检查
+## 原沙箱检查
+
+以下保留当时的沙箱运行记录；后续由用户提供的 3.0.2 沙箱外浏览器实际结果见文末。
 
 | 检查 | 结果 |
 | --- | --- |
@@ -39,12 +41,18 @@
 - zh/ar 首页五个演示区在 `<script>` / `<style>` 外的英文说明及控件名称均已翻译；剩余拉丁文本为品牌、技术词、网址、快捷键、语言代码及头像缩写。
 - 其他十个核心 HTML 页面、CSS、`tests/visual/`、事实登记、`robots.txt`、`sitemap.xml`、`wrangler.jsonc` 与 `.assetsignore` 均与 HEAD 字节一致。
 
-## 3.0.1 沙箱外复跑记录（用户提供）
+## 3.0.2 沙箱外浏览器验证结果（用户提供，3.0.3 时更正）
 
-以下是用户提供的既有复跑结论，并非本轮在沙箱外重新执行的结果：
+以下是用户提供的 **3.0.2（`0a57766`）** 沙箱外实际结果，并非本次 3.0.3 在沙箱外重新执行的结果。原记录误将其仅归为 3.0.1 历史结果，现予以更正。
 
-- 沙箱外复跑 3.0.1 时，`test:quality` **36/36 通过**。
-- `test:visual` 有 **4 项失败**：homepage desktop、pricing desktop full page、FAQ mobile navigation、Arabic mobile RTL。
-- 四项失败在 HEAD 上的像素差完全相同，属**基线漂移**，待负责人决定是否更新基线。本轮没有更新视觉基线。
+- `test:quality`：**36/36 通过**。
+- `test:visual`：**4 项失败**，具体差异如下。
 
-本轮 3.0.2 因沙箱端口权限限制，未完成桌面、移动端与 RTL 的浏览器复核，也未实测菜单、CTA/弹窗、键盘、控制台或截图差异；不能把上述 3.0.1 历史结果记作本轮浏览器测试通过。
+| 视觉用例 | 差异 |
+| --- | --- |
+| homepage desktop | 264658px |
+| pricing desktop full page | 高度 3235 对 3175；157567px |
+| FAQ mobile navigation | 13071px |
+| Arabic mobile RTL | 50580px |
+
+上述四项差异均与 `64bb97f`（3.0.1）一致，属**既有基线漂移**，待负责人决定是否更新基线。3.0.2 的实际浏览器状态为 quality 通过、visual 四项失败；原沙箱 `EPERM` 只描述当时的本地执行限制。未运行 `test:visual:update`，未修改视觉基线。

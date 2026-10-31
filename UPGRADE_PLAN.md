@@ -1,7 +1,7 @@
 # Aliao AI Website Upgrade Plan
 
 Updated: 2026-10-31
-Current target: **3.0.2 — localized demonstration copy and public AI discovery wording**
+Current target: **3.0.3 — consistent terminology, sales confirmation wording and FAQ/schema assertions**
 
 ## Goal
 
@@ -45,7 +45,8 @@ tests/quality/              Route, WCAG and keyboard release gates
 | 3.0-R4 | Static performance and accessibility cleanup, deferred analytics and shared third-party runtime | Source complete; browser gates require CI because the local sandbox rejects the preview listener with `EPERM` |
 | 3.0-R5 | Generator metadata model, public-facts registry, font consistency and dead-code/resource cleanup | Source complete; deterministic non-browser gates run locally, while browser gates remain CI-owned |
 | 3.0.1 | Cautious channel copy, shared localized FAQ/schema and aligned public-facts/AI discovery boundaries | Compliance tightening complete; static gates pass; quality/visual suites blocked by local preview `EPERM` |
-| 3.0.2 | Chinese/Arabic demonstration copy, external-facing AI discovery wording and validation follow-up | Static gates pass; quality/visual blocked by preview `EPERM`. See `docs/VALIDATION_3.0.2.md` for the user-reported 3.0.1 outside-sandbox quality pass (36/36) and four identical HEAD visual failures awaiting the baseline owner's decision |
+| 3.0.2 | Chinese/Arabic demonstration copy, external-facing AI discovery wording and validation follow-up | User-reported outside-sandbox quality **36/36 passed**; visual failed homepage desktop **264658px**, pricing desktop full page **3235 vs 3175** height / **157567px**, FAQ mobile navigation **13071px**, Arabic mobile RTL **50580px**. All match `64bb97f`: existing baseline drift pending the owner's decision. See `docs/VALIDATION_3.0.2.md` |
+| 3.0.3 | Chinese/Arabic terminology, sales confirmation wording, shared FAQ/schema and browser regression assertions | Static gates pass; all 36 FAQ pairs match verbatim. Quality discovers 42 tests; quality/visual execution is blocked by sandbox preview `EPERM`. See `docs/VALIDATION_3.0.3.md`; no commit, push or deployment |
 
 ## 3.0.1 compliance tightening
 

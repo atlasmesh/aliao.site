@@ -4,13 +4,20 @@ export const faqItems = [
   ["What is Aliao AI?", "Aliao AI is a customizable business messaging system covering customer service, private community operations and companion iOS, Android and Web applications, with hosted and private deployment options."],
   ["Is Aliao another team chat app?", "No. Messaging is the interaction layer, but Aliao connects every conversation to customer intelligence, knowledge, workflows and autonomous agents. It is designed as an AI communication operating system."],
   ["Which customer channels does Aliao support?", "Aliao provides native messaging as a conversation layer and can be extended through APIs, webhooks, plugins and MCP. Confirm specific channel availability and integration status, including WhatsApp, Telegram, email, SMS, push notifications and in-app conversations, with Aliao sales."],
-  ["Can we deploy Aliao in our own infrastructure?", "Yes. Enterprise customers can choose Aliao Cloud, dedicated regional hosting, private VPC or on-premise deployment based on their security and compliance requirements."],
-  ["How should buyers evaluate AI data controls?", "Confirm model routing, data residency, retention, human approval and audit requirements for the selected implementation with Aliao sales."],
-  ["Can developers build custom agents and integrations?", "Yes. Use Agent Studio, APIs, webhooks, tool calling, plugins and MCP to build agents that connect with your existing stack and business processes."],
+  ["Can we deploy Aliao in our own infrastructure?", "Enterprise deployment options include Aliao Cloud, dedicated regional hosting, private VPC and on-premise deployment. Confirm availability, implementation scope, security and compliance requirements and contract terms with Aliao sales."],
+  ["How should buyers evaluate AI data controls?", "Confirm model routing, data residency, retention, human approval, audit requirements, certification evidence, availability and SLA terms for the selected implementation with Aliao sales."],
+  ["Can developers build custom agents and integrations?", "Agent Studio, APIs, webhooks, tool calling, plugins and MCP are documented extension surfaces for custom agents and workflows. Confirm specific integrations and implementation scope with Aliao sales."],
 ];
 
 const renderFaqList = (pageKey) => `<div class="faq-list${pageKey === "index" ? " reveal" : ""}">
 ${faqItems.map(([question, answer], index) => `          <details${index === 0 ? " open" : ""}><summary>${question}<i data-lucide="plus"></i></summary><p>${answer}</p></details>`).join("\n")}
+        </div>`;
+
+const renderFeaturesAgentCapabilities = () => `<div class="agent-capabilities">
+          <div><i data-lucide="workflow"></i><b>Visual Workflows</b><span>Build without code</span></div>
+          <div><i data-lucide="plug-zap"></i><b>Tool Calling</b><span>Confirm system support with sales</span></div>
+          <div><i data-lucide="blocks"></i><b>MCP Native</b><span>Open ecosystem</span></div>
+          <div><i data-lucide="shield-check"></i><b>Human Control</b><span>Approval and visibility</span></div>
         </div>`;
 
 const marker = (name, content) => `<!-- @generated:${name}:start -->\n${content}\n<!-- @generated:${name}:end -->`;
@@ -130,7 +137,7 @@ export const renderPricingPlans = () => `<section class="pricing section-light" 
             </ul>
           </article>
           <article class="pricing-card highlight">
-            <div class="badge">Most popular</div>
+            <div class="badge">Growth</div>
             <h2>Growth</h2>
             <p>For modern teams connecting work, customers and AI.</p>
             <div class="price"><b data-monthly="$18" data-annual="$14">$18</b> <span>/ user / month</span></div>
@@ -147,18 +154,19 @@ export const renderPricingPlans = () => `<section class="pricing section-light" 
             <div class="badge">Enterprise</div>
             <div class="pricing-ribbon">Recommended</div>
             <h2>Enterprise</h2>
-            <p>For organizations that need control, scale and deployment choice.</p>
+            <p>Confirm Enterprise capabilities, deployment and service terms with Aliao sales.</p>
             <div class="price"><b>Custom</b></div>
             <a class="button price-button" href="/pricing.html#enterprise-contact">Contact sales</a>
             <ul class="pricing-features">
-              <li><i class="icon-check"></i>Unlimited AI &amp; agents</li>
+              <li><i class="icon-check"></i>AI and agent scope</li>
               <li><i class="icon-check"></i>SSO, SCIM &amp; audit logs</li>
               <li><i class="icon-check"></i>Private deployment</li>
               <li><i class="icon-check"></i>Custom data residency</li>
-              <li><i class="icon-check"></i>Dedicated success team</li>
+              <li><i class="icon-check"></i>Support scope</li>
             </ul>
           </article>
         </div>
+        <p>Published plan allowances do not confirm specific channel integrations. Confirm availability, certification evidence, SLA and support terms with Aliao sales.</p>
       </div>
     </section>`;
 
@@ -256,6 +264,9 @@ export const applyCoreTemplates = (html, { pageKey, structuredData }) => {
   }
   if (pageKey === "index") {
     output = replaceMarked(output, "homepage-capability-grid", null, renderHomepageCapabilityGrid());
+  }
+  if (pageKey === "features") {
+    output = replaceMarked(output, "features-agent-capabilities", /<div class="agent-capabilities">[\s\S]*?<\/div>\s*<\/div>/, renderFeaturesAgentCapabilities());
   }
   output = replaceMarked(
     output,
