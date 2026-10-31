@@ -2,14 +2,16 @@
 
 All material Aliao AI website upgrades are recorded here.
 
-## 3.1.0 (pending approval) canonical URL unification
+## 3.1.0 — 2026-11-01
+
+### Canonical URL unification
 
 - Generate extensionless canonical, hreflang (including x-default), Open Graph, structured-data, sitemap, AI discovery and internal navigation URLs. Keep directory indexes at `/zh/`, `/ar/`, `/blog/`, `/cases/` and `/compare/`, and the homepage at `https://aliao.site/`. Runtime navigation and error-page links follow the same rule.
 - Keep `pricing.html`, the current full multilingual-family pricing source, served directly at `/pricing`. Remove `pricing/index.html`, which contained only a noindex meta-refresh/JavaScript redirect to `/pricing.html#enterprise-contact`; it had no pricing content and conflicted with the file route. The generator removes this obsolete stub and checks against its reintroduction.
 - Add Worker 301 redirects for `.html`, `/index.html` and nested `/index.html` requests before the asset binding, preserving query strings. HTTP/www requests still redirect to `https://aliao.site`, combining HTML normalization in the same hop. Explicitly configure `assets.html_handling` as `auto-trailing-slash`.
 - Share extensionless file/directory resolution between the local preview and the new `check:canonical` CI gate. Check every sitemap URL for a direct 200 and matching self-canonical, plus public-page metadata, schema, internal links and AI discovery links. Test the actual Worker source, query preservation, asset pass-through and runtime resource navigation without requiring sockets.
 - Update SEO, CTA, pricing, header and Playwright route checks. Generate HTML revalidation header rules for the final URLs and have the header audit respect publication exclusions. Regenerate the external asset inventory.
-- Preserve prices, plan allowances, CTA wording, commercial claims and the complete public-facts registry. Package and discovery review versions remain at the approved 3.0.10 version while this change is pending approval.
+- Preserve prices, plan allowances, CTA wording, commercial claims and the complete public-facts registry. Set package/lockfile and discovery review versions to 3.1.0.
 
 ### Verification
 
