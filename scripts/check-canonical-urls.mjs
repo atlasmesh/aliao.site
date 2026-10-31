@@ -24,7 +24,7 @@ assert.equal(config.assets.run_worker_first, true);
 
 const assertUrl = (value, base, label) => {
   const url = new URL(value, base);
-  if (!["http:", "https:"].includes(url.protocol) || !["aliao.site", "www.aliao.site"].includes(url.hostname)) return;
+  if (!["http:", "https:"].includes(url.protocol) || !["aliao.ai", "www.aliao.ai", "aliao.site", "www.aliao.site"].includes(url.hostname)) return;
   assert.equal(url.origin, siteOrigin, `${label}: noncanonical origin ${value}`);
   assert.equal(canonicalPath(decodeURIComponent(url.pathname)), decodeURIComponent(url.pathname), `${label}: .html URL ${value}`);
   const result = resolve(url.href);
@@ -61,7 +61,7 @@ for (const [loc, file] of inventory) {
 const htmlFiles = publicHtmlFiles(root);
 for (const file of htmlFiles) checkPage(read(file), `${siteOrigin}${canonicalPath(`/${file}`)}`, file);
 for (const file of ["llms.txt", "llms-full.txt"]) {
-  for (const [url] of read(file).matchAll(/https?:\/\/(?:www\.)?aliao\.site[^\s)]*/g)) assertUrl(url, `${siteOrigin}/`, file);
+  for (const [url] of read(file).matchAll(/https?:\/\/(?:www\.)?aliao\.(?:ai|site)[^\s)]*/g)) assertUrl(url, `${siteOrigin}/`, file);
 }
 console.log(`Static canonical checks passed: ${sitemap.length} sitemap URLs and ${htmlFiles.length} public pages (metadata, schema, hrefs and discovery links).`);
 

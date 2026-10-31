@@ -178,9 +178,9 @@ const localizeLinks = (html, localeRoot) => {
 const canonicalFor = (localeKey, relPath) => {
   const localeRoot = locales[localeKey].root;
   if (relPath === "/") {
-    return localeRoot ? `https://aliao.site/${localeRoot}/` : "https://aliao.site/";
+    return localeRoot ? `https://www.aliao.ai/${localeRoot}/` : "https://www.aliao.ai/";
   }
-  return localeRoot ? `https://aliao.site/${localeRoot}${relPath}` : `https://aliao.site${relPath}`;
+  return localeRoot ? `https://www.aliao.ai/${localeRoot}${relPath}` : `https://www.aliao.ai${relPath}`;
 };
 
 const buildPageModel = (localeKey, pageKey, page, translate) => {
@@ -246,7 +246,7 @@ const applyPageMetadata = (html, model) => {
 
   if (isHomepage) {
     output = output.replace(/^[ \t]*<meta\b[^>]*name=["']google-site-verification["'][^>]*>\r?\n?/gm, "")
-      .replace(/<head>/, '<head>\n  <meta name="google-site-verification" content="IEHhHv8XLrS2DHOCiuMsz6KSrvhbuHX-p_mwMB50vjs" />');
+      .replace(/<head>/, '<head>\n  <meta name="google-site-verification" content="IEHhHv8XLrS2DHOCiuMsz6KSrvhbuHX-p_mwMB50vjs" />\n  <meta name="google-site-verification" content="9M9V4wEYse_Mb9Ha6JMbMrHN0-if3_lDkGH-CpywY5c" />');
   }
 
   return output
@@ -322,7 +322,7 @@ for (const localeKey of Object.keys(locales)) {
     // Language choices stay within the same page family.
     html = html.replace(/<a\b[^>]*data-locale-link="([^"]+)"[^>]*>/g, (tag, lang) => {
       const key = lang === "zh-CN" ? "zh" : lang === "ar-AE" ? "ar" : "en";
-      const route = canonicalFor(key, page.relPath).replace("https://aliao.site", "");
+      const route = canonicalFor(key, page.relPath).replace("https://www.aliao.ai", "");
       return tag.replace(/href="[^"]*"/, `href="${route}"`);
     });
     html = normalizeHtmlUrls(html, model.canonical);

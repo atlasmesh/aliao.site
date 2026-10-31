@@ -27,8 +27,8 @@ const pages = localeRoutes.flatMap((locale) => pageFamilies.map((page) => ({
   lang: locale.lang,
   ogLocale: locale.ogLocale,
   canonical: page.route === "/"
-    ? `https://aliao.site${locale.prefix}/`
-    : `https://aliao.site${locale.prefix}${page.route}`,
+    ? `https://www.aliao.ai${locale.prefix}/`
+    : `https://www.aliao.ai${locale.prefix}${page.route}`,
   staticLocale: Boolean(locale.root),
   phrase: page.phrase?.[locale.lang],
 })));
@@ -82,8 +82,8 @@ for (const page of pages) {
   const head = readHead(html);
   const title = head.titles[0];
   const description = head.meta("description")[0];
-  if (page.route === "/" && JSON.stringify(head.meta("google-site-verification")) !== JSON.stringify(["IEHhHv8XLrS2DHOCiuMsz6KSrvhbuHX-p_mwMB50vjs"])) {
-    failures.push(`${page.file}: expected exactly one Google site verification meta tag`);
+  if (page.route === "/" && JSON.stringify(head.meta("google-site-verification")) !== JSON.stringify(["IEHhHv8XLrS2DHOCiuMsz6KSrvhbuHX-p_mwMB50vjs", "9M9V4wEYse_Mb9Ha6JMbMrHN0-if3_lDkGH-CpywY5c"])) {
+    failures.push(`${page.file}: expected both Google site verification meta tags`);
   }
   failures.push(...metadataIssues(html, page, localeRoutes, (pathname) => fs.existsSync(path.join(projectDir, pathname))).map((issue) => `${page.file}: ${issue}`));
   failures.push(...publicClaimIssues(publicText(html) + " " + JSON.stringify([...html.matchAll(/<meta\b[^>]*>/gi)].map(([tag]) => attributes(tag).content))).map((issue) => `${page.file}: ${issue}`));
@@ -234,7 +234,7 @@ for (const file of ["llms.txt", "llms-full.txt"]) {
   failures.push(...factSummaryIssues(summary, facts).map((issue) => `${file}: ${issue}`));
   failures.push(...publicClaimIssues(discovery).map((issue) => `${file}: ${issue}`));
   if (!new RegExp(`Last reviewed: \\d{4}-\\d{2}-\\d{2} \\(${version.replaceAll(".", "\\.")}\\)`).test(discovery)) failures.push(`${file}: review version mismatch`);
-  const urls = [...discovery.matchAll(/https:\/\/aliao\.site\/[^\s)]*/g)].map(([url]) => url);
+  const urls = [...discovery.matchAll(/https:\/\/www\.aliao\.ai\/[^\s)]*/g)].map(([url]) => url);
   for (const page of pages) {
     if (!urls.includes(page.canonical)) failures.push(`${file}: missing core canonical source ${page.canonical}`);
   }

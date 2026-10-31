@@ -62,8 +62,8 @@ export const metadataIssues = (html, page, locales, imageExists) => {
   const canonical = single(head.links("canonical").map((tag) => tag.href || ""), "canonical");
   if (canonical !== page.canonical) issues.push("canonical URL mismatch");
   const alternates = head.links("alternate").filter((tag) => tag.hreflang !== undefined);
-  const expectedLinks = locales.map((locale) => [locale.hreflang, `https://aliao.site${locale.prefix}${page.route}`]);
-  expectedLinks.push(["x-default", `https://aliao.site${page.route}`]);
+  const expectedLinks = locales.map((locale) => [locale.hreflang, `https://www.aliao.ai${locale.prefix}${page.route}`]);
+  expectedLinks.push(["x-default", `https://www.aliao.ai${page.route}`]);
   if (alternates.length !== expectedLinks.length) issues.push("hreflang: unexpected or duplicate links");
   for (const [lang, href] of expectedLinks) {
     const matches = alternates.filter((tag) => tag.hreflang === lang);
@@ -74,7 +74,7 @@ export const metadataIssues = (html, page, locales, imageExists) => {
   for (const key of ["og:image", "twitter:image"]) {
     try {
       const url = new URL(values[key]);
-      if (url.origin !== "https://aliao.site" || url.search || url.hash || !imageExists(url.pathname)) issues.push(`${key}: expected an existing canonical site image`);
+      if (url.origin !== "https://www.aliao.ai" || url.search || url.hash || !imageExists(url.pathname)) issues.push(`${key}: expected an existing canonical site image`);
     } catch { issues.push(`${key}: invalid absolute image URL`); }
   }
   return issues;
@@ -111,7 +111,7 @@ export const schemaIssues = (data, page, { homeDescription }) => {
   graph.forEach(walk);
   const get = (type) => graph.find((node) => node?.["@type"] === type);
   const home = page.canonical.replace(/(?:features|faq|pricing|download)$/, "");
-  const base = "https://aliao.site/";
+  const base = "https://www.aliao.ai/";
   const expect = (label, actual, expected) => {
     if (JSON.stringify(actual) !== JSON.stringify(expected)) issues.push(`${label}: schema mismatch`);
   };

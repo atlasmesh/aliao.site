@@ -27,7 +27,7 @@ export const secondaryPages = [
   description,
   route: canonicalPath(`/${file}`),
   lang: "zh-CN", ogLocale: "zh_CN",
-  canonical: `https://aliao.site${canonicalPath(`/${file}`)}`,
+  canonical: `https://www.aliao.ai${canonicalPath(`/${file}`)}`,
 }));
 
 export const secondaryLocales = [{ lang: "zh-CN", prefix: "", hreflang: "zh-CN", ogLocale: "zh_CN" }];
@@ -59,7 +59,7 @@ export const secondarySchema = (html, page) => {
   const graph = [{
     "@type": "WebPage", "@id": `${page.canonical}#webpage`,
     url: page.canonical, name: page.title, description: page.description, inLanguage: page.lang,
-    isPartOf: { "@type": "WebSite", name: "Aliao AI", url: "https://aliao.site/zh/" },
+    isPartOf: { "@type": "WebSite", name: "Aliao AI", url: "https://www.aliao.ai/zh/" },
   }];
   if (page.article) graph.push({
     "@type": "Article", "@id": `${page.canonical}#article`, url: page.canonical,
@@ -86,7 +86,7 @@ export const secondarySchemaIssues = (data, html, page) => {
     if (headings.length !== 1 || !plainText(headings[0][1])) issues.push("expected one visible resource headline");
     const crumbs = secondaryBreadcrumbs(html, page);
     if (crumbs.length !== (page.article ? 3 : 2) || crumbs.some((item) => !item.name)
-      || crumbs[0]?.item !== "https://aliao.site/zh/" || crumbs.at(-1)?.item !== page.canonical
+      || crumbs[0]?.item !== "https://www.aliao.ai/zh/" || crumbs.at(-1)?.item !== page.canonical
       || new Set(crumbs.map((item) => item.item)).size !== crumbs.length) issues.push("incomplete or duplicate visible breadcrumbs");
     if (secondaryFaqPairs(html).length && !/id="(?:compare-faq|faq)"/.test(html)) issues.push("FAQ schema target has no visible section");
   } catch (error) { issues.push(error.message); }
@@ -94,7 +94,7 @@ export const secondarySchemaIssues = (data, html, page) => {
 };
 
 export const applySecondaryMetadata = (html, page) => {
-  const image = "https://aliao.site/assets/og-aliao-ai.png";
+  const image = "https://www.aliao.ai/assets/og-aliao-ai.png";
   const alt = "Aliao AI企业通讯评估参考";
   const meta = (key, value) => `  <meta ${key.startsWith("og:") ? "property" : "name"}="${key}" content="${escape(value)}">`;
   const tags = [

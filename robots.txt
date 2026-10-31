@@ -16,4 +16,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://aliao.site/sitemap.xml
+Sitemap: https://www.aliao.ai/sitemap.xml

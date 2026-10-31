@@ -12,7 +12,7 @@ const locales = [
   { lang: "zh-CN", prefix: "/zh", hreflang: "zh-CN", ogLocale: "zh_CN" },
   { lang: "ar-AE", prefix: "/ar", hreflang: "ar-AE", ogLocale: "ar_AE" },
 ];
-const page = { ...locales[0], route: "/", canonical: "https://aliao.site/", faq: true };
+const page = { ...locales[0], route: "/", canonical: "https://www.aliao.ai/", faq: true };
 const html = read("index.html");
 const check = (source, model = page) => metadataIssues(source, model, locales, (pathname) => fs.existsSync(new URL(`.${pathname}`, root)));
 const schema = JSON.parse(html.match(/<script type="application\/ld\+json" id="structured-data">([\s\S]*?)<\/script>/)[1]);
@@ -23,7 +23,7 @@ test("all 15 multilingual metadata sets pass, including reordered attributes and
   for (const locale of locales) {
     for (const name of ["index", "features", "faq", "pricing", "download"]) {
       const route = name === "index" ? "/" : `/${name}`;
-      const model = { ...locale, route, canonical: `https://aliao.site${locale.prefix}${route}` };
+      const model = { ...locale, route, canonical: `https://www.aliao.ai${locale.prefix}${route}` };
       assert.deepEqual(check(read(`${locale.prefix.slice(1) || "."}/${name}.html`), model), []);
     }
   }
@@ -49,8 +49,8 @@ test("missing, empty or duplicate required metadata cannot silently pass", () =>
 
 test("wrong destinations, social copy, assets, locales and excessive lengths fail", () => {
   const mutations = [
-    (s) => s.replace('<link rel="canonical" href="https://aliao.site/"', '<link rel="canonical" href="https://aliao.site/zh/"'),
-    (s) => s.replace('hreflang="ar-AE" href="https://aliao.site/ar/"', 'hreflang="ar-AE" href="https://aliao.site/ar/faq"'),
+    (s) => s.replace('<link rel="canonical" href="https://www.aliao.ai/"', '<link rel="canonical" href="https://www.aliao.ai/zh/"'),
+    (s) => s.replace('hreflang="ar-AE" href="https://www.aliao.ai/ar/"', 'hreflang="ar-AE" href="https://www.aliao.ai/ar/faq"'),
     (s) => s.replace('hreflang="en"', 'hreflang="fr"'),
     (s) => s.replace('content="zh_CN"', 'content="ar_AE"'),
     (s) => s.replace('content="summary_large_image"', 'content="summary"'),
@@ -69,7 +69,7 @@ test("wrong destinations, social copy, assets, locales and excessive lengths fai
 test("brand-first copy is required even when social metadata stays in sync", () => {
   for (const locale of locales) {
     const source = read(`${locale.prefix.slice(1) || "."}/index.html`);
-    const model = { ...locale, route: "/", canonical: `https://aliao.site${locale.prefix}/` };
+    const model = { ...locale, route: "/", canonical: `https://www.aliao.ai${locale.prefix}/` };
     const head = readHead(source);
     const title = head.titles[0];
     const description = head.meta("description")[0];
@@ -96,7 +96,7 @@ test("schema identities are guarded and unconfirmed offers, prices and reviews a
     (data) => { data["@graph"][3].review = { "@type": "Review", reviewBody: "Unverified review" }; },
     (data) => { data["@graph"][3].aggregateRating = { ratingValue: 5 }; },
     (data) => { delete data["@graph"][3].featureList; },
-    (data) => { data["@graph"][4].url = "https://aliao.site/zh/#faq"; },
+    (data) => { data["@graph"][4].url = "https://www.aliao.ai/zh/#faq"; },
   ];
   mutations.forEach((mutate, index) => {
     const copy = structuredClone(schema);
@@ -164,7 +164,7 @@ test("17 Chinese resources have honest alternates and schema derived from visibl
     assert.deepEqual(secondarySchemaIssues(data, source, page), []);
     for (const mutate of [
       (graph) => { graph.find((node) => node["@type"] === "BreadcrumbList").itemListElement[0].name = "Wrong home"; },
-      (graph) => { graph.find((node) => node["@type"] === "BreadcrumbList").itemListElement[1].item = "https://aliao.site/"; },
+      (graph) => { graph.find((node) => node["@type"] === "BreadcrumbList").itemListElement[1].item = "https://www.aliao.ai/"; },
       (graph) => { graph.splice(graph.findIndex((node) => node["@type"] === "BreadcrumbList"), 1); },
     ]) {
       const copy = structuredClone(data);

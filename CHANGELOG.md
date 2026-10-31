@@ -2,6 +2,14 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 3.1.2 — 2026-11-01
+
+### Production domain
+
+- Switch the canonical origin from the never-live aliao.site to https://www.aliao.ai across canonical, hreflang (incl. x-default), og:url, social image URLs, JSON-LD, sitemap, robots Sitemap line, llms.txt/llms-full.txt and SEO/canonical checks.
+- Worker: apex aliao.ai, legacy aliao.site hosts and any http request now 301 in a single hop to https://www.aliao.ai, preserving the clean path (.html stripped) and query.
+- Add a second Google site verification meta tag to the en/zh/ar homepages.
+
 ## 3.1.1 — 2026-11-01
 
 ### Core copy, FAQ and multilingual access

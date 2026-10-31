@@ -1,4 +1,4 @@
-export const siteOrigin = "https://aliao.site";
+export const siteOrigin = "https://www.aliao.ai";
 
 // Files remain .html on disk; only public URL paths lose the extension.
 export const canonicalPath = (pathname) => pathname
@@ -7,7 +7,7 @@ export const canonicalPath = (pathname) => pathname
 
 export const canonicalUrl = (value, base = `${siteOrigin}/`) => {
   const url = new URL(value, base);
-  if (!["http:", "https:"].includes(url.protocol) || !["aliao.site", "www.aliao.site"].includes(url.hostname)) return value;
+  if (!["http:", "https:"].includes(url.protocol) || !["aliao.ai", "www.aliao.ai", "aliao.site", "www.aliao.site"].includes(url.hostname)) return value;
   const pathname = canonicalPath(url.pathname);
   if (/^(?:https?:)?\/\//.test(value)) return `${siteOrigin}${pathname}${url.search}${url.hash}`;
   // Preserve already-clean relative URLs, anchors and non-HTML asset links.
@@ -22,5 +22,5 @@ export const normalizeHtmlUrls = (html, base) => html
     (_match, start, json, end) => start + json.replace(/("(?:url|@id|item)"\s*:\s*)("(?:[^"\\]|\\.)*")/g,
       (_field, prefix, value) => prefix + JSON.stringify(canonicalUrl(JSON.parse(value), base))) + end);
 
-export const normalizeDiscoveryUrls = (source) => source.replace(/https?:\/\/(?:www\.)?aliao\.site(?:\/[^\s<>"')|]*)?/g,
+export const normalizeDiscoveryUrls = (source) => source.replace(/https?:\/\/(?:www\.)?aliao\.(?:ai|site)(?:\/[^\s<>"')|]*)?/g,
   (value) => canonicalUrl(value));

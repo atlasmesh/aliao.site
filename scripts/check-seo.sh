@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SITEMAP_FILE="$ROOT_DIR/sitemap.xml"
 PAGES_FILE="$ROOT_DIR/scripts/seo-pages.txt"
-BASE_URL="https://aliao.site"
+BASE_URL="https://www.aliao.ai"
 
 errors=0
 
@@ -74,8 +74,8 @@ must_have "$ROOT_DIR/index.html" 'lang="en" dir="ltr"' "English locale metadata"
 must_have "$ROOT_DIR/zh/index.html" 'lang="zh-CN" dir="ltr"' "Chinese locale metadata"
 must_have "$ROOT_DIR/ar/index.html" 'lang="ar-AE" dir="rtl"' "Arabic RTL metadata"
 must_have "$ROOT_DIR/index.html" 'hreflang="ar-AE"' 'hreflang="ar-AE"'
-must_have "$ROOT_DIR/zh/index.html" 'https://aliao.site/zh/' "Chinese canonical URL"
-must_have "$ROOT_DIR/ar/index.html" 'https://aliao.site/ar/' "Arabic canonical URL"
+must_have "$ROOT_DIR/zh/index.html" 'https://www.aliao.ai/zh/' "Chinese canonical URL"
+must_have "$ROOT_DIR/ar/index.html" 'https://www.aliao.ai/ar/' "Arabic canonical URL"
 must_have "$ROOT_DIR/zh/index.html" '定制与托管的' "static Chinese homepage positioning"
 must_have "$ROOT_DIR/ar/index.html" 'أنظمة مراسلة أعمال' "static Arabic homepage positioning"
 must_have "$ROOT_DIR/index.html" '"@type": "Organization"' "Organization schema"

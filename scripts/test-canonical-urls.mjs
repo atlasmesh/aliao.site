@@ -18,16 +18,18 @@ const resolve = createAssetResolver(root);
 
 test("Worker returns 301 for legacy HTML, index, HTTP and www URLs, preserving queries before ASSETS", async () => {
   for (const [source, target] of [
-    ["https://aliao.site/pricing.html", "https://aliao.site/pricing"],
-    ["https://aliao.site/zh/index.html", "https://aliao.site/zh/"],
-    ["https://aliao.site/index.html", "https://aliao.site/"],
-    ["https://aliao.site/x/index.html", "https://aliao.site/x/"],
-    ["https://aliao.site/blog/example.html", "https://aliao.site/blog/example"],
-    ["https://aliao.site/missing.html", "https://aliao.site/missing"],
-    ["http://aliao.site/pricing.html", "https://aliao.site/pricing"],
-    ["http://www.aliao.site/zh/index.html", "https://aliao.site/zh/"],
-    ["https://www.aliao.site/pricing", "https://aliao.site/pricing"],
-    ["http://aliao.site/assets/og-aliao-ai.png", "https://aliao.site/assets/og-aliao-ai.png"],
+    ["https://www.aliao.ai/pricing.html", "https://www.aliao.ai/pricing"],
+    ["https://www.aliao.ai/zh/index.html", "https://www.aliao.ai/zh/"],
+    ["https://www.aliao.ai/index.html", "https://www.aliao.ai/"],
+    ["https://www.aliao.ai/x/index.html", "https://www.aliao.ai/x/"],
+    ["https://www.aliao.ai/blog/example.html", "https://www.aliao.ai/blog/example"],
+    ["https://www.aliao.ai/missing.html", "https://www.aliao.ai/missing"],
+    ["http://aliao.ai/pricing.html", "https://www.aliao.ai/pricing"],
+    ["http://www.aliao.ai/zh/index.html", "https://www.aliao.ai/zh/"],
+    ["https://aliao.ai/pricing", "https://www.aliao.ai/pricing"],
+    ["http://aliao.ai/", "https://www.aliao.ai/"],
+    ["https://aliao.site/faq", "https://www.aliao.ai/faq"],
+    ["https://www.aliao.site/assets/og-aliao-ai.png", "https://www.aliao.ai/assets/og-aliao-ai.png"],
   ]) {
     for (const query of ["", "?utm_source=legacy&next=%2Ffaq.html&empty="]) {
       const response = await worker.fetch(new Request(source + query), { ASSETS: { fetch() { assert.fail("redirect reached ASSETS"); } } });
@@ -39,7 +41,7 @@ test("Worker returns 301 for legacy HTML, index, HTTP and www URLs, preserving q
 
 test("Worker passes clean pages, assets and queries through without changing the request or response", async () => {
   for (const route of ["/", "/pricing", "/zh/", "/zh/faq?next=/index.html", "/assets/og-aliao-ai.png", "/missing"]) {
-    const request = new Request(`https://aliao.site${route}`);
+    const request = new Request(`https://www.aliao.ai${route}`);
     const expected = new Response("asset binding result", { status: 202 });
     const response = await worker.fetch(request, { ASSETS: { fetch(received) { assert.equal(received, request); return expected; } } });
     assert.equal(response, expected);
@@ -74,13 +76,13 @@ test("all sitemap URLs pass through the actual Worker to the expected canonical 
 test("URL generation preserves query, fragments, external links and asset extensions", () => {
   assert.equal(canonicalPath("/index.html"), "/");
   assert.equal(canonicalPath("/zh/index.html"), "/zh/");
-  assert.equal(canonicalUrl("./topic.html?a=1#section", "https://aliao.site/blog/"), "/blog/topic?a=1#section");
-  assert.equal(canonicalUrl("../index.html#faq", "https://aliao.site/blog/"), "/#faq");
+  assert.equal(canonicalUrl("./topic.html?a=1#section", "https://www.aliao.ai/blog/"), "/blog/topic?a=1#section");
+  assert.equal(canonicalUrl("../index.html#faq", "https://www.aliao.ai/blog/"), "/#faq");
   for (const value of ["https://example.org/guide.html", "mailto:hello@aliao.site", "/assets/og-aliao-ai.png", "#faq"]) assert.equal(canonicalUrl(value), value);
   const html = '<a href="/pricing.html?x=1&amp;y=2#enterprise-contact">Contact sales</a><a href="https://example.org/doc.html">External</a>';
-  const output = normalizeHtmlUrls(html, "https://aliao.site/");
+  const output = normalizeHtmlUrls(html, "https://www.aliao.ai/");
   assert.equal(output, html.replace("/pricing.html", "/pricing"));
-  assert.equal(normalizeHtmlUrls(output, "https://aliao.site/"), output);
+  assert.equal(normalizeHtmlUrls(output, "https://www.aliao.ai/"), output);
 });
 
 test("runtime resource navigation emits clean links and marks the active subtab", () => {
@@ -98,15 +100,15 @@ test("runtime resource navigation emits clean links and marks the active subtab"
     vm.runInNewContext(read("js/shared-header.js"), { window: { location: { pathname } }, document });
     for (const [tag] of `${header.outerHTML}${subtabs.outerHTML || ""}`.matchAll(/<a\b[^>]*>/g)) {
       const href = attributes(tag).href;
-      const url = new URL(href, `https://aliao.site${pathname}`);
-      if (url.origin !== "https://aliao.site") continue;
+      const url = new URL(href, `https://www.aliao.ai${pathname}`);
+      if (url.origin !== "https://www.aliao.ai") continue;
       assert.ok(!url.pathname.endsWith(".html"), tag);
       assert.equal(resolve(url.href).status, 200, tag);
     }
     if (!pathname.startsWith("/compare/")) {
       const active = [...subtabs.outerHTML.matchAll(/<a\b[^>]*aria-current="page"[^>]*>/g)];
       assert.equal(active.length, 1, pathname);
-      assert.equal(new URL(attributes(active[0][0]).href, `https://aliao.site${pathname}`).pathname, pathname);
+      assert.equal(new URL(attributes(active[0][0]).href, `https://www.aliao.ai${pathname}`).pathname, pathname);
     }
   }
 });

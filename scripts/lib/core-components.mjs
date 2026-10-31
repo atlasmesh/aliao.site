@@ -1,6 +1,6 @@
 import { applyPublicCopy } from "./public-copy.mjs";
 
-const baseUrl = "https://aliao.site/";
+const baseUrl = "https://www.aliao.ai/";
 
 export const faqItems = [
   ["What is Aliao AI?", "Aliao AI is a customizable business messaging system covering customer service, private community operations and companion iOS, Android and Web applications, with hosted and private deployment options."],
