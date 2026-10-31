@@ -5,6 +5,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { applyCoreTemplates, buildStructuredData, renderFaqMarkdown } from "./lib/core-components.mjs";
+import { localizedTextIssues } from "./lib/localization-checks.mjs";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const projectDir = path.resolve(scriptDir, "..");
@@ -164,7 +165,13 @@ const createTranslator = (pathname) => {
   };
   sandbox.window.location = location;
   vm.runInNewContext(i18nSource, sandbox, { filename: "js/i18n.js" });
-  return sandbox.window.AliaoI18n.t;
+  const { t, config } = sandbox.window.AliaoI18n;
+  return (value) => {
+    const translated = t(value);
+    const issues = localizedTextIssues(translated, config.lang, "js/i18n.js translation");
+    if (issues.length) throw new Error(issues.join("\n"));
+    return translated;
+  };
 };
 
 const replaceMeta = (html, selector, value) => {
@@ -281,7 +288,9 @@ const translateHtml = (html, translate) => {
     }
 
     const opening = token.match(/^<\s*([a-zA-Z0-9-]+)/);
-    const translatedToken = token.replace(/\s(aria-label|title|placeholder)=("([^"]*)"|'([^']*)')/g, (match, attribute, quoted, doubleValue, singleValue) => {
+    const translatedToken = token.replace(/\s(aria-label|title|placeholder|alt|content)=("([^"]*)"|'([^']*)')/g, (match, attribute, quoted, doubleValue, singleValue) => {
+      // Technical meta values (URLs, locales, robots) are not prose.
+      if (attribute === "content" && !/<meta\b[^>]*name=["']keywords["']/i.test(token)) return match;
       const value = doubleValue ?? singleValue;
       const translated = translate(value);
       if (translated === value) return match;

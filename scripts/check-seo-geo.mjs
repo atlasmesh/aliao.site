@@ -132,8 +132,13 @@ for (const page of pages) {
     const faqList = html.match(/<div class="faq-list[^"\n]*">([\s\S]*?)<\/div>/)?.[1] || "";
     const visiblePairs = [...faqList.matchAll(/<details\b[^>]*>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/g)]
       .map(([, question, answer]) => [plainText(question), plainText(answer)]);
-    const schemaPairs = (Array.isArray(faq?.mainEntity) ? faq.mainEntity : []).map((item) => [item.name, item.acceptedAnswer?.text]);
+    const schemaItems = Array.isArray(faq?.mainEntity) ? faq.mainEntity : [];
+    const schemaPairs = schemaItems.map((item) => [item?.name, item?.acceptedAnswer?.text]);
     if (visiblePairs.length !== 8 || schemaPairs.length !== 8) failures.push(`${page.file}: expected 8 visible and structured FAQ answers`);
+    const languageScript = page.lang === "ar-AE" ? /\p{Script=Arabic}/u : page.lang === "zh-CN" ? /\p{Script=Han}/u : /[a-z]/i;
+    if (visiblePairs.some((pair) => pair.some((text) => !languageScript.test(text)))) failures.push(`${page.file}: FAQ has an empty or untranslated question/answer`);
+    if (new Set(visiblePairs.map(([question]) => question)).size !== 8) failures.push(`${page.file}: FAQ questions must be distinct`);
+    if (schemaItems.some((item) => item?.["@type"] !== "Question" || item?.acceptedAnswer?.["@type"] !== "Answer")) failures.push(`${page.file}: invalid FAQ question/answer types`);
     if (JSON.stringify(visiblePairs) !== JSON.stringify(schemaPairs)) failures.push(`${page.file}: visible FAQ and JSON-LD differ`);
     if (faq?.inLanguage !== page.lang) failures.push(`${page.file}: FAQ language mismatch`);
     const expected = page.lang === "en" ? faqItems : faqByLanguage.get(page.lang);

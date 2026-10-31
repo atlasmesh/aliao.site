@@ -2,6 +2,22 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 3.0.6 — 2026-10-31
+
+### Localized terminology and public wording
+
+- Replaced generic AI Agent navigation and platform labels with AI 智能体 in Chinese and وكيل/وكلاء الذكاء الاصطناعي in Arabic. Localized both search-keyword inventories through the shared translation catalogue and generator, preserving Agent Studio, brands and technical identifiers.
+- Removed the AI Agent and keyword exemptions from the localization guard. The generator validates translated strings with the same rules; static and runtime translation now cover keyword metadata and image alt text. The schema platform exception is limited to the existing `Web, iOS, Android` value.
+- Replaced universal capability and simplicity promises with product-scope wording. Added sales confirmation for unregistered messaging, AI, knowledge, translation, shared-data and workflow details; retained registered plan allowances and the existing confirmation boundaries for channels, certification evidence and service terms.
+- Preserved all eight shared FAQ items per language and their FAQPage JSON-LD. Static checks now also reject empty/untranslated answers, duplicate questions and invalid Question/Answer types; reviewed the complete Arabic question/answer set.
+- Set package and lockfile versions to 3.0.6, updated both AI discovery review markers and added `docs/VALIDATION_3.0.6.md`.
+
+### Verification
+
+- SEO/GEO, public facts, generation drift, headers, static performance, CTA, Pricing, CSS architecture, changed-JavaScript syntax and whitespace checks pass. Both 466-entry translation catalogues pass; terminology/spacing fixtures reject 32 invalid cases and accept 17 valid cases.
+- All 48 visible/schema FAQ pairs match verbatim, and the eight English AI discovery answers match the shared source. Across all 12 core pages, HTML structure and attributes are unchanged except localized keyword content; JSON-LD and visible FAQ remain unchanged from `f02d848`.
+- Playwright quality and visual suites were skipped as authorized because the sandbox's preview-port `EPERM` limitation is already known; no new browser result is claimed. CSS, visual baselines, facts evidence/statuses and deployment configuration are unchanged. No commit, push or deployment was performed.
+
 ## 3.0.5 — 2026-10-31
 
 ### Localized spacing and shared FAQ answers

@@ -1,6 +1,26 @@
 // Idempotent copy revisions for the English source pages consumed by the generator.
 // Keep these outside the HTML outputs so every locale is generated from the same wording.
 const revisions = [
+  // 3.0.6: avoid universal promises and confirm unregistered feature details.
+  ["Everything you need.", "Explore product scope."],
+  ["Nothing you don’t.", "Plan your implementation."],
+  ["A complete communication operating system, designed to feel simple no matter how powerful it becomes.", "Review business messaging, customer operations, apps and extensions; confirm implementation scope with Aliao sales."],
+  ["Everything your team needs, organized in one place.", "Review product areas and confirm implementation requirements with Aliao sales."],
+  ["Everywhere", "Applications"],
+  ["Every conversation,", "Business conversations,"],
+  ["supercharged by AI.", "AI workflows to evaluate."],
+  ["— answers grounded in your workspace", "— confirm knowledge sources with sales"],
+  ["— workspace-grounded responses", "— confirm workspace access with sales"],
+  ["— summarize, reply, translate and search", "— confirm AI workflow scope with sales"],
+  ["Direct messages, groups, channels, voice, video, files and searchable conversations.", "Business messaging; confirm channel, call, file and search capabilities with sales."],
+  ["Direct and group messaging, voice, video, files, search and AI-assisted conversation workflows.", "Customizable business messaging; confirm messaging and AI workflow requirements with sales."],
+  ["Customer service workflows, profiles, groups, CRM and campaign operations share conversation context.", "Customer service and private community operations; confirm shared-data and workflow requirements with sales."],
+  ["Aliao documents direct and group messaging, voice and video, files, search and multi-device access.", "Evaluate business messaging across iOS, Android and Web; confirm calling, search and AI workflow capabilities with sales."],
+  ["Profiles, conversation history, segmentation, lifecycle workflows and private communities are documented within the same product scope.", "Review customer service, private communities and Growth plan CRM; confirm profile, conversation-history and lifecycle workflow scope with sales."],
+  ["Own the relationship. Create exclusive spaces that turn audiences into lasting communities.", "Explore private community operations; confirm workflow requirements with sales."],
+  ["Enterprise Security", "Security requirements"],
+  ["Communicate naturally across teams and customer communities.", "Confirm translation scope and supported languages with sales."],
+  ["Tasks, approvals, announcements and knowledge in context.", "Confirm task, approval and knowledge workflow requirements with sales."],
   ["Connect any system", "Confirm system support with sales"],
   ["HubSpot · Create deal", "Example CRM · Create record"],
   ["</span> Live <button", "</span> Illustrative workflow <button"],

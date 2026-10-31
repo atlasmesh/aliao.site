@@ -2,7 +2,7 @@
 
 > Aliao AI provides customizable business messaging (IM), customer service workflows, private community operations, CRM, marketing automation and AI agent tooling. The site documents hosted plans and private deployment options, with iOS, Android and Web access.
 
-Last reviewed: 2026-10-31 (3.0.5)
+Last reviewed: 2026-10-31 (3.0.6)
 
 ## Canonical pages
 

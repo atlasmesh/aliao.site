@@ -10,26 +10,36 @@ export const decodeText = (value) => value.replace(/&(#x[\da-f]+|#\d+|amp|lt|gt|
 
 export const plainText = (html) => decodeText(html.replace(/<[^>]*>/g, "")).replace(/\s+/g, " ").trim();
 
+export const localizedTextIssues = (raw, lang, location = "text") => {
+  if (lang !== "zh-CN" && lang !== "ar-AE") return [];
+  const issues = [];
+  const text = decodeText(raw).trim();
+  if (!text) return issues;
+  const report = (reason) => issues.push(`${location}: ${reason}: ${text}`);
+  // Horizontal spaces are significant; source indentation between lines is not.
+  if (/\S[\t\p{Zs}]{2,}\S/u.test(text)) report("repeated spaces in localized text");
+  if (lang === "zh-CN" && /\p{Script=Han}\s+(?=[\p{Script=Han}，。！？；：、）】》])|[，。！？；：、（【《]\s+(?=\p{Script=Han})/u.test(text)) {
+    report("isolated space between Chinese words or punctuation");
+  }
+  if (lang === "ar-AE" && /\p{Script=Arabic}/u.test(text) && /\s+[،؛؟.!?:](?:\s|$)|\s+[،؛؟]/u.test(text)) {
+    report("space before Arabic punctuation");
+  }
+  // Agent Studio is a product name. AI Agent(s) is generic copy and must be
+  // translated, including navigation, search keywords and JSON-LD strings.
+  const genericCopy = text.replace(/\bAgent Studio\b/g, "").replace(/\b(?:https?:\/\/|[\w.-]+\.[a-z]{2,}\/)[^\s<>]*/gi, "");
+  const platformIdentifier = location.endsWith(".operatingSystem") && text === "Web, iOS, Android";
+  if (!platformIdentifier && /\b(?:agents?|webhooks?|SLA|Starter|Growth|Enterprise|Web|Messaging|Messenger|Customer Engagement|Customer Success|Private Community|Workspace|Communication Platform|Pricing|Team collaboration)\b/i.test(genericCopy)) {
+    report("untranslated generic terminology");
+  }
+  if (lang === "zh-CN" && /AI\s*(?:代理|机器人)|智能代理/u.test(text)) report("use 智能体 for generic AI agent terminology");
+  return issues;
+};
+
 export const localizationIssues = (html, lang) => {
   if (lang !== "zh-CN" && lang !== "ar-AE") return [];
   const issues = [];
   const checkText = (raw, location) => {
-    const text = decodeText(raw).trim();
-    if (!text) return;
-    const report = (reason) => issues.push(`${location}: ${reason}: ${text}`);
-    // Horizontal spaces are significant; source indentation between lines is not.
-    if (/\S[\t\p{Zs}]{2,}\S/u.test(text)) report("repeated spaces in localized text");
-    if (lang === "zh-CN" && /\p{Script=Han}\s+(?=[\p{Script=Han}，。！？；：、）】》])|[，。！？；：、（【《]\s+(?=\p{Script=Han})/u.test(text)) {
-      report("isolated space between Chinese words or punctuation");
-    }
-    if (lang === "ar-AE" && /\p{Script=Arabic}/u.test(text) && /\s+[،؛؟.!?:](?:\s|$)|\s+[،؛؟]/u.test(text)) {
-      report("space before Arabic punctuation");
-    }
-    const genericCopy = text.replace(/\b(?:Agent Studio|AI Agent)\b/g, "");
-    // Keep schema platform identifiers and legacy search keyword inventories.
-    if (location !== "keywords" && !location.endsWith(".operatingSystem") && /\b(?:agents?|webhooks?|SLA|Starter|Growth|Web)\b/i.test(genericCopy)) {
-      report("untranslated generic terminology");
-    }
+    issues.push(...localizedTextIssues(raw, lang, location));
   };
 
   const prose = html.replace(/<!--[\s\S]*?-->|<(script|style|pre|code)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
