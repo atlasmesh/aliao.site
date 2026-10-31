@@ -1,7 +1,7 @@
 # Aliao AI Website Upgrade Plan
 
-Updated: 2026-10-08
-Current target: **3.0 Investor-grade website — Round 5 architecture cleanup**
+Updated: 2026-10-30
+Current target: **3.0.1 — channel-claim compliance tightening complete; browser verification pending**
 
 ## Goal
 
@@ -44,6 +44,13 @@ tests/quality/              Route, WCAG and keyboard release gates
 | 3.0-R3 | Investor-grade UI polish, shared capability cards, responsive accessibility and RTL | Source complete; browser gates require CI because the local sandbox rejects the preview listener with `EPERM` |
 | 3.0-R4 | Static performance and accessibility cleanup, deferred analytics and shared third-party runtime | Source complete; browser gates require CI because the local sandbox rejects the preview listener with `EPERM` |
 | 3.0-R5 | Generator metadata model, public-facts registry, font consistency and dead-code/resource cleanup | Source complete; deterministic non-browser gates run locally, while browser gates remain CI-owned |
+| 3.0.1 | Cautious channel copy, shared localized FAQ/schema and aligned public-facts/AI discovery boundaries | Compliance tightening complete; static gates pass; quality/visual suites blocked by local preview `EPERM` |
+
+## 3.0.1 compliance tightening
+
+- Native messaging and API/webhook/plugin/MCP extensions replace unsupported channel availability assertions; specific channel availability and integration status must be confirmed with Aliao sales. Six channel records remain `needs-founder-evidence`.
+- Shared FAQ generation preserves exact visible/schema text, one FAQPage per homepage/FAQ page and locale-specific `inLanguage`. Metadata, pricing, deployment choices, CSS, deployment configuration, `.assetsignore` and visual baselines are unchanged.
+- Validation is recorded in `docs/VALIDATION_3.0.1.md`. Browser gates still require a permitted preview environment; this iteration is not committed, pushed or deployed.
 
 ## Migration rules
 

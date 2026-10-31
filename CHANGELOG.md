@@ -2,6 +2,22 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 3.0.1 — 2026-10-30
+
+### Channel claims and evidence boundaries
+
+- Replaced the homepage channel badges and campaign channel labels with native messaging, integration surfaces and neutral workflow examples. Homepage and Features copy now require sales confirmation of specific channel availability and integration status.
+- Updated the channel answer only in the shared `faqItems` source and its translation catalogue, then regenerated English, Simplified Chinese and UAE Arabic pages. Visible FAQ answers and FAQPage JSON-LD remain identical.
+- Reworded all six pending channel facts as confirmation requirements, retained `needs-founder-evidence`, and aligned consuming page paths and both AI discovery files with that boundary.
+- Set package and lockfile versions to 3.0.1. Metadata, production domain, pricing, deployment options, CSS, runtime behaviour, deployment configuration, asset exclusions and visual baselines are unchanged.
+
+### Verification
+
+- Generation is deterministic; facts, SEO/GEO, CTA, Pricing, CSS architecture, performance, headers, changed-JavaScript syntax and whitespace checks pass.
+- HTML/JSON parsing confirms all 36 visible FAQ question/answer pairs match schema exactly, with one FAQPage per homepage/FAQ page, none on Features/Pricing, and correct `en`, `zh-CN` and `ar-AE` languages across the 12 core routes.
+- Quality and visual suites cannot start because the local preview listener receives `EPERM` on `127.0.0.1:4175`. Browser review remains outstanding; no baseline was changed. See `docs/VALIDATION_3.0.1.md`.
+- Work remains uncommitted on `upgrade/3.0-investor-grade`; no push or deployment was performed.
+
 ## 3.0.0 (in progress) — 2026-10-09
 
 ### Investor-grade UI polish

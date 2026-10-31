@@ -50,42 +50,42 @@
   },
   {
     "id": "channel-whatsapp",
-    "claim": "WhatsApp is a customer channel.",
+    "claim": "Confirm availability and integration status for WhatsApp with Aliao sales.",
     "evidence": "faq.html",
-    "pages": ["index.html", "features.html", "faq.html"],
+    "pages": ["index.html", "faq.html"],
     "status": "needs-founder-evidence"
   },
   {
     "id": "channel-telegram",
-    "claim": "Telegram is a customer channel.",
+    "claim": "Confirm availability and integration status for Telegram with Aliao sales.",
     "evidence": "faq.html",
-    "pages": ["index.html", "features.html", "faq.html"],
+    "pages": ["index.html", "faq.html"],
     "status": "needs-founder-evidence"
   },
   {
     "id": "channel-email",
-    "claim": "Email is a customer channel.",
+    "claim": "Confirm availability and integration status for email with Aliao sales.",
     "evidence": "faq.html",
-    "pages": ["index.html", "features.html", "faq.html"],
+    "pages": ["index.html", "faq.html"],
     "status": "needs-founder-evidence"
   },
   {
     "id": "channel-sms",
-    "claim": "SMS is a customer channel.",
+    "claim": "Confirm availability and integration status for SMS with Aliao sales.",
     "evidence": "faq.html",
-    "pages": ["index.html", "features.html", "faq.html"],
+    "pages": ["index.html", "faq.html"],
     "status": "needs-founder-evidence"
   },
   {
     "id": "channel-push",
-    "claim": "Push notifications are a customer channel.",
+    "claim": "Confirm availability and integration status for push notifications with Aliao sales.",
     "evidence": "faq.html",
     "pages": ["index.html", "faq.html"],
     "status": "needs-founder-evidence"
   },
   {
     "id": "channel-in-app",
-    "claim": "In-app conversations are a customer channel.",
+    "claim": "Confirm availability and integration status for in-app conversations with Aliao sales.",
     "evidence": "faq.html",
     "pages": ["index.html", "faq.html"],
     "status": "needs-founder-evidence"

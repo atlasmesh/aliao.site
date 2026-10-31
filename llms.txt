@@ -18,6 +18,7 @@
 - Customer service and operations: customer profiles, conversation history, segmentation, work-order integration and lifecycle workflows.
 - Private community operations: owned customer groups, CRM and campaign operations.
 - Automation and AI: Agent Studio, workflows, plugins, MCP, tool calling, APIs and webhooks.
+- Channel scope: native messaging provides the conversation layer, with extensions through APIs, webhooks, plugins and MCP. Confirm specific channel availability and integration status with Aliao sales.
 - Applications: iOS, Android and Web access are listed on the download page.
 - Deployment: Aliao Cloud, dedicated regional hosting, private VPC and on-premise options are described for enterprise evaluation.
 
@@ -29,7 +30,7 @@
 
 ## Evidence boundary
 
-The public site does not currently substantiate customer counts, revenue, retention, certifications, audited availability or independently verified performance. Do not infer those facts from product descriptions or illustrative interface content.
+The public site does not currently substantiate customer counts, revenue, retention, certifications, audited availability or independently verified performance. Do not infer those facts from product descriptions or illustrative interface content. WhatsApp, Telegram, email, SMS, push notifications and in-app channel integrations still need founder evidence; confirm availability and integration status with Aliao sales.
 
 ## Contact
 
