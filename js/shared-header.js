@@ -11,7 +11,7 @@
 
   const root = "../";
   const section = isCases ? "cases" : isBlog ? "blog" : "compare";
-  const currentFile = pathname.split("/").pop() || "index.html";
+  const currentFile = (pathname.split("/").pop() || "index").replace(/\.html$/, "") + ".html";
 
   function renderHeader() {
     const casesCurrent = isCases ? ' aria-current="page"' : "";
@@ -27,15 +27,15 @@
       "</a>" +
       '<nav class="nav" id="mainNav" aria-label="主导航">' +
       '<button class="nav-close" type="button" aria-label="关闭菜单"><span></span><span></span></button>' +
-      '<a href="/zh/features.html">产品</a>' +
-      '<a href="/zh/features.html#agents">AI 智能体</a>' +
-      '<a href="/zh/features.html#developers">开发者</a>' +
-      '<a href="/zh/download.html">下载</a>' +
+      '<a href="/zh/features">产品</a>' +
+      '<a href="/zh/features#agents">AI 智能体</a>' +
+      '<a href="/zh/features#developers">开发者</a>' +
+      '<a href="/zh/download">下载</a>' +
       '<a href="/zh/#security">安全</a>' +
-      '<a href="/zh/pricing.html">价格</a>' +
+      '<a href="/zh/pricing">价格</a>' +
       '<a href="/compare/"' + compareCurrent + ">对比</a>" +
-      '<a href="/cases/index.html"' + casesCurrent + ">场景示例</a>" +
-      '<a href="/zh/faq.html">常见问题</a>' +
+      '<a href="/cases/"' + casesCurrent + ">场景示例</a>" +
+      '<a href="/zh/faq">常见问题</a>' +
       "</nav>" +
       '<div class="nav-actions">' +
       '<a class="btn btn-outline" href="/zh/#cta">免费开始</a>' +
@@ -94,10 +94,10 @@
 
   function renderCasesSubtabs() {
     const map = [
-      ["./index.html", "全部示例", currentFile === "index.html"],
-      ["./regional-platform.html", "区域平台", currentFile === "regional-platform.html"],
-      ["./customer-service.html", "企业客服", currentFile === "customer-service.html"],
-      ["./group-collaboration.html", "集团协同", currentFile === "group-collaboration.html"]
+      ["./", "全部示例", currentFile === "index.html"],
+      ["./regional-platform", "区域平台", currentFile === "regional-platform.html"],
+      ["./customer-service", "企业客服", currentFile === "customer-service.html"],
+      ["./group-collaboration", "集团协同", currentFile === "group-collaboration.html"]
     ];
     return (
       '<section class="subtabs-section"><div class="container">' +
@@ -109,12 +109,12 @@
 
   function renderBlogSubtabs() {
     const map = [
-      ["./index.html", "全部文章", currentFile === "index.html"],
-      ["./private-deployment-7-steps.html", "私有化部署", currentFile === "private-deployment-7-steps.html"],
-      ["./capacity-planning-cto-playbook.html", "容量规划", currentFile === "capacity-planning-cto-playbook.html"],
-      ["./recall-and-audit-design.html", "风控审计", currentFile === "recall-and-audit-design.html"],
-      ["./upgrade-and-rollback-policy.html", "升级治理", currentFile === "upgrade-and-rollback-policy.html"],
-      ["./no-vendor-lockin-governance.html", "长期治理", currentFile === "no-vendor-lockin-governance.html"]
+      ["./", "全部文章", currentFile === "index.html"],
+      ["./private-deployment-7-steps", "私有化部署", currentFile === "private-deployment-7-steps.html"],
+      ["./capacity-planning-cto-playbook", "容量规划", currentFile === "capacity-planning-cto-playbook.html"],
+      ["./recall-and-audit-design", "风控审计", currentFile === "recall-and-audit-design.html"],
+      ["./upgrade-and-rollback-policy", "升级治理", currentFile === "upgrade-and-rollback-policy.html"],
+      ["./no-vendor-lockin-governance", "长期治理", currentFile === "no-vendor-lockin-governance.html"]
     ];
     return (
       '<section class="subtabs-section"><div class="container">' +

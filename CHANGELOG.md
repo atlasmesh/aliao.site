@@ -2,6 +2,22 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 3.1.0 (pending approval) canonical URL unification
+
+- Generate extensionless canonical, hreflang (including x-default), Open Graph, structured-data, sitemap, AI discovery and internal navigation URLs. Keep directory indexes at `/zh/`, `/ar/`, `/blog/`, `/cases/` and `/compare/`, and the homepage at `https://aliao.site/`. Runtime navigation and error-page links follow the same rule.
+- Keep `pricing.html`, the current full multilingual-family pricing source, served directly at `/pricing`. Remove `pricing/index.html`, which contained only a noindex meta-refresh/JavaScript redirect to `/pricing.html#enterprise-contact`; it had no pricing content and conflicted with the file route. The generator removes this obsolete stub and checks against its reintroduction.
+- Add Worker 301 redirects for `.html`, `/index.html` and nested `/index.html` requests before the asset binding, preserving query strings. HTTP/www requests still redirect to `https://aliao.site`, combining HTML normalization in the same hop. Explicitly configure `assets.html_handling` as `auto-trailing-slash`.
+- Share extensionless file/directory resolution between the local preview and the new `check:canonical` CI gate. Check every sitemap URL for a direct 200 and matching self-canonical, plus public-page metadata, schema, internal links and AI discovery links. Test the actual Worker source, query preservation, asset pass-through and runtime resource navigation without requiring sockets.
+- Update SEO, CTA, pricing, header and Playwright route checks. Generate HTML revalidation header rules for the final URLs and have the header audit respect publication exclusions. Regenerate the external asset inventory.
+- Preserve prices, plan allowances, CTA wording, commercial claims and the complete public-facts registry. Package and discovery review versions remain at the approved 3.0.10 version while this change is pending approval.
+
+### Verification
+
+- Generation/drift, SEO/GEO, 12 SEO regression groups, six canonical/Worker regression groups, CTA, pricing, CSS architecture, JavaScript syntax, facts, headers, performance and asset checks pass. All 48 core and 28 comparison FAQ/schema pairs match.
+- Static canonical checks cover all 32 sitemap URLs and 35 public HTML pages. The HTTP phase of `check:canonical` stops at `listen EPERM` because the sandbox denies local ports; the same 32 routes pass through the actual Worker with the preview asset resolver in the socket-free tests. Playwright was not run, as requested; no live HTTP or browser pass is claimed.
+- The asset-audit freshness comparison against HEAD reports the expected pending inventory changes (80 to 83 source files, 36 to 35 public HTML files); repeated audit generation is stable. The updated report is included for review without committing it.
+- All 35 retained public page bodies and their non-URL schema content match the branch baseline after URL normalization. No commit, push, checkout, stash or deployment was performed.
+
 ## 3.0.10 — 2026-11-01
 
 ### Search metadata, verification and asset routing

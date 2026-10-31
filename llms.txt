@@ -9,10 +9,10 @@ Last reviewed: 2026-11-01 (3.0.10)
 - [English overview](https://aliao.site/): Primary English product overview.
 - [简体中文](https://aliao.site/zh/): Simplified Chinese product overview.
 - [العربية — UAE](https://aliao.site/ar/): Arabic product overview for UAE audiences.
-- [Features](https://aliao.site/features.html): Messaging, customer operations, automation, APIs and deployment capabilities.
-- [Pricing](https://aliao.site/pricing.html): Published plan prices and allowances; confirm current billing and Enterprise deployment terms with sales.
-- [FAQ](https://aliao.site/faq.html): Eight answers about product scope, channels, data controls, integrations, deployment, plan allowances and the limits of demonstration evidence.
-- [Apps](https://aliao.site/download.html): iOS, Android, Web and management access options; confirm current channels, versions, accounts and availability with Aliao sales.
+- [Features](https://aliao.site/features): Messaging, customer operations, automation, APIs and deployment capabilities.
+- [Pricing](https://aliao.site/pricing): Published plan prices and allowances; confirm current billing and Enterprise deployment terms with sales.
+- [FAQ](https://aliao.site/faq): Eight answers about product scope, channels, data controls, integrations, deployment, plan allowances and the limits of demonstration evidence.
+- [Apps](https://aliao.site/download): iOS, Android, Web and management access options; confirm current channels, versions, accounts and availability with Aliao sales.
 
 ## Product scope documented on the site
 
@@ -36,8 +36,8 @@ The public site does not currently substantiate customer counts, revenue, retent
 
 ## Localized pages
 
-- 简体中文: [功能](https://aliao.site/zh/features.html), [价格](https://aliao.site/zh/pricing.html), [常见问题](https://aliao.site/zh/faq.html), [应用访问](https://aliao.site/zh/download.html).
-- العربية: [الميزات](https://aliao.site/ar/features.html), [الأسعار](https://aliao.site/ar/pricing.html), [الأسئلة الشائعة](https://aliao.site/ar/faq.html), [التطبيقات](https://aliao.site/ar/download.html).
+- 简体中文: [功能](https://aliao.site/zh/features), [价格](https://aliao.site/zh/pricing), [常见问题](https://aliao.site/zh/faq), [应用访问](https://aliao.site/zh/download).
+- العربية: [الميزات](https://aliao.site/ar/features), [الأسعار](https://aliao.site/ar/pricing), [الأسئلة الشائعة](https://aliao.site/ar/faq), [التطبيقات](https://aliao.site/ar/download).
 
 Chinese-only [evaluation examples](https://aliao.site/cases/), [technical articles](https://aliao.site/blog/) and [selection references](https://aliao.site/compare/) describe evaluation topics. They do not establish delivered customer projects, measured results, integration availability or certifications. Confirm evidence, implementation scope and service terms with Aliao sales.
 

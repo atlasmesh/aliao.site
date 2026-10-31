@@ -23,7 +23,7 @@ const facts = JSON.parse(read("data/public-facts.json"));
 test("all 15 multilingual metadata sets pass, including reordered attributes and decoded entities", () => {
   for (const locale of locales) {
     for (const name of ["index", "features", "faq", "pricing", "download"]) {
-      const route = name === "index" ? "/" : `/${name}.html`;
+      const route = name === "index" ? "/" : `/${name}`;
       const model = { ...locale, route, canonical: `https://aliao.site${locale.prefix}${route}` };
       assert.deepEqual(check(read(`${locale.prefix.slice(1) || "."}/${name}.html`), model), []);
     }
@@ -51,7 +51,7 @@ test("missing, empty or duplicate required metadata cannot silently pass", () =>
 test("wrong destinations, social copy, assets, locales and excessive lengths fail", () => {
   const mutations = [
     (s) => s.replace('<link rel="canonical" href="https://aliao.site/"', '<link rel="canonical" href="https://aliao.site/zh/"'),
-    (s) => s.replace('hreflang="ar-AE" href="https://aliao.site/ar/"', 'hreflang="ar-AE" href="https://aliao.site/ar/faq.html"'),
+    (s) => s.replace('hreflang="ar-AE" href="https://aliao.site/ar/"', 'hreflang="ar-AE" href="https://aliao.site/ar/faq"'),
     (s) => s.replace('hreflang="en"', 'hreflang="fr"'),
     (s) => s.replace('content="zh_CN"', 'content="ar_AE"'),
     (s) => s.replace('content="summary_large_image"', 'content="summary"'),
@@ -233,7 +233,7 @@ test("localized page families retain matching structure, CTA destinations and si
       assert.deepEqual(links(source), links(english), `${prefix}/${name} CTAs`);
       for (const tag of source.match(/<a\b[^>]*data-locale-link="[^"]+"[^>]*>/g)) {
         const href = tag.match(/href="([^"]+)"/)[1];
-        assert.ok(name === "index" ? /\/$/.test(href) : href.endsWith(`/${name}.html`), tag);
+        assert.ok(name === "index" ? /\/$/.test(href) : href.endsWith(`/${name}`), tag);
       }
     }
   }

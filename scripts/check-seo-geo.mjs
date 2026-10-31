@@ -16,10 +16,10 @@ const localeRoutes = [
 ];
 const pageFamilies = [
   { source: "index.html", route: "/", faq: true, phrase: { en: "Custom and Hosted", "zh-CN": "定制与托管的", "ar-AE": "أنظمة مراسلة أعمال" } },
-  { source: "features.html", route: "/features.html", breadcrumb: true },
-  { source: "faq.html", route: "/faq.html", faq: true, breadcrumb: true },
-  { source: "pricing.html", route: "/pricing.html", breadcrumb: true },
-  { source: "download.html", route: "/download.html", breadcrumb: true },
+  { source: "features.html", route: "/features", breadcrumb: true },
+  { source: "faq.html", route: "/faq", faq: true, breadcrumb: true },
+  { source: "pricing.html", route: "/pricing", breadcrumb: true },
+  { source: "download.html", route: "/download", breadcrumb: true },
 ];
 const pages = localeRoutes.flatMap((locale) => pageFamilies.map((page) => ({
   ...page,
@@ -130,7 +130,7 @@ for (const page of pages) {
   if (webPage?.name !== title) failures.push(`${page.file}: title and WebPage name mismatch`);
   if (webPage?.description !== description) failures.push(`${page.file}: meta and WebPage description mismatch`);
   if (application?.description !== description) failures.push(`${page.file}: meta and SoftwareApplication description mismatch`);
-  const localeHome = page.canonical.replace(/(?:features|faq|pricing|download)\.html$/, "");
+  const localeHome = page.canonical.replace(/(?:features|faq|pricing|download)$/, "");
   if (website?.url !== localeHome) failures.push(`${page.file}: WebSite locale URL mismatch`);
   if (webPage?.url !== page.canonical) failures.push(`${page.file}: WebPage canonical mismatch`);
   if (webPage?.inLanguage !== page.lang) failures.push(`${page.file}: WebPage language mismatch`);
@@ -186,7 +186,7 @@ for (const file of ["js/main.js", "js/shared-header.js"]) {
 
 const normalizeHref = (href) => href.replace(/^\/(?:zh|ar)(?=\/)/, "");
 const textContent = (value) => value.replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
-const requiredNavigationTargets = ["/features.html", "/download.html", "/pricing.html", "/faq.html", "/cases/", "/blog/"];
+const requiredNavigationTargets = ["/features", "/download", "/pricing", "/faq", "/cases/", "/blog/"];
 
 for (const locale of localeRoutes) {
   const homepageFile = locale.root ? `${locale.root}/index.html` : "index.html";

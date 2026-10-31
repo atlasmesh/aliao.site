@@ -15,12 +15,12 @@ test("homepage desktop", async ({ page }) => {
 });
 
 test("pricing desktop full page", async ({ page }) => {
-  await prepare(page, "/pricing.html", { width: 1440, height: 1000 });
+  await prepare(page, "/pricing", { width: 1440, height: 1000 });
   await expect(page).toHaveScreenshot("pricing-desktop-full.png", { fullPage: true });
 });
 
 test("FAQ mobile navigation", async ({ page }) => {
-  await prepare(page, "/faq.html", { width: 390, height: 844 });
+  await prepare(page, "/faq", { width: 390, height: 844 });
   await page.getByRole("button", { name: "Open navigation" }).click();
   await expect(page.locator("#mobileNav")).toBeVisible();
   await expect(page).toHaveScreenshot("faq-mobile-menu.png");

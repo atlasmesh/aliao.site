@@ -42,6 +42,8 @@ jobs:
         run: |
           bash scripts/check-seo.sh
           node scripts/check-seo-geo.mjs
+          node --test scripts/test-seo-geo.mjs
+          npm run check:canonical
           bash scripts/check-cta.sh
           bash scripts/check-pricing-structure.sh
           bash scripts/check-pricing.sh

@@ -16,10 +16,10 @@
     androidDownload: "https://app.7688.us/jianliao",
     consoleDemo: "https://web.jianliao.net",
     webDemo: "https://app.aliao.site/",
-    consoleBlocked: "/403.html",
+    consoleBlocked: "/403",
     docs: "https://docs.aliao.site",
     telegram: "https://t.me/aliaoai",
-    notice: "/index.html#faq"
+    notice: "/#faq"
   };
   const WECHAT_ID = "jianliao_im";
 

@@ -43,7 +43,7 @@ else
     error "$PRICING_FILE missing enterprise ribbon"
   fi
   must_have "$PRICING_FILE" '<li><i class="icon-check"></i>' "check icons in features"
-  must_have "$PRICING_FILE" 'href="/pricing.html#enterprise-contact"' "canonical pricing anchor links"
+  must_have "$PRICING_FILE" 'href="/pricing#enterprise-contact"' "canonical pricing anchor links"
 fi
 
 echo "Checking pricing style guards..."

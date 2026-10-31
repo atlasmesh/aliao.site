@@ -1,3 +1,3 @@
 (function () {
-  window.location.replace("./pricing.html");
+  window.location.replace("./pricing");
 })();

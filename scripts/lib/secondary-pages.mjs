@@ -1,7 +1,8 @@
+import { canonicalPath } from "./canonical-urls.mjs";
 import { plainText } from "./localization-checks.mjs";
 import { attributes } from "./seo-geo-checks.mjs";
 
-// Existing Chinese-only resources keep their URLs. Do not advertise translations
+// Existing Chinese-only resources keep their language and content. Do not advertise translations
 // that do not exist. Copy lives in those source pages; metadata/schema are derived.
 export const secondaryPages = [
   ["blog/index.html", "Aliao AI｜部署与治理技术文章", "Aliao AI部署与治理文章，提供私有化部署、容量规划、审计与升级治理的评估参考；产品实施范围、性能与服务条款需向销售确认。"],
@@ -24,9 +25,9 @@ export const secondaryPages = [
 ].map(([file, title, description]) => ({
   file, title, article: !file.endsWith("/index.html"),
   description,
-  route: `/${file.replace(/index\.html$/, "")}`,
+  route: canonicalPath(`/${file}`),
   lang: "zh-CN", ogLocale: "zh_CN",
-  canonical: `https://aliao.site/${file.replace(/index\.html$/, "")}`,
+  canonical: `https://aliao.site${canonicalPath(`/${file}`)}`,
 }));
 
 export const secondaryLocales = [{ lang: "zh-CN", prefix: "", hreflang: "zh-CN", ogLocale: "zh_CN" }];

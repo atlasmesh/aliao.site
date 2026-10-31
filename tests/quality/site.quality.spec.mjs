@@ -9,12 +9,12 @@ const BASE_LOCAL_TRANSFER_BUDGET = 260_000;
 const LOCAL_TRANSFER_BUDGET = BASE_LOCAL_TRANSFER_BUDGET + fs.statSync("fonts/fonts.css").size;
 
 const coreRoutes = [
-  "/", "/features.html", "/faq.html", "/pricing.html",
-  "/zh/", "/zh/features.html", "/zh/faq.html", "/zh/pricing.html",
-  "/ar/", "/ar/features.html", "/ar/faq.html", "/ar/pricing.html",
+  "/", "/features", "/faq", "/pricing",
+  "/zh/", "/zh/features", "/zh/faq", "/zh/pricing",
+  "/ar/", "/ar/features", "/ar/faq", "/ar/pricing",
 ];
 
-const auditRoutes = ["/", "/features.html", "/faq.html", "/pricing.html", "/ar/"];
+const auditRoutes = ["/", "/features", "/faq", "/pricing", "/ar/"];
 
 const openWithDiagnostics = async (page, route) => {
   const failures = [];
@@ -75,7 +75,7 @@ for (const route of auditRoutes) {
 
 test("keyboard navigation opens and closes the mobile menu", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await openWithDiagnostics(page, "/faq.html");
+  await openWithDiagnostics(page, "/faq");
   await page.keyboard.press("Tab");
   await expect(page.locator(".skip-link")).toBeFocused();
   await page.getByRole("button", { name: "Open navigation" }).focus();

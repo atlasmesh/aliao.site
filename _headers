@@ -10,28 +10,113 @@
   Referrer-Policy: strict-origin-when-cross-origin
 
 # HTML: always revalidate so content and metadata updates are not held back.
+# Route list maintained by npm run generate.
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
 
 /
   Cache-Control: public, max-age=0, must-revalidate
 
+/403
+  Cache-Control: public, max-age=0, must-revalidate
+
+/404
+  Cache-Control: public, max-age=0, must-revalidate
+
+/405
+  Cache-Control: public, max-age=0, must-revalidate
+
 /ar/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ar/download
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ar/faq
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ar/features
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ar/pricing
   Cache-Control: public, max-age=0, must-revalidate
 
 /blog/
   Cache-Control: public, max-age=0, must-revalidate
 
+/blog/capacity-planning-cto-playbook
+  Cache-Control: public, max-age=0, must-revalidate
+
+/blog/no-vendor-lockin-governance
+  Cache-Control: public, max-age=0, must-revalidate
+
+/blog/private-deployment-7-steps
+  Cache-Control: public, max-age=0, must-revalidate
+
+/blog/recall-and-audit-design
+  Cache-Control: public, max-age=0, must-revalidate
+
+/blog/upgrade-and-rollback-policy
+  Cache-Control: public, max-age=0, must-revalidate
+
 /cases/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/cases/customer-service
+  Cache-Control: public, max-age=0, must-revalidate
+
+/cases/group-collaboration
+  Cache-Control: public, max-age=0, must-revalidate
+
+/cases/regional-platform
   Cache-Control: public, max-age=0, must-revalidate
 
 /compare/
   Cache-Control: public, max-age=0, must-revalidate
 
-/pricing/
+/compare/blu-ying-rongyun-huanxin
+  Cache-Control: public, max-age=0, must-revalidate
+
+/compare/customer-message-migration
+  Cache-Control: public, max-age=0, must-revalidate
+
+/compare/haiou-wildfire-xiaotian
+  Cache-Control: public, max-age=0, must-revalidate
+
+/compare/lanxin-qiananxin-qiliantong
+  Cache-Control: public, max-age=0, must-revalidate
+
+/compare/secret-message-suite
+  Cache-Control: public, max-age=0, must-revalidate
+
+/compare/workplus-lansin-360
+  Cache-Control: public, max-age=0, must-revalidate
+
+/download
+  Cache-Control: public, max-age=0, must-revalidate
+
+/faq
+  Cache-Control: public, max-age=0, must-revalidate
+
+/features
+  Cache-Control: public, max-age=0, must-revalidate
+
+/pricing
   Cache-Control: public, max-age=0, must-revalidate
 
 /zh/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/zh/download
+  Cache-Control: public, max-age=0, must-revalidate
+
+/zh/faq
+  Cache-Control: public, max-age=0, must-revalidate
+
+/zh/features
+  Cache-Control: public, max-age=0, must-revalidate
+
+/zh/pricing
   Cache-Control: public, max-age=0, must-revalidate
 
 # Unversioned static files: short lifetime so changes can still be rolled out.

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const faqRoutes = ["/", "/faq.html", "/zh/", "/zh/faq.html", "/ar/", "/ar/faq.html"];
+const faqRoutes = ["/", "/faq", "/zh/", "/zh/faq", "/ar/", "/ar/faq"];
 
 for (const route of faqRoutes) {
   test(`${route} FAQ text matches FAQPage JSON-LD verbatim`, async ({ page }) => {

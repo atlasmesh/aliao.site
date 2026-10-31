@@ -26,7 +26,7 @@ url_for_path() {
     return
   fi
 
-  printf '%s/%s\n' "$BASE_URL" "$rel_path"
+  printf '%s/%s\n' "$BASE_URL" "${rel_path%.html}"
 }
 
 must_have() {

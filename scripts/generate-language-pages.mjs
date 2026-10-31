@@ -5,6 +5,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { applyCoreTemplates, buildStructuredData, renderFaqMarkdown } from "./lib/core-components.mjs";
+import { canonicalPath, canonicalUrl, normalizeHtmlUrls, normalizeDiscoveryUrls, siteOrigin } from "./lib/canonical-urls.mjs";
 import { localizedTextIssues } from "./lib/localization-checks.mjs";
 import { applySecondaryMetadata, secondaryPages } from "./lib/secondary-pages.mjs";
 
@@ -54,7 +55,7 @@ const pages = {
   download: {
     source: "download.html",
     template: "scripts/templates/download.html",
-    relPath: "/download.html",
+    relPath: "/download",
     localeMeta(locale) {
       return {
         title: locale === "zh" ? "Aliao AI｜应用下载与访问确认" : locale === "ar" ? "Aliao AI — تنزيل التطبيقات وتأكيد الوصول" : "Aliao AI — App Downloads & Access Review",
@@ -81,7 +82,7 @@ const pages = {
   },
   features: {
     source: "features.html",
-    relPath: "/features.html",
+    relPath: "/features",
     localeMeta(locale) {
       return {
         title: locale === "zh" ? "Aliao AI｜企业IM、客服系统与私域运营功能" : locale === "ar" ? "Aliao AI — ميزات مراسلة الأعمال وخدمة العملاء" : "Aliao AI — IM, Customer Service & Community Features",
@@ -97,7 +98,7 @@ const pages = {
   },
   faq: {
     source: "faq.html",
-    relPath: "/faq.html",
+    relPath: "/faq",
     localeMeta(locale) {
       return {
         title: locale === "zh" ? "Aliao AI｜企业即时通讯、套餐与部署常见问题" : locale === "ar" ? "Aliao AI — أسئلة مراسلة الأعمال والباقات والنشر" : "Aliao AI — Business IM, Plans & Deployment FAQ",
@@ -113,7 +114,7 @@ const pages = {
   },
   pricing: {
     source: "pricing.html",
-    relPath: "/pricing.html",
+    relPath: "/pricing",
     localeMeta(locale) {
       return {
         title: locale === "zh" ? "Aliao AI｜企业IM价格与私有化部署" : locale === "ar" ? "Aliao AI — أسعار مراسلة الأعمال والنشر الخاص" : "Aliao AI — Business IM Pricing & Private Deployment",
@@ -169,7 +170,7 @@ const localizeLinks = (html, localeRoot) => {
   return html
     .replace(/href="\/index\.html#([^"]*)"/g, `href="${prefix ? `${prefix}/` : "/"}#$1"`)
     .replace(/href="\/#([^"]*)"/g, `href="${prefix || ""}/#$1"`)
-    .replace(/href="\/(features|faq|pricing|download)\.html(#[^"]*)?"/g, (_m, p1, p2) => `href="${prefix || ""}/${p1}.html${p2 || ""}"`)
+    .replace(/href="\/(features|faq|pricing|download)(?:\.html)?([?#][^"]*)?"/g, (_m, p1, p2) => `href="${prefix || ""}/${p1}${p2 || ""}"`)
     .replace(/href="\/"(?![^>]*data-locale-link="en")/g, `href="${localeRootHome}"`)
     ;
 };
@@ -324,6 +325,7 @@ for (const localeKey of Object.keys(locales)) {
       const route = canonicalFor(key, page.relPath).replace("https://aliao.site", "");
       return tag.replace(/href="[^"]*"/, `href="${route}"`);
     });
+    html = normalizeHtmlUrls(html, model.canonical);
     html = translateHtml(html, translate);
     html = html.replace(/(<span data-current-language>)[^<]*(<\/span>)/g,
       `$1${localeKey === "zh" ? "中文" : localeKey === "ar" ? "العربية" : "EN"}$2`);
@@ -351,7 +353,7 @@ for (const localeKey of Object.keys(locales)) {
 for (const page of secondaryPages) {
   const outputPath = path.join(projectDir, page.file);
   const source = fs.readFileSync(outputPath, "utf8");
-  const output = applySecondaryMetadata(source, page);
+  const output = applySecondaryMetadata(normalizeHtmlUrls(source, page.canonical), page);
   if (checkMode) {
     if (source !== output) drift.push(page.file);
   } else {
@@ -360,17 +362,77 @@ for (const page of secondaryPages) {
   }
 }
 
-const discoveryPath = path.join(projectDir, "llms-full.txt");
-const discoverySource = fs.readFileSync(discoveryPath, "utf8");
-const answersSection = /## Direct answers\n[\s\S]*?(?=\n## Evidence boundary)/;
-if (!answersSection.test(discoverySource)) throw new Error("llms-full.txt: missing Direct answers section");
-const discoveryOutput = discoverySource.replace(answersSection, () => `## Direct answers\n\n${renderFaqMarkdown()}\n`);
-if (checkMode) {
-  if (discoverySource !== discoveryOutput) drift.push("llms-full.txt FAQ");
-} else {
-  fs.writeFileSync(discoveryPath, discoveryOutput);
-  console.log("Generated llms-full.txt FAQ");
+// These files are also maintained by generation so URL fixes cannot drift.
+const updateFile = (file, transform) => {
+  const target = path.join(projectDir, file);
+  const source = fs.readFileSync(target, "utf8");
+  const output = transform(source);
+  if (checkMode) {
+    if (source !== output) drift.push(file);
+  } else if (source !== output) {
+    fs.writeFileSync(target, output);
+    console.log(`Generated URLs: ${file}`);
+  }
+};
+
+// pricing.html is the current full pricing page. The old directory index was
+// only a noindex/meta-refresh stub and conflicts with /pricing asset routing.
+const obsoletePricingIndex = path.join(projectDir, "pricing/index.html");
+if (fs.existsSync(obsoletePricingIndex)) {
+  if (checkMode) drift.push("obsolete pricing/index.html conflicts with /pricing");
+  else {
+    fs.unlinkSync(obsoletePricingIndex);
+    console.log("Removed obsolete pricing/index.html redirect stub");
+  }
 }
+
+for (const file of ["403.html", "404.html", "405.html"]) {
+  updateFile(file, (source) => normalizeHtmlUrls(source, `${siteOrigin}${canonicalPath(`/${file}`)}`));
+}
+
+// Runtime navigation has both HTML hrefs and quoted route literals. Keep its
+// filename comparison keys intact and adapt pathname detection to clean URLs.
+for (const file of ["js/shared-header.js", "js/main.js", "js/pricingd-redirect.js"]) {
+  updateFile(file, (source) => {
+    const base = `${siteOrigin}${file === "js/shared-header.js" ? "/blog/" : "/"}`;
+    let output = normalizeHtmlUrls(source, base).replace(/(["'])(\.?\.?\/[^"']*\.html(?:[?#][^"']*)?)\1/g,
+      (_match, quote, value) => {
+        // Relative subtab routes are reused for both /blog/ and /cases/.
+        const clean = value.startsWith(".")
+          ? value.replace(/index\.html(?=[?#]|$)/, "").replace(/\.html(?=[?#]|$)/, "")
+          : canonicalUrl(value, base);
+        return `${quote}${clean}${quote}`;
+      });
+    if (file === "js/shared-header.js") {
+      output = output.replace('pathname.split("/").pop() || "index.html"',
+        '(pathname.split("/").pop() || "index").replace(/\\.html$/, "") + ".html"');
+    }
+    return output;
+  });
+}
+
+for (const file of ["llms.txt", "llms-full.txt"]) {
+  updateFile(file, (source) => {
+    let output = normalizeDiscoveryUrls(source);
+    if (file === "llms-full.txt") {
+      const section = /## Direct answers\n[\s\S]*?(?=\n## Evidence boundary)/;
+      if (!section.test(output)) throw new Error("llms-full.txt: missing Direct answers section");
+      output = output.replace(section, () => `## Direct answers\n\n${renderFaqMarkdown()}\n`);
+    }
+    return output;
+  });
+}
+updateFile("scripts/seo-pages.txt", normalizeDiscoveryUrls);
+updateFile("sitemap.xml", normalizeDiscoveryUrls);
+
+// Keep the existing HTML revalidation policy on the final request paths too.
+const htmlRoutes = [...Object.values(locales).flatMap((locale) => Object.values(pages)
+  .map((page) => canonicalPath(`/${locale.root ? `${locale.root}/` : ""}${page.source}`))),
+  ...secondaryPages.map((page) => page.route), "/403", "/404", "/405"].sort();
+updateFile("_headers", (source) => source.replace(
+  /# HTML: always revalidate[\s\S]*?(?=# Unversioned static files:)/,
+  `# HTML: always revalidate so content and metadata updates are not held back.\n# Route list maintained by npm run generate.\n/*.html\n  Cache-Control: public, max-age=0, must-revalidate\n\n${htmlRoutes.map((route) => `${route}\n  Cache-Control: public, max-age=0, must-revalidate\n`).join("\n")}\n`,
+));
 
 if (checkMode) {
   if (drift.length) {
@@ -378,5 +440,5 @@ if (checkMode) {
     console.error("Run: node scripts/generate-language-pages.mjs");
     process.exit(1);
   }
-  console.log("Localized pages, secondary metadata/schema and llms-full.txt FAQ are current.");
+  console.log("Generated pages, runtime/discovery URLs, sitemap and HTML header routes are current.");
 }

@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "audit:assets": "node scripts/audit-external-assets.mjs",
+    "check:canonical": "node --test scripts/test-canonical-urls.mjs && node scripts/check-canonical-urls.mjs",
     "check:facts": "node scripts/check-public-facts.mjs",
     "generate": "node scripts/generate-language-pages.mjs",
     "serve": "node scripts/serve-static.mjs --port 4175",

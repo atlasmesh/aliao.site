@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+import { canonicalPath } from "./lib/canonical-urls.mjs";
+import { assetExclusionMatcher } from "./lib/asset-exclusions.mjs";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -189,13 +191,13 @@ try {
 }
 
 const failures = [];
-const productionFiles = listFiles(root);
+const isExcluded = assetExclusionMatcher(assetsIgnoreSource || "");
+const productionFiles = listFiles(root).filter((file) => !isExcluded(normalizePath(path.relative(root, file))));
 const htmlFiles = productionFiles.filter((filePath) => filePath.endsWith(".html"));
 const htmlRoutes = new Set(htmlFiles.map(routeForFile));
 for (const filePath of htmlFiles) {
   const requestPath = routeForFile(filePath);
-  if (!requestPath.endsWith("/index.html")) continue;
-  htmlRoutes.add(requestPath.slice(0, -"index.html".length));
+  htmlRoutes.add(canonicalPath(requestPath));
 }
 
 for (const requestPath of [...htmlRoutes].sort()) {

@@ -36,7 +36,7 @@ echo "Checking download CTA guards..."
 if [[ ! -f "$DOWNLOAD_FILE" ]]; then
   error "Missing file: $DOWNLOAD_FILE"
 else
-  must_have "$DOWNLOAD_FILE" 'href="/pricing.html#enterprise-contact"' "download canonical pricing anchor"
+  must_have "$DOWNLOAD_FILE" 'href="/pricing#enterprise-contact"' "download canonical pricing anchor"
   must_have "$DOWNLOAD_FILE" 'data-track-id="download_header_apply"' "download header sales CTA"
   must_have "$DOWNLOAD_FILE" 'data-track-id="download_header_demo"' "download header trial CTA"
   must_have "$DOWNLOAD_FILE" 'data-track-id="download_ios"' "download iOS CTA"

@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 
 const coreRoutes = [
-  "/", "/features.html", "/faq.html", "/pricing.html",
-  "/zh/", "/zh/features.html", "/zh/faq.html", "/zh/pricing.html",
-  "/ar/", "/ar/features.html", "/ar/faq.html", "/ar/pricing.html",
+  "/", "/features", "/faq", "/pricing",
+  "/zh/", "/zh/features", "/zh/faq", "/zh/pricing",
+  "/ar/", "/ar/features", "/ar/faq", "/ar/pricing",
 ];
 
 const mobileHomeRoutes = ["/", "/zh/", "/ar/"];

@@ -111,7 +111,7 @@ export const schemaIssues = (data, page, { homeDescription, pricingHtml, faqPair
   };
   graph.forEach(walk);
   const get = (type) => graph.find((node) => node?.["@type"] === type);
-  const home = page.canonical.replace(/(?:features|faq|pricing|download)\.html$/, "");
+  const home = page.canonical.replace(/(?:features|faq|pricing|download)$/, "");
   const base = "https://aliao.site/";
   const expect = (label, actual, expected) => {
     if (JSON.stringify(actual) !== JSON.stringify(expected)) issues.push(`${label}: schema mismatch`);
@@ -126,7 +126,7 @@ export const schemaIssues = (data, page, { homeDescription, pricingHtml, faqPair
   const starter = cards[0]?.[1] || "";
   const planName = plainText(starter.match(/<h2>([\s\S]*?)<\/h2>/)?.[1] || "");
   const price = starter.match(/<div class="price"><b>\$(\d+)<\/b>/)?.[1];
-  expect("Offer matches visible Starter", [app?.offers?.["@type"], app?.offers?.name, app?.offers?.price, app?.offers?.priceCurrency, app?.offers?.url], ["Offer", planName, price, "USD", `${home}pricing.html`]);
+  expect("Offer matches visible Starter", [app?.offers?.["@type"], app?.offers?.name, app?.offers?.price, app?.offers?.priceCurrency, app?.offers?.url], ["Offer", planName, price, "USD", `${home}pricing`]);
   const starterAnswer = faqPairs?.[6]?.[1]?.split(/[.!。]/u)[0];
   if (!starterAnswer || !app?.offers?.description?.startsWith(starterAnswer)) issues.push("Offer allowances differ from visible FAQ");
   if (!salesConfirmation(app?.offers?.description || "", page.lang)) issues.push("Offer missing sales confirmation");

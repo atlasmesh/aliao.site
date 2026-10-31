@@ -47,22 +47,22 @@ export const renderCoreHeader = () => `<header class="site-header" id="siteHeade
         <div class="nav-menu">
           <button type="button" aria-expanded="false" aria-controls="productMenu">Product <i data-lucide="chevron-down"></i></button>
           <div class="nav-dropdown" id="productMenu">
-            <a href="/features.html"><i data-lucide="layout-grid"></i><span><b>All features</b><small>Product capabilities and integrations</small></span></a>
-            <a href="/features.html#communication"><i data-lucide="message-square"></i><span><b>AI Communication</b><small>Messaging, calls and collaboration</small></span></a>
-            <a href="/features.html#growth"><i data-lucide="users"></i><span><b>AI Customer Growth</b><small>Customer lifecycle and engagement</small></span></a>
-            <a href="/features.html#marketing"><i data-lucide="wand-sparkles"></i><span><b>AI Marketing</b><small>Campaigns and automation</small></span></a>
-            <a href="/features.html#agents"><i data-lucide="bot"></i><span><b>AI Agents</b><small>Tool calling and workflows</small></span></a>
-            <a href="/download.html"><i data-lucide="smartphone"></i><span><b>Apps</b><small>iOS, Android, Web and management access</small></span></a>
+            <a href="/features"><i data-lucide="layout-grid"></i><span><b>All features</b><small>Product capabilities and integrations</small></span></a>
+            <a href="/features#communication"><i data-lucide="message-square"></i><span><b>AI Communication</b><small>Messaging, calls and collaboration</small></span></a>
+            <a href="/features#growth"><i data-lucide="users"></i><span><b>AI Customer Growth</b><small>Customer lifecycle and engagement</small></span></a>
+            <a href="/features#marketing"><i data-lucide="wand-sparkles"></i><span><b>AI Marketing</b><small>Campaigns and automation</small></span></a>
+            <a href="/features#agents"><i data-lucide="bot"></i><span><b>AI Agents</b><small>Tool calling and workflows</small></span></a>
+            <a href="/download"><i data-lucide="smartphone"></i><span><b>Apps</b><small>iOS, Android, Web and management access</small></span></a>
           </div>
         </div>
-        <a href="/features.html#enterprise">Deployment</a>
-        <a href="/pricing.html">Pricing</a>
-        <a href="/faq.html">FAQ</a>
+        <a href="/features#enterprise">Deployment</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/faq">FAQ</a>
         <a href="/cases/">Evaluation examples</a>
         <a href="/blog/">Technical articles</a>
       </nav>
       <div class="nav-actions">
-        <a class="nav-signin" href="/download.html">Sign in</a>
+        <a class="nav-signin" href="/download">Sign in</a>
         <div class="language-switcher">
           <button class="language-toggle" type="button" aria-label="Choose language" aria-expanded="false" aria-controls="languageMenu">
             <i data-lucide="globe-2"></i><span data-current-language>EN</span><i data-lucide="chevron-down"></i>
@@ -80,11 +80,11 @@ export const renderCoreHeader = () => `<header class="site-header" id="siteHeade
       </div>
     </div>
     <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
-      <a href="/features.html">Features</a>
-      <a href="/download.html">Apps</a>
-      <a href="/features.html#enterprise">Deployment</a>
-      <a href="/pricing.html">Pricing</a>
-      <a href="/faq.html">FAQ</a>
+      <a href="/features">Features</a>
+      <a href="/download">Apps</a>
+      <a href="/features#enterprise">Deployment</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/faq">FAQ</a>
       <a href="/cases/">Evaluation examples</a>
       <a href="/blog/">Technical articles</a>
       <a href="/#cta">Start free <i data-lucide="arrow-up-right"></i></a>
@@ -103,23 +103,23 @@ export const renderFinalCta = () => `<section class="final-cta" id="cta">
         <span class="brand-mark cta-mark" aria-hidden="true"><span></span><span></span></span>
         <h2>Evaluate Aliao for your communication stack.</h2>
         <p>Explore the product apps or contact enterprise sales about customization, hosted service and private deployment.</p>
-        <div><a class="button button-white" href="/download.html" data-track-id="aliao_cta_start">Explore product <i data-lucide="arrow-right"></i></a><a class="button button-glass" href="mailto:sales@aliao.site?subject=Aliao%20Enterprise%20Evaluation" data-track-id="aliao_cta_demo">Contact enterprise sales <i data-lucide="mail"></i></a></div>
+        <div><a class="button button-white" href="/download" data-track-id="aliao_cta_start">Explore product <i data-lucide="arrow-right"></i></a><a class="button button-glass" href="mailto:sales@aliao.site?subject=Aliao%20Enterprise%20Evaluation" data-track-id="aliao_cta_demo">Contact enterprise sales <i data-lucide="mail"></i></a></div>
       </div>
     </section>`;
 
 export const renderHomepageCapabilityGrid = () => `<div class="feature-bento">
-          <article class="bento-card reveal"><div class="bento-copy"><span class="icon-box"><i data-lucide="message-square-more"></i></span><h3>AI Messaging</h3><p>Direct messages, groups, channels, voice, video, files and searchable conversations.</p><a href="/features.html#communication">Learn more <i data-lucide="arrow-up-right"></i></a></div></article>
+          <article class="bento-card reveal"><div class="bento-copy"><span class="icon-box"><i data-lucide="message-square-more"></i></span><h3>AI Messaging</h3><p>Direct messages, groups, channels, voice, video, files and searchable conversations.</p><a href="/features#communication">Learn more <i data-lucide="arrow-up-right"></i></a></div></article>
           <article class="bento-card reveal"><div class="bento-copy"><span class="icon-box warm"><i data-lucide="contact-round"></i></span><h3>Customer Service</h3><p>Customer profiles that update continuously from conversation intelligence.</p></div></article>
           <article class="bento-card reveal"><div class="bento-copy"><span class="icon-box green"><i data-lucide="users-round"></i></span><h3>Private Communities</h3><p>Own the relationship. Create exclusive spaces that turn audiences into lasting communities.</p></div></article>
-          <article class="bento-card reveal"><div class="bento-copy"><span class="icon-box cyan"><i data-lucide="smartphone"></i></span><h3>Apps</h3><p>iOS, Android, Web and management access points are listed on the Apps page.</p><a href="/download.html">Open Apps <i data-lucide="arrow-up-right"></i></a></div></article>
-          <article class="bento-card reveal"><div class="bento-copy"><span class="icon-box purple"><i data-lucide="blocks"></i></span><h3>Integration surfaces</h3><p>APIs, webhooks, plugins and MCP connect messaging and workflows with other systems.</p><a href="/features.html#developers">View integrations <i data-lucide="arrow-up-right"></i></a></div></article>
+          <article class="bento-card reveal"><div class="bento-copy"><span class="icon-box cyan"><i data-lucide="smartphone"></i></span><h3>Apps</h3><p>iOS, Android, Web and management access points are listed on the Apps page.</p><a href="/download">Open Apps <i data-lucide="arrow-up-right"></i></a></div></article>
+          <article class="bento-card reveal"><div class="bento-copy"><span class="icon-box purple"><i data-lucide="blocks"></i></span><h3>Integration surfaces</h3><p>APIs, webhooks, plugins and MCP connect messaging and workflows with other systems.</p><a href="/features#developers">View integrations <i data-lucide="arrow-up-right"></i></a></div></article>
           <article class="bento-card reveal"><div class="bento-copy"><span class="icon-box pink"><i data-lucide="book-open"></i></span><h3>Use cases</h3><p>Review customer service, group collaboration and regional platform narratives.</p><a href="/cases/">Read cases <i data-lucide="arrow-up-right"></i></a></div></article>
         </div>`;
 
 export const renderCoreFooter = () => `<footer class="site-footer">
     <div class="page-shell footer-main">
       <div class="footer-brand"><a class="brand" href="/" aria-label="Aliao AI home"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span><span>Aliao<sup>AI</sup></span></a><p>Customizable business communication systems.</p></div>
-      <div class="footer-links"><div><b>Product</b><a href="/features.html">Features</a><a href="/features.html#communication">Business IM</a><a href="/features.html#growth">Customer operations</a><a href="/download.html">Apps</a><a href="/pricing.html">Pricing</a><a href="/features.html#enterprise">Deployment</a></div><div><b>Resources</b><a href="/faq.html">FAQ</a><a href="/cases/">Evaluation examples</a><a href="/blog/">Technical articles</a><a href="/compare/">Comparisons</a></div><div><b>Company</b><a href="mailto:hello@aliao.site">About</a><a href="mailto:hello@aliao.site">Contact</a><a href="mailto:sales@aliao.site">Enterprise sales</a></div></div>
+      <div class="footer-links"><div><b>Product</b><a href="/features">Features</a><a href="/features#communication">Business IM</a><a href="/features#growth">Customer operations</a><a href="/download">Apps</a><a href="/pricing">Pricing</a><a href="/features#enterprise">Deployment</a></div><div><b>Resources</b><a href="/faq">FAQ</a><a href="/cases/">Evaluation examples</a><a href="/blog/">Technical articles</a><a href="/compare/">Comparisons</a></div><div><b>Company</b><a href="mailto:hello@aliao.site">About</a><a href="mailto:hello@aliao.site">Contact</a><a href="mailto:sales@aliao.site">Enterprise sales</a></div></div>
     </div>
     <div class="page-shell footer-bottom"><span>© 2026 Aliao AI. All rights reserved.</span><div><a href="mailto:legal@aliao.site">Privacy</a><a href="mailto:legal@aliao.site">Terms</a><a href="mailto:legal@aliao.site">Cookies</a><nav class="footer-language" aria-label="Choose language"><i data-lucide="globe-2"></i><a href="/" hreflang="en" data-locale-link="en">EN</a><a href="/zh/" hreflang="zh-CN" data-locale-link="zh-CN">中文</a><a href="/ar/" hreflang="ar-AE" data-locale-link="ar-AE">العربية</a></nav></div></div>
   </footer>`;
@@ -163,7 +163,7 @@ export const renderPricingPlans = () => `<section class="pricing section-light" 
             <h2>Enterprise</h2>
             <p>Confirm Enterprise capabilities, deployment and service terms with Aliao sales.</p>
             <div class="price"><b>Custom</b></div>
-            <a class="button price-button" href="/pricing.html#enterprise-contact">Contact sales</a>
+            <a class="button price-button" href="/pricing#enterprise-contact">Contact sales</a>
             <ul class="pricing-features">
               <li><i class="icon-check"></i>AI and agent scope</li>
               <li><i class="icon-check"></i>Identity and audit requirements</li>
@@ -228,7 +228,7 @@ export const buildStructuredData = ({ canonicalUrl, description, lang, pageKey, 
       offers: {
         "@type": "Offer",
         name: translate("Starter"),
-        url: `${siteUrl}pricing.html`,
+        url: `${siteUrl}pricing`,
         price: "0",
         priceCurrency: "USD",
         description: [
