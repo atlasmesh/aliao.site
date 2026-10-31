@@ -82,6 +82,9 @@ for (const page of pages) {
   const head = readHead(html);
   const title = head.titles[0];
   const description = head.meta("description")[0];
+  if (page.route === "/" && JSON.stringify(head.meta("google-site-verification")) !== JSON.stringify(["IEHhHv8XLrS2DHOCiuMsz6KSrvhbuHX-p_mwMB50vjs"])) {
+    failures.push(`${page.file}: expected exactly one Google site verification meta tag`);
+  }
   failures.push(...metadataIssues(html, page, localeRoutes, (pathname) => fs.existsSync(path.join(projectDir, pathname))).map((issue) => `${page.file}: ${issue}`));
   failures.push(...publicClaimIssues(publicText(html) + " " + JSON.stringify([...html.matchAll(/<meta\b[^>]*>/gi)].map(([tag]) => attributes(tag).content))).map((issue) => `${page.file}: ${issue}`));
   const jsonBlocks = [...html.matchAll(/<script\b[^>]*>/gi)].filter(([tag]) => attributes(tag).type === "application/ld+json");

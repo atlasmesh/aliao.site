@@ -3,6 +3,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { assetExclusionMatcher } from "./lib/asset-exclusions.mjs";
+import { decodeText } from "./lib/localization-checks.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputFile = path.join(root, "docs", "ASSET_AUDIT.md");
@@ -252,6 +254,48 @@ function recommendationsFor(hostnames) {
 }
 
 const sourceFiles = listSourceFiles(root);
+const isExcluded = assetExclusionMatcher(fs.readFileSync(path.join(root, ".assetsignore"), "utf8"));
+const indexNowKey = "ba5767052a903be1a8d8545029a4c479";
+const indexNowFile = `${indexNowKey}.txt`;
+const publicHtmlFiles = sourceFiles.filter((file) => file.endsWith(".html") && !isExcluded(path.relative(root, file)));
+const publicationFailures = [];
+for (const file of ["pricingd.html", "sites/index.html", ".openai/hosting.json", "arc-token/index.html", "AGENTS.md", "CLAUDE.md", "INTERNAL.md", "archive.zip", "nested/archive.zip"]) {
+  if (!isExcluded(file)) publicationFailures.push(`${file}: internal asset must be excluded`);
+}
+for (const file of ["_headers", "imges", "imges/example.png", "llms.txt", "llms-full.txt", "robots.txt", "sitemap.xml", indexNowFile]) {
+  if (isExcluded(file)) publicationFailures.push(`${file}: required public asset is excluded`);
+  if (file !== "imges/example.png" && !fs.existsSync(path.join(root, file))) publicationFailures.push(`${file}: required asset is missing`);
+}
+if (!fs.existsSync(path.join(root, indexNowFile)) || fs.readFileSync(path.join(root, indexNowFile), "utf8") !== indexNowKey) {
+  publicationFailures.push(`${indexNowFile}: must contain exactly the IndexNow key without a newline`);
+}
+if (!/^Sitemap: https:\/\/aliao\.site\/sitemap\.xml\r?$/m.test(fs.readFileSync(path.join(root, "robots.txt"), "utf8"))) {
+  publicationFailures.push("robots.txt: canonical sitemap declaration is missing");
+}
+for (const file of publicHtmlFiles) {
+  const relativeFile = path.relative(root, file);
+  const content = fs.readFileSync(file, "utf8").replace(/<!--[\s\S]*?-->/g, "");
+  for (const [tag] of content.matchAll(/<[a-z][^>]*>/gi)) {
+    for (const [name, value] of attributesFromTag(tag)) {
+      if (!["href", "src", "srcset", "poster", "data", "action"].includes(name)) continue;
+      const urls = name === "srcset" ? value.split(",").map((candidate) => candidate.trim().split(/\s+/)[0]) : [value];
+      for (const rawUrl of urls) {
+        const url = new URL(decodeText(rawUrl), `https://aliao.site/${relativeFile}`);
+        if (!["aliao.site", "www.aliao.site"].includes(url.hostname)) continue;
+        const target = decodeURIComponent(url.pathname).replace(/^\//, "");
+        const candidates = [target];
+        if (fs.existsSync(path.join(root, `${target}.html`))) candidates.push(`${target}.html`);
+        if (candidates.some(isExcluded)) publicationFailures.push(`${relativeFile}: public page references excluded asset ${rawUrl}`);
+      }
+    }
+  }
+}
+if (publicationFailures.length) {
+  publicationFailures.forEach((failure) => console.error(`ERROR: ${failure}`));
+  process.exit(1);
+}
+console.log(`Public asset audit: ${publicHtmlFiles.length} HTML files have no excluded links; IndexNow key and required public assets are present.`);
+
 for (const absoluteFile of sourceFiles) {
   const relativeFile = path.relative(root, absoluteFile).split(path.sep).join("/");
   const content = fs.readFileSync(absoluteFile, "utf8");
@@ -275,6 +319,9 @@ const lines = [
   `- Source files scanned: ${sourceFiles.length}`,
   `- External asset domains: ${hostnames.length}`,
   `- Source references: ${totalReferences}`,
+  `- Public HTML files checked for excluded links: ${publicHtmlFiles.length} (none found)`,
+  `- IndexNow verification: \`${indexNowFile}\` contains the exact key and is public.`,
+  "- Publication checks preserve `_headers`, `imges`, AI discovery files and the canonical sitemap declaration in `robots.txt`.",
   "",
   "| Domain | Type | References | Transport | Purpose |",
   "| --- | --- | ---: | --- | --- |",

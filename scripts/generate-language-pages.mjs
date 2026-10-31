@@ -23,7 +23,7 @@ const locales = {
     hreflang: "en",
     ogLocale: "en_US",
     title: "Aliao AI — Custom IM & Customer Service Systems",
-    description: "Customizable business messaging, customer service and private communities, with iOS, Android and Web apps, hosted plans and private deployment.",
+    description: "Aliao AI offers customizable business messaging, customer service and private communities, with iOS, Android and Web apps, hosted plans and private deployment.",
     imageAlt: "Aliao AI business messaging and customer operations platform",
   },
   zh: {
@@ -45,7 +45,7 @@ const locales = {
     hreflang: "ar-AE",
     ogLocale: "ar_AE",
     title: "Aliao AI — نظام مراسلة أعمال وخدمة عملاء قابل للتخصيص",
-    description: "توفر Aliao AI مراسلة أعمال قابلة للتخصيص وخدمة عملاء وتشغيل مجتمعات خاصة، مع خطط مستضافة وتطبيقات الويب وiOS وAndroid وخيارات نشر خاص.",
+    description: "Aliao AI يوفر مراسلة أعمال قابلة للتخصيص وخدمة عملاء وتشغيل مجتمعات خاصة، مع خطط مستضافة وتطبيقات الويب وiOS وAndroid وخيارات النشر الخاص للمؤسسات.",
     imageAlt: "منصة Aliao AI لمراسلة الأعمال وعمليات العملاء",
   },
 };
@@ -57,11 +57,11 @@ const pages = {
     relPath: "/download.html",
     localeMeta(locale) {
       return {
-        title: locale === "zh" ? "应用下载与访问确认｜Aliao AI" : locale === "ar" ? "تنزيل التطبيقات وتأكيد الوصول | Aliao AI" : "App Downloads & Access Review | Aliao AI",
+        title: locale === "zh" ? "Aliao AI｜应用下载与访问确认" : locale === "ar" ? "Aliao AI — تنزيل التطبيقات وتأكيد الوصول" : "Aliao AI — App Downloads & Access Review",
         description: locale === "zh"
-          ? "查看Aliao AI的iOS、Android、网页端与管理访问选项；下载渠道、版本、账号权限、部署和可用性需向销售确认。"
-          : locale === "ar" ? "راجع تطبيقات Aliao AI على iOS وAndroid والويب والوصول الإداري؛ وأكّد قنوات التنزيل والإصدارات والحسابات والنشر والتوفر مع المبيعات."
-            : "Review Aliao AI iOS, Android, Web and management access; confirm download channels, versions, accounts, deployment and availability with sales.",
+          ? "Aliao AI应用下载与访问参考，涵盖iOS、Android、网页端与管理访问选项；下载渠道、版本、账号权限、部署和可用性需向销售确认。"
+          : locale === "ar" ? "Aliao AI يعرض خيارات تطبيقات iOS وAndroid والويب والوصول الإداري؛ قنوات التنزيل والإصدارات وصلاحيات الحسابات وخيارات النشر والتوفر تحتاج إلى تأكيد المبيعات."
+            : "Aliao AI application access options for iOS, Android, Web and management; confirm download channels, versions, accounts, deployment and availability with sales.",
         imageAlt: locale === "zh" ? "Aliao AI应用访问选项" : locale === "ar" ? "خيارات الوصول إلى تطبيقات Aliao AI" : "Aliao AI application access options",
       };
     },
@@ -84,12 +84,12 @@ const pages = {
     relPath: "/features.html",
     localeMeta(locale) {
       return {
-        title: locale === "zh" ? "企业IM、客服与私域运营功能｜Aliao AI" : locale === "ar" ? "ميزات مراسلة الأعمال وخدمة العملاء | Aliao AI" : "IM, Customer Service & Community Features | Aliao AI",
+        title: locale === "zh" ? "Aliao AI｜企业IM、客服系统与私域运营功能" : locale === "ar" ? "Aliao AI — ميزات مراسلة الأعمال وخدمة العملاء" : "Aliao AI — IM, Customer Service & Community Features",
         description: locale === "zh"
-          ? "了解Aliao AI的企业即时通讯、客服与私域运营、成长版客户管理和营销自动化，以及扩展接口与部署选项。"
+          ? "Aliao AI功能概览，涵盖企业IM、客服系统与私域运营、成长版客户管理和营销自动化，以及扩展接口与部署选项；具体实施范围需向销售确认。"
           : locale === "ar"
-            ? "راجع مراسلة الأعمال وخدمة العملاء والمجتمعات الخاصة وإدارة علاقات العملاء وأتمتة الحملات ضمن باقة النمو، وواجهات التوسعة وخيارات النشر في Aliao AI."
-            : "Review Aliao AI business messaging, customer service, private communities, Growth plan CRM and campaign automation, extension surfaces and deployment options.",
+            ? "Aliao AI يعرض مراسلة الأعمال وخدمة العملاء والمجتمعات الخاصة وإدارة علاقات العملاء وأتمتة الحملات ضمن باقة النمو، مع واجهات التوسعة وخيارات النشر."
+            : "Aliao AI covers business messaging, customer service, private communities, Growth plan CRM and campaign automation, extension surfaces and deployment options.",
         imageAlt: locale === "zh" ? "Aliao AI企业IM与客户运营功能" : locale === "ar" ? "ميزات مراسلة الأعمال وعمليات العملاء في Aliao AI" : "Aliao AI business IM and customer operations features",
         schemaPath: "features",
       };
@@ -100,11 +100,11 @@ const pages = {
     relPath: "/faq.html",
     localeMeta(locale) {
       return {
-        title: locale === "zh" ? "企业即时通讯、套餐与部署常见问题｜Aliao AI" : locale === "ar" ? "أسئلة مراسلة الأعمال والباقات والنشر | Aliao AI" : "Business IM, Plans & Deployment FAQ | Aliao AI",
+        title: locale === "zh" ? "Aliao AI｜企业即时通讯、套餐与部署常见问题" : locale === "ar" ? "Aliao AI — أسئلة مراسلة الأعمال والباقات والنشر" : "Aliao AI — Business IM, Plans & Deployment FAQ",
         description: locale === "zh"
-          ? "了解Aliao AI的产品范围、套餐额度、渠道集成、部署选项，以及采购前需确认的数据控制、认证与服务条款。"
+          ? "Aliao AI常见问题涵盖产品范围、套餐额度、渠道集成与部署选项；采购前的数据控制、认证依据与服务条款，以及具体实施范围需向销售确认。"
           : locale === "ar"
-            ? "إجابات عن نطاق Aliao AI وحصص الباقات وتكامل القنوات وخيارات النشر وضوابط البيانات والشهادات وشروط الخدمة المطلوب تأكيدها قبل الشراء."
+            ? "Aliao AI يجيب عن نطاق المنتج وحصص الباقات وتكامل القنوات وخيارات النشر؛ ضوابط البيانات وأدلة الشهادات وشروط الخدمة تحتاج إلى تأكيد المبيعات قبل الشراء."
             : "Aliao AI product, plan and deployment answers; confirm channel integrations, data controls, certification evidence and service terms with sales.",
         imageAlt: locale === "zh" ? "Aliao AI企业即时通讯、套餐与部署常见问题" : locale === "ar" ? "أسئلة Aliao AI عن مراسلة الأعمال والباقات والنشر" : "Aliao AI business IM, plans and deployment FAQ",
         schemaPath: "faq",
@@ -116,12 +116,12 @@ const pages = {
     relPath: "/pricing.html",
     localeMeta(locale) {
       return {
-        title: locale === "zh" ? "企业IM价格与私有化部署｜Aliao AI" : locale === "ar" ? "أسعار مراسلة الأعمال والنشر الخاص | Aliao AI" : "Business IM Pricing & Private Deployment | Aliao AI",
+        title: locale === "zh" ? "Aliao AI｜企业IM价格与私有化部署" : locale === "ar" ? "Aliao AI — أسعار مراسلة الأعمال والنشر الخاص" : "Aliao AI — Business IM Pricing & Private Deployment",
         description: locale === "zh"
-          ? "比较Aliao AI入门版、成长版与定制企业版，覆盖企业即时通讯、AI工具、客户管理与私有化部署。"
+          ? "Aliao AI入门版、成长版与定制企业版方案比较，涵盖企业IM、AI工具、客户管理与私有化部署；具体集成、实施范围与服务条款需向销售确认。"
           : locale === "ar"
-            ? "قارن باقات البداية والنمو والمؤسسات المخصصة من Aliao AI لمراسلة الأعمال وأدوات الذكاء الاصطناعي وإدارة علاقات العملاء والنشر الخاص."
-            : "Compare Aliao AI Starter, Growth and custom Enterprise options for business messaging, AI tools, customer CRM and private deployment.",
+            ? "Aliao AI يعرض مقارنة باقات البداية والنمو والمؤسسات المخصصة لمراسلة الأعمال وأدوات الذكاء الاصطناعي وإدارة علاقات العملاء، مع خيارات النشر الخاص."
+            : "Aliao AI Starter, Growth and custom Enterprise options cover business messaging, AI tools, customer CRM and private deployment; compare plan scope.",
         imageAlt: locale === "zh" ? "Aliao AI企业IM价格与部署方案" : locale === "ar" ? "أسعار Aliao AI وخيارات النشر" : "Aliao AI business IM pricing and deployment options",
         schemaPath: "pricing",
       };
@@ -197,6 +197,7 @@ const buildPageModel = (localeKey, pageKey, page, translate) => {
   alternateLinks.push({ hreflang: "x-default", href: canonicalFor("en", page.relPath) });
 
   return {
+    isHomepage: pageKey === "index",
     canonical,
     locale,
     metadata,
@@ -221,7 +222,7 @@ const buildPageModel = (localeKey, pageKey, page, translate) => {
 };
 
 const applyPageMetadata = (html, model) => {
-  const { alternateLinks, canonical, locale, metadata, openGraphLocales } = model;
+  const { alternateLinks, canonical, isHomepage, locale, metadata, openGraphLocales } = model;
   const linkBlock = alternateLinks.map(({ hreflang, href }) => `  <link rel="alternate" hreflang="${hreflang}" href="${href}">`);
   const openGraphBlock = openGraphLocales.map((value, index) => `  <meta property="og:locale${index ? ":alternate" : ""}" content="${value}">`);
   const metaValues = [
@@ -241,6 +242,11 @@ const applyPageMetadata = (html, model) => {
     .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${canonical}">`);
 
   for (const [selector, value] of metaValues) output = replaceMeta(output, selector, value);
+
+  if (isHomepage) {
+    output = output.replace(/^[ \t]*<meta\b[^>]*name=["']google-site-verification["'][^>]*>\r?\n?/gm, "")
+      .replace(/<head>/, '<head>\n  <meta name="google-site-verification" content="IEHhHv8XLrS2DHOCiuMsz6KSrvhbuHX-p_mwMB50vjs" />');
+  }
 
   return output
     .replace(/^[ \t]*<link rel="alternate"[^>]*hreflang[^>]*>\r?\n?/gm, "")

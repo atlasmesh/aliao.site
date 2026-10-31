@@ -25,6 +25,14 @@ export const metadataIssues = (html, page, locales, imageExists) => {
   };
   const title = single(head.titles, "title");
   const description = single(head.meta("description"), "description");
+  const titlePrefix = page.lang === "zh-CN" ? "Aliao AI｜" : "Aliao AI — ";
+  if (!title.startsWith(titlePrefix)) issues.push(`title: must start with ${titlePrefix}`);
+  if (!description.startsWith("Aliao AI")) issues.push("description: must start with Aliao AI");
+  if (/[【】!！]/u.test(description)) issues.push("description: marketing brackets and exclamation marks are not allowed");
+  const [descriptionMin, descriptionMax] = page.lang === "zh-CN" ? [60, 80] : [140, 160];
+  if ([...description].length < descriptionMin || [...description].length > descriptionMax) {
+    issues.push(`description: expected ${descriptionMin}-${descriptionMax} characters (${[...description].length})`);
+  }
   const values = {};
   for (const key of ["og:type", "og:site_name", "og:title", "og:description", "og:url", "og:image", "og:image:alt", "og:locale", "twitter:card", "twitter:title", "twitter:description", "twitter:image", "twitter:image:alt"]) {
     values[key] = single(head.meta(key), key);

@@ -16,6 +16,7 @@ scripts
 tests
 docs
 arc-token
+sites
 node_modules
 dist
 test-results
@@ -30,10 +31,18 @@ playwright.config.mjs
 bt-clean.sh
 start.txt
 
-# Internal test page that loads a plain-HTTP script from a private-network address; never publish it
+# Internal test page and legacy pricing draft; never publish them
 test.html
+pricingd.html
+
+# Archives at any depth are internal artifacts
+*.zip
+**/*.zip
 
 # Internal planning/prompt documents
+AGENTS.md
+CLAUDE.md
+/*.md
 README.md
 CHANGELOG.md
 UPGRADE_PLAN.md

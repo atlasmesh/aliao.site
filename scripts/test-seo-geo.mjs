@@ -57,7 +57,7 @@ test("wrong destinations, social copy, assets, locales and excessive lengths fai
     (s) => s.replace('content="summary_large_image"', 'content="summary"'),
     (s) => s.replace('name="twitter:card"', 'property="twitter:card"'),
     (s) => s.replace('name="twitter:title" content="Aliao AI', 'name="twitter:title" content="Different'),
-    (s) => s.replace('property="og:description" content="Customizable', 'property="og:description" content="Different'),
+    (s) => s.replace('property="og:description" content="Aliao AI', 'property="og:description" content="Different'),
     (s) => s.replaceAll("/assets/og-aliao-ai.png", "/assets/not-present.png"),
     (s) => s.replace('property="og:image" content="https://', 'property="og:image" content="http://'),
     (s) => s.replace(/<title>[^<]*<\/title>/, `<title>${"A".repeat(61)}</title>`),
@@ -65,6 +65,22 @@ test("wrong destinations, social copy, assets, locales and excessive lengths fai
     (s) => s.replace('lang="en" dir="ltr"', 'lang="en" dir="rtl"'),
   ];
   mutations.forEach((mutate, index) => assert.ok(check(mutate(html)).length, `mutation ${index}`));
+});
+
+test("brand-first copy is required even when social metadata stays in sync", () => {
+  for (const locale of locales) {
+    const source = read(`${locale.prefix.slice(1) || "."}/index.html`);
+    const model = { ...locale, route: "/", canonical: `https://aliao.site${locale.prefix}/` };
+    const head = readHead(source);
+    const title = head.titles[0];
+    const description = head.meta("description")[0];
+    const topic = title.replace(/^Aliao AI(?:｜| — )/, "");
+    assert.ok(check(source.replaceAll(title, `${topic} | Aliao AI`), model).some((issue) => issue.startsWith("title: must start")));
+    assert.ok(check(source.replaceAll(description, description.replace(/^Aliao AI/, "Other AI")), model).some((issue) => issue.startsWith("description: must start")));
+    for (const replacement of [`Aliao AI【${description.slice(8)}】`, `${description}!`, `${description}！`]) {
+      assert.ok(check(source.replaceAll(description, replacement), model).some((issue) => issue.includes("marketing brackets")));
+    }
+  }
 });
 
 test("schema identities, offers and unreviewed business data are guarded", () => {

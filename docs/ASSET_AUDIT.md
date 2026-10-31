@@ -6,9 +6,12 @@ This is a source-reference inventory; the audit makes no network requests. It sc
 
 ## Summary
 
-- Source files scanned: 79
+- Source files scanned: 80
 - External asset domains: 4
 - Source references: 4
+- Public HTML files checked for excluded links: 36 (none found)
+- IndexNow verification: `ba5767052a903be1a8d8545029a4c479.txt` contains the exact key and is public.
+- Publication checks preserve `_headers`, `imges`, AI discovery files and the canonical sitemap declaration in `robots.txt`.
 
 | Domain | Type | References | Transport | Purpose |
 | --- | --- | ---: | --- | --- |

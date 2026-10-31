@@ -2,6 +2,22 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 3.0.10 — 2026-11-01
+
+### Search metadata, verification and asset routing
+
+- Make all 32 generated English, Chinese and Arabic page titles brand-first, preserving topic keywords. Start descriptions with Aliao AI, keep Chinese descriptions within 60–80 characters and English/Arabic within 140–160, and synchronize Open Graph/Twitter copy. Extend SEO checks and regression coverage for these rules.
+- Generate the Google Search Console verification meta tag on `/`, `/zh/` and `/ar/`. Add the exact single-line IndexNow key file at the root; preserve the canonical sitemap declaration in `robots.txt`.
+- Exclude legacy `pricingd.html`, `sites`, agent instruction files, root Markdown and ZIP archives from static publishing, alongside the existing `.openai` and `arc-token` exclusions. Keep `imges`, `_headers` and AI discovery files available. Extend the asset audit to guard public assets, verify the IndexNow key and reject public page links to excluded files.
+- Redirect requests using HTTP or `www.aliao.site` to `https://aliao.site` with status 301, preserving pathname and query. Enable `assets.run_worker_first`; all other requests pass directly to the assets binding.
+- Set package/lockfile and discovery review versions to 3.0.10. Prices, plans, CTA wording, visible page content, canonical URLs, URL forms and the public-facts registry remain unchanged.
+
+### Verification
+
+- Generation and drift checks, all six required SEO/CTA/pricing/CSS scripts, JavaScript syntax, public facts, static performance budgets, asset audit, header checks and whitespace checks pass. All 12 static SEO regression groups pass, including brand-first mutations with synchronized social metadata.
+- Confirm 48 core and 28 comparison FAQ/schema pairs still match. Compare all 32 generated page bodies and canonical/hreflang links with HEAD; visible content and non-metadata schema remain unchanged. The asset audit checks 36 public HTML files with no excluded links and retains the required public resources.
+- Exercise five redirect cases and three exact asset pass-through cases without binding a port. Playwright quality and visual tests are skipped as requested because port 4175 cannot bind in the sandbox. No commit, push, stash, checkout or deployment was performed.
+
 ## 3.0.9 — 2026-10-31
 
 ### Public copy, localization and resource schema
