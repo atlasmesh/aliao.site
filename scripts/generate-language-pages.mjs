@@ -319,6 +319,14 @@ for (const localeKey of Object.keys(locales)) {
       return tag.replace(/href="[^"]*"/, `href="${route}"`);
     });
     html = translateHtml(html, translate);
+    html = html.replace(/(<span data-current-language>)[^<]*(<\/span>)/g,
+      `$1${localeKey === "zh" ? "中文" : localeKey === "ar" ? "العربية" : "EN"}$2`);
+    if (localeKey === "zh") {
+      // Inline emphasis must not inherit English word separators in Chinese.
+      // Preserve spaces around line breaks and the required term AI 智能体.
+      html = html.replace(/([\p{Script=Han}\p{L}\p{N}])(<\/(?:strong|b|em)>) +(?=\p{Script=Han})/gu, "$1$2")
+        .replace(/([\p{Script=Han}，。！？；：、]) +(?=<(?:strong|b|em)>[\p{Script=Han}\p{L}\p{N}])/gu, "$1");
+    }
 
     const outputDir = path.join(projectDir, locale.root ? locale.root : ".");
     const outputPath = path.join(outputDir, page.source);

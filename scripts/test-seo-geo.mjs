@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { test } from "node:test";
 import { faqItems } from "./lib/core-components.mjs";
 import { metadataIssues, readHead, schemaIssues, publicClaimIssues, factSummaryIssues, salesConfirmation } from "./lib/seo-geo-checks.mjs";
-import { secondaryPages, secondaryLocales, secondarySchemaIssues } from "./lib/secondary-pages.mjs";
+import { secondaryPages, secondaryLocales, secondarySchema, secondarySchemaIssues } from "./lib/secondary-pages.mjs";
 import { localizationIssues } from "./lib/localization-checks.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -116,6 +116,9 @@ test("known unsupported claims fail in three languages while evidence boundaries
     assert.equal(salesConfirmation("Confirmed", lang), false);
   }
   assert.deepEqual(publicClaimIssues("Unlimited messages; unlimited members. 无限消息；无限成员。"), []);
+  for (const text of ["沉淀交付治理经验", "很多项目只迁了聊天", "关键行为日志可追踪、可检索、可审计"]) {
+    assert.ok(publicClaimIssues(text).length, text);
+  }
 });
 
 test("17 Chinese resources have honest alternates and schema derived from visible FAQs", () => {
@@ -127,6 +130,26 @@ test("17 Chinese resources have honest alternates and schema derived from visibl
     assert.ok(checkMetadata(source.replace('name="twitter:description"', 'name="unrelated"')).length);
     const data = JSON.parse(source.match(/<script type="application\/ld\+json" id="secondary-structured-data">([\s\S]*?)<\/script>/)[1]);
     assert.deepEqual(secondarySchemaIssues(data, source, page), []);
+    for (const mutate of [
+      (graph) => { graph.find((node) => node["@type"] === "BreadcrumbList").itemListElement[0].name = "Wrong home"; },
+      (graph) => { graph.find((node) => node["@type"] === "BreadcrumbList").itemListElement[1].item = "https://aliao.site/"; },
+      (graph) => { graph.splice(graph.findIndex((node) => node["@type"] === "BreadcrumbList"), 1); },
+    ]) {
+      const copy = structuredClone(data);
+      mutate(copy["@graph"]);
+      assert.ok(secondarySchemaIssues(copy, source, page).length, page.file);
+    }
+    const article = data["@graph"].find((node) => node["@type"] === "Article");
+    assert.equal(Boolean(article), !page.file.endsWith("/index.html"));
+    if (article) {
+      for (const [key, value] of [["headline", "Unrelated headline"], ["datePublished", "2020-01-01"], ["author", { name: "Unverified author" }]]) {
+        const copy = structuredClone(data);
+        copy["@graph"].find((node) => node["@type"] === "Article")[key] = value;
+        assert.ok(secondarySchemaIssues(copy, source, page).length, `${page.file}: ${key}`);
+      }
+      assert.ok(secondarySchemaIssues(data, source.replace(/<h1\b[^>]*>[\s\S]*?<\/h1>/, "<h1>新的可见标题</h1>"), page).length);
+      assert.ok(checkMetadata(source.replace('property="og:type" content="article"', 'property="og:type" content="website"')).length);
+    }
     const fakeCase = structuredClone(data);
     fakeCase["@graph"][0]["@type"] = "CaseStudy";
     assert.ok(secondarySchemaIssues(fakeCase, source, page).length);
@@ -135,6 +158,38 @@ test("17 Chinese resources have honest alternates and schema derived from visibl
       faq.mainEntity[0].acceptedAnswer.text = "Unrelated legacy schema answer";
       assert.ok(secondarySchemaIssues(data, source, page).length);
     }
+  }
+});
+
+test("blog and scenario FAQs use visible text and cannot silently lose malformed items", () => {
+  for (const file of ["blog/private-deployment-7-steps.html", "cases/regional-platform.html"]) {
+    const page = secondaryPages.find((page) => page.file === file);
+    const original = read(file);
+    assert.equal(secondarySchema(original, page)["@graph"].some((node) => node["@type"] === "FAQPage"), false);
+    for (const markup of [
+      '<article data-example="true" class="example compare-faq"><h3>接口&amp;部署？</h3><p>具体范围需向<strong>销售</strong>确认。</p></article>',
+      '<details><summary>接口&amp;部署？</summary><p>具体范围需向<strong>销售</strong>确认。</p></details>',
+    ]) {
+      const source = original.replace("</body>", `<section id="faq">${markup}</section></body>`);
+      const data = secondarySchema(source, page);
+      const faq = data["@graph"].find((node) => node["@type"] === "FAQPage");
+      assert.deepEqual(faq.mainEntity, [{ "@type": "Question", name: "接口&部署？", acceptedAnswer: { "@type": "Answer", text: "具体范围需向销售确认。" } }]);
+      assert.equal(faq.url, `${page.canonical}#faq`);
+      assert.deepEqual(secondarySchemaIssues(data, source, page), []);
+      assert.ok(secondarySchemaIssues(data, source.replace('id="faq"', 'id="other"'), page).length);
+      assert.ok(secondarySchemaIssues(data, source.replace(/<p>具体范围[\s\S]*?<\/p>/, ""), page).length);
+      faq.mainEntity[0].acceptedAnswer.text = "已上线集成";
+      assert.ok(secondarySchemaIssues(data, source, page).length);
+    }
+  }
+});
+
+test("Chinese spacing checks cross inline emphasis while preserving terms, brands and line breaks", () => {
+  for (const source of ['<p>Aliao AI 集成</p>', '<p>联系 Aliao销售</p>', '<h1>再看 <strong>Aliao AI</strong></h1>', '<h1>中文 <em>标题</em></h1>', '<span><strong>4</strong> 类访问选项</span>']) {
+    assert.ok(localizationIssues(source, "zh-CN").length, source);
+  }
+  for (const source of ['<p>Aliao AI集成需确认。</p>', '<p>AI 智能体与Agent Studio</p>', '<h1>中文 <br> 标题</h1>', '<span><strong>4</strong>类访问选项</span>']) {
+    assert.deepEqual(localizationIssues(source, "zh-CN"), [], source);
   }
 });
 
@@ -156,6 +211,8 @@ test("localized page families retain matching structure, CTA destinations and si
     const english = read(`${name}.html`);
     for (const prefix of ["zh", "ar"]) {
       const source = read(`${prefix}/${name}.html`);
+      assert.deepEqual(localizationIssues(source, prefix === "zh" ? "zh-CN" : "ar-AE"), [], `${prefix}/${name} localized text`);
+      if (name !== "download") assert.equal(source.match(/<span data-current-language>([^<]*)<\/span>/)?.[1], prefix === "zh" ? "中文" : "العربية");
       assert.deepEqual(tags(source), tags(english), `${prefix}/${name} structure`);
       assert.deepEqual(links(source), links(english), `${prefix}/${name} CTAs`);
       for (const tag of source.match(/<a\b[^>]*data-locale-link="[^"]+"[^>]*>/g)) {

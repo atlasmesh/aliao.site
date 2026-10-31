@@ -13,7 +13,7 @@
     "ar-AE": {
       lang: "ar-AE",
       dir: "rtl",
-      short: "عربي",
+      short: "العربية",
     },
   };
 
@@ -162,7 +162,7 @@
     "— iOS, Android and Web applications": "— iOS、Android与网页端应用",
     "Explore AI Messaging": "探索AI消息",
     "View": "查看",
-    "Translated from Japanese": "由日语翻译",
+    "Translated from Japanese": "译自日语",
     "AI SEARCH": "AI搜索",
     "CUSTOMER GROWTH": "客户增长",
     "New segment": "新建分组",
@@ -328,7 +328,7 @@
     "Customer CRM and segments are included in the published Growth plan.": "已公开的成长版套餐包含客户管理与分群。",
     "Business messaging; confirm channel, call, file and search capabilities with sales.": "企业即时通讯；渠道、通话、文件与搜索能力需向销售确认。",
     "Explore APIs, webhooks, plugins, MCP and tool calling. Confirm specific integrations and implementation scope with sales.": "了解API、事件回调、插件、MCP与工具调用。具体集成与实施范围需向销售确认。",
-    "English": "English",
+    "English": "英语",
     "Review product areas and confirm implementation requirements with Aliao sales.": "了解产品功能范围，并向Aliao销售确认实施要求。",
     "FAQ": "常见问题",
     "Feature grid and collaboration stack.": "功能与协作概览。",
@@ -1054,7 +1054,7 @@
     "CS": "ع",
     "CP": "ع",
     "TM": "ف",
-    "EN": "إنجليزي",
+    "EN": "الإنجليزية",
     "Read evaluation examples": "اقرأ أمثلة التقييم",
     "Review illustrative customer service, group collaboration and regional platform scenarios; confirm customer evidence with sales.": "راجع أمثلة توضيحية لخدمة العملاء وتعاون المجموعات والمنصات الإقليمية؛ وأكّد أدلة العملاء مع المبيعات.",
   };

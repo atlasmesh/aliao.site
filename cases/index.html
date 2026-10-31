@@ -50,6 +50,24 @@
         "name": "Aliao AI",
         "url": "https://aliao.site/zh/"
       }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://aliao.site/cases/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://aliao.site/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "场景示例",
+          "item": "https://aliao.site/cases/"
+        }
+      ]
     }
   ]
 }
@@ -61,8 +79,6 @@
 <nav class="compare-breadcrumbs" aria-label="面包屑">
   <div class="container breadcrumb-row">
     <a href="/zh/">首页</a>
-    <span aria-hidden="true">/</span>
-    <a href="https://aliao.site/cases/">场景示例</a>
     <span aria-hidden="true">/</span>
     <span>场景示例</span>
   </div>
@@ -218,7 +234,7 @@
         <button class="insight-chip" type="button" data-filter="integrate">集成协同</button>
         <button class="insight-chip" type="button" data-filter="compliance">合规审计</button>
       </div>
-      <p class="insight-count">当前显示 <span id="casesInsightCount">3</span> 个示例</p>
+      <p class="insight-count">当前显示<span id="casesInsightCount">3</span>个示例</p>
     </div>
     <div class="pricing-grid" id="casesInsightGrid">
     <article class="pricing-card" data-tags="deploy,risk,integrate,compliance">

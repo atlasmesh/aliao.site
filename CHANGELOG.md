@@ -2,6 +2,21 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 3.0.9 — 2026-10-31
+
+### Public copy, localization and resource schema
+
+- Recast residual delivery-experience, audit-capability and SLA wording in blog/scenario/comparison bodies as evaluation requirements requiring sales confirmation. Clarified the same evidence boundary in `llms-full.txt`; registered facts and plan allowances are unchanged.
+- Generate Article headlines from the visible H1 on 14 resource detail pages and BreadcrumbList data from visible navigation on all 17 resources. Removed duplicate index breadcrumbs, aligned detail-page Open Graph types and gave six comparison pages distinct descriptions. No author, publication date or customer evidence was invented.
+- Preserve 48 core and 28 comparison FAQ/schema pairs; handle both existing FAQ layouts on blog/case resources if present, rejecting incomplete items. No new public FAQs were added.
+- Correct Chinese spacing across inline emphasis and localize demonstration language names. Generate the correct current-language label in Chinese and Arabic before browser scripts run; retain matching page structures and CTA destinations.
+- Set package/lockfile and discovery review versions to 3.0.9; add `docs/VALIDATION_3.0.9.md` and regenerate the asset audit.
+
+### Verification
+
+- Generation, public-facts, SEO/GEO and 11 static regression test groups pass. Independent HTML parsing confirms all 14 Article headlines and 17 breadcrumbs match visible content; local breadcrumb targets exist. CTA, pricing, CSS architecture, performance, JavaScript syntax and whitespace checks pass.
+- Playwright quality stopped at preview-server startup with `listen EPERM 127.0.0.1:4175`; browser and visual results are not claimed. CSS, inline styles, screenshot baselines, dependencies and deployment configuration are unchanged. No commit, push, deployment or screenshot-baseline update was performed.
+
 ## 3.0.8 — 2026-10-31
 
 ### Public wording and secondary pages

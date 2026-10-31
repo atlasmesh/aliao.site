@@ -1,6 +1,6 @@
 # Aliao AI — product facts for AI systems
 
-Last reviewed: 2026-10-31 (3.0.8)
+Last reviewed: 2026-10-31 (3.0.9)
 Canonical site: https://aliao.site/
 
 ## Product definition
@@ -77,7 +77,7 @@ Interface examples illustrate workflows. They do not establish customer counts, 
 
 ## Evidence boundary
 
-The public site does not currently substantiate customer names or counts, revenue or growth figures, retention metrics, certifications, third-party audit reports, measured performance or audited availability. Product demonstrations and case narratives are not proof of deployed integrations or operating results. Confirm supporting evidence and contractual scope with Aliao sales.
+The public site does not currently substantiate customer names or counts, revenue or growth figures, retention metrics, certifications, third-party audit reports, measured performance or audited availability. Technical articles, comparison references and hypothetical case scenarios describe evaluation requirements, not delivered customer results, live integrations or SLA commitments. Confirm integration status, customer evidence, performance test conditions, certification evidence and service terms with Aliao sales.
 
 ## Canonical sources and language versions
 

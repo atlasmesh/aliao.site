@@ -39,7 +39,7 @@ export const metadataIssues = (html, page, locales, imageExists) => {
   }
   for (const [key, expected] of Object.entries({
     "og:title": title, "twitter:title": title, "og:description": description, "twitter:description": description,
-    "og:type": "website", "og:site_name": "Aliao AI", "twitter:card": "summary_large_image",
+    "og:type": page.article ? "article" : "website", "og:site_name": "Aliao AI", "twitter:card": "summary_large_image",
     "og:url": page.canonical, "og:locale": page.ogLocale,
     "twitter:image": values["og:image"], "twitter:image:alt": values["og:image:alt"],
   })) {
@@ -152,6 +152,7 @@ export const publicClaimIssues = (text) => {
     /(?:انخفاض|تحسن|زيادة).{0,20}(?:زمن الاستجابة|الأداء).{0,12}[\d٠-٩]+\s*[%٪]/u,
     /(?:交付周期：\s*\d+\s*周|\d+\s*h\s*内响应|稳定发布中|官方签名|基于真实交付结果)/u,
     /(?:支持与企业系统深度集成|支持快速接入和企业级二开|支持归档、审计[与和]追溯)/u,
+    /(?:交付治理经验|很多项目只迁了聊天|关键行为日志可追踪、可检索、可审计)/u,
   ];
   return patterns.filter((pattern) => pattern.test(text)).map((pattern) => `unsupported public claim: ${text.match(pattern)[0]}`);
 };

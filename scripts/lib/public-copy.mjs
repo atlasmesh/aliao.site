@@ -1,6 +1,7 @@
 // Idempotent copy revisions for the English source pages consumed by the generator.
 // Keep these outside the HTML outputs so every locale is generated from the same wording.
 const revisions = [
+  ["<span>Translated from Japanese</span><b>EN</b>", "<span>Translated from Japanese</span><b>English</b>"],
   ["Read cases", "Read evaluation examples"],
   ["Review customer service, group collaboration and regional platform narratives.", "Review illustrative customer service, group collaboration and regional platform scenarios; confirm customer evidence with sales."],
   // 3.0.6: avoid universal promises and confirm unregistered feature details.

@@ -18,7 +18,7 @@ export const localizedTextIssues = (raw, lang, location = "text") => {
   const report = (reason) => issues.push(`${location}: ${reason}: ${text}`);
   // Horizontal spaces are significant; source indentation between lines is not.
   if (/\S[\t\p{Zs}]{2,}\S/u.test(text)) report("repeated spaces in localized text");
-  if (lang === "zh-CN" && /\p{Script=Han}\s+(?=[\p{Script=Han}，。！？；：、）】》])|[，。！？；：、（【《]\s+(?=\p{Script=Han})/u.test(text)) {
+  if (lang === "zh-CN" && /\p{Script=Han}[\t\p{Zs}]+(?=[\p{Script=Han}，。！？；：、）】》])|[，。！？；：、（【《][\t\p{Zs}]+(?=\p{Script=Han})/u.test(text)) {
     report("isolated space between Chinese words or punctuation");
   }
   if (lang === "ar-AE" && /\p{Script=Arabic}/u.test(text) && /\s+[،؛؟.!?:](?:\s|$)|\s+[،؛؟]/u.test(text)) {
@@ -32,6 +32,7 @@ export const localizedTextIssues = (raw, lang, location = "text") => {
     report("untranslated generic terminology");
   }
   if (lang === "zh-CN" && /AI\s*(?:代理|机器人)|智能代理/u.test(text)) report("use 智能体 for generic AI agent terminology");
+  if (lang === "zh-CN" && /\p{Script=Han} +[A-Za-z0-9]|[A-Za-z0-9] +\p{Script=Han}/u.test(text.replaceAll("AI 智能体", "AI智能体"))) report("unnecessary Chinese/Latin spacing");
   if (lang === "ar-AE" && /\b(?:APIs?|CRM|MCP|VPC|IM|English|EN)\b/.test(genericCopy)) report("untranslated Arabic terminology");
   return issues;
 };
@@ -55,7 +56,8 @@ export const localizationIssues = (html, lang) => {
     }
   };
 
-  const prose = html.replace(/<!--[\s\S]*?-->|<(script|style|pre|code)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
+  const prose = html.replace(/<!--[\s\S]*?-->|<(script|style|pre|code)\b[^>]*>[\s\S]*?<\/\1>/gi, "")
+    .replace(/<\/?(?:strong|b|em)\b[^>]*>/gi, "");
   for (const token of prose.match(/<[^>]+>|[^<]+/g) || []) {
     if (!token.startsWith("<")) checkText(token, "prose");
     else {

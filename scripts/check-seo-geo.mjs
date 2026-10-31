@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { faqItems, renderFaqMarkdown } from "./lib/core-components.mjs";
 import { attributes, readHead, metadataIssues, schemaIssues, salesConfirmation, publicClaimIssues, factSummaryIssues } from "./lib/seo-geo-checks.mjs";
 import { localizationIssues, plainText } from "./lib/localization-checks.mjs";
-import { secondaryPages, secondaryLocales, secondarySchemaIssues, comparisonFaqPairs } from "./lib/secondary-pages.mjs";
+import { secondaryPages, secondaryLocales, secondarySchemaIssues, secondaryFaqPairs } from "./lib/secondary-pages.mjs";
 
 const projectDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const localeRoutes = [
@@ -167,7 +167,7 @@ for (const page of secondaryPages) {
     if (blocks.length !== 1) failures.push(`${page.file}: expected one secondary JSON-LD block`);
     else failures.push(...secondarySchemaIssues(JSON.parse(blocks[0][1]), html, page).map((issue) => `${page.file}: ${issue}`));
   } catch (error) { failures.push(`${page.file}: invalid secondary schema (${error.message})`); }
-  const pairs = comparisonFaqPairs(html);
+  const pairs = secondaryFaqPairs(html);
   if (page.file.startsWith("compare/") && pairs.length !== 4) failures.push(`${page.file}: expected 4 visible comparison FAQs`);
   comparisonPairs += pairs.length;
   if (!salesConfirmation(publicText(html), page.lang)) failures.push(`${page.file}: missing visible sales confirmation`);
