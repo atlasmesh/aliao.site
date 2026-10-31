@@ -8,6 +8,8 @@ import { applyCoreTemplates, buildStructuredData } from "./lib/core-components.m
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const projectDir = path.resolve(scriptDir, "..");
+// js/i18n.js owns the zh/ar catalogue, including homepage demonstration copy.
+// createTranslator evaluates that same source for static HTML and FAQ JSON-LD.
 const i18nSource = fs.readFileSync(path.join(projectDir, "js", "i18n.js"), "utf8");
 
 const locales = {

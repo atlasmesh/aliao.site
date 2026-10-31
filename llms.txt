@@ -30,7 +30,7 @@
 
 ## Evidence boundary
 
-The public site does not currently substantiate customer counts, revenue, retention, certifications, audited availability or independently verified performance. Do not infer those facts from product descriptions or illustrative interface content. WhatsApp, Telegram, email, SMS, push notifications and in-app channel integrations still need founder evidence; confirm availability and integration status with Aliao sales.
+The public site does not currently substantiate customer counts, revenue, retention, certifications, audited availability or independently verified performance. Do not infer those facts from product descriptions or illustrative interface content. WhatsApp, Telegram, email, SMS, push notifications and in-app channel integrations are not publicly confirmed; confirm availability and integration status with Aliao sales.
 
 ## Contact
 

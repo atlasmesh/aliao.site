@@ -74,7 +74,7 @@ Yes. The documented developer surface includes Agent Studio, APIs, webhooks, too
 
 ## Evidence boundary
 
-The public site does not currently provide verified customer names or counts, revenue or growth figures, retention metrics, certifications, third-party audit reports, measured performance, audited availability or team biographies. WhatsApp, Telegram, email, SMS, push notifications and in-app channel integrations still need founder evidence. Product UI demonstrations and case narratives should not be interpreted as proof of channel integration or audited operating metrics.
+The public site does not currently provide verified customer names or counts, revenue or growth figures, retention metrics, certifications, third-party audit reports, measured performance, audited availability or team biographies. WhatsApp, Telegram, email, SMS, push notifications and in-app channel integrations are not publicly confirmed; confirm availability and integration status with Aliao sales. Product UI demonstrations and case narratives should not be interpreted as proof of channel integration or audited operating metrics.
 
 ## Language versions
 

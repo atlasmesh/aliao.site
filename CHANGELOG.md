@@ -2,6 +2,21 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 3.0.2 — 2026-10-31
+
+### Localized demonstrations and public wording
+
+- Completed Chinese and UAE Arabic homepage demonstration labels, conversations, customer context, lifecycle workflows and agent test copy in `js/i18n.js`, the translation source shared by the runtime and static generator. Regenerated both localized homepages while preserving brands and technical terms.
+- Replaced internal founder-evidence wording in `llms.txt` and `llms-full.txt` with public confirmation and sales guidance. The public-facts registry and its `needs-founder-evidence` statuses are unchanged.
+- Set package and lockfile versions to 3.0.2. SEO metadata, FAQ text/schema, CSS and visual baselines are unchanged.
+
+### Verification
+
+- Generation, facts, headers, performance, SEO/GEO, CTA, Pricing, CSS architecture, JavaScript syntax and whitespace checks pass. All 12 core routes retain their metadata and JSON-LD; 36 visible FAQ pairs match schema verbatim.
+- This sandbox blocks both quality and visual suites at preview-server startup with `EPERM` on `127.0.0.1:4175`; browser tests did not execute.
+- See `docs/VALIDATION_3.0.2.md` for this iteration's checks and the user-reported 3.0.1 rerun outside the sandbox: quality passed 36/36; all four visual cases failed with pixel differences identical on HEAD, indicating baseline drift pending the owner's decision.
+- No commit, push, deployment or visual-baseline update was performed.
+
 ## 3.0.1 — 2026-10-30
 
 ### Channel claims and evidence boundaries
