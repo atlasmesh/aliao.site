@@ -2,6 +2,21 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 3.1.1 — 2026-11-01
+
+### Core copy, FAQ and multilingual access
+
+- Recast residual native-MCP, messaging, community, deployment and service wording as evaluation topics requiring sales confirmation. Replace unlimited-message/member claims with limits to confirm in pricing cards, shared FAQs, both discovery summaries and the two corresponding fact records; existing numeric allowances and evidence statuses are unchanged.
+- Replace free-start and sign-in wording with product exploration and app access. Header, mobile and plan CTAs now lead to the localized Apps page; developer mail links request documentation or discuss access. Generate all 15 core pages from shared sources, with matching English, Chinese and Arabic wording and destinations.
+- Remove the unconfirmed numeric Starter Offer from every SoftwareApplication node and stop repeating a $0 offer in AI discovery summaries. The visible price table retains its sales-confirmation notice. Point both plan fact records to their complete visible FAQ statements; no ratings, reviews or new evidence claims were added.
+- Keep 48 core and 28 comparison FAQ/schema pairs in the same order. Add a sales-confirmation boundary to plan answers and checks against duplicate titles/descriptions, unconfirmed schema prices/reviews, native-MCP and unlimited-allowance claims.
+- Bump package/lockfile and discovery review versions to 3.1.1; add `docs/VALIDATION_3.1.1.md` and regenerate the asset audit after file changes.
+
+### Verification
+
+- Required generation, facts, SEO/GEO, CTA, pricing and pricing-structure checks pass; all 12 static regression groups pass. Independent HTML parsing confirms FAQ text/order and localized primary CTA labels/targets. CSS architecture, static performance, JavaScript syntax and whitespace checks pass.
+- Re-applied on top of 3.1.0: brand-first metadata, verification tags, publishing exclusions, Worker redirects and extensionless canonical URLs/internal links are preserved. The full Quality workflow, including Playwright quality, was reproduced outside the sandbox before push.
+
 ## 3.1.0 — 2026-11-01
 
 ### Canonical URL unification

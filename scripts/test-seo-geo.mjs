@@ -1,8 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { test } from "node:test";
-import { faqItems } from "./lib/core-components.mjs";
-import { metadataIssues, readHead, schemaIssues, publicClaimIssues, factSummaryIssues, salesConfirmation } from "./lib/seo-geo-checks.mjs";
+import { metadataIssues, uniqueMetadataIssues, readHead, schemaIssues, publicClaimIssues, factSummaryIssues, salesConfirmation } from "./lib/seo-geo-checks.mjs";
 import { secondaryPages, secondaryLocales, secondarySchema, secondarySchemaIssues } from "./lib/secondary-pages.mjs";
 import { localizationIssues } from "./lib/localization-checks.mjs";
 
@@ -17,7 +16,7 @@ const page = { ...locales[0], route: "/", canonical: "https://aliao.site/", faq:
 const html = read("index.html");
 const check = (source, model = page) => metadataIssues(source, model, locales, (pathname) => fs.existsSync(new URL(`.${pathname}`, root)));
 const schema = JSON.parse(html.match(/<script type="application\/ld\+json" id="structured-data">([\s\S]*?)<\/script>/)[1]);
-const schemaContext = { homeDescription: readHead(html).meta("description")[0], pricingHtml: read("pricing.html"), faqPairs: faqItems };
+const schemaContext = { homeDescription: readHead(html).meta("description")[0] };
 const facts = JSON.parse(read("data/public-facts.json"));
 
 test("all 15 multilingual metadata sets pass, including reordered attributes and decoded entities", () => {
@@ -83,7 +82,7 @@ test("brand-first copy is required even when social metadata stays in sync", () 
   }
 });
 
-test("schema identities, offers and unreviewed business data are guarded", () => {
+test("schema identities are guarded and unconfirmed offers, prices and reviews are rejected", () => {
   assert.deepEqual(schemaIssues(schema, page, schemaContext), []);
   const mutations = [
     (data) => { data["@context"] = "https://example.com"; },
@@ -92,9 +91,9 @@ test("schema identities, offers and unreviewed business data are guarded", () =>
     (data) => { data["@graph"][0].email = "fiction@example.com"; },
     (data) => { data["@graph"][0].numberOfEmployees = 5000; },
     (data) => { data["@graph"][1].publisher["@id"] = "https://example.com/"; },
-    (data) => { data["@graph"][3].offers.price = "20"; },
-    (data) => { data["@graph"][3].offers.description = "Unlimited AI actions."; },
-    (data) => { data["@graph"][3].offers.priceCurrency = "EUR"; },
+    (data) => { data["@graph"][3].offers = { "@type": "Offer", price: "0", priceCurrency: "USD" }; },
+    (data) => { data["@graph"][3].price = "0"; },
+    (data) => { data["@graph"][3].review = { "@type": "Review", reviewBody: "Unverified review" }; },
     (data) => { data["@graph"][3].aggregateRating = { ratingValue: 5 }; },
     (data) => { delete data["@graph"][3].featureList; },
     (data) => { data["@graph"][4].url = "https://aliao.site/zh/#faq"; },
@@ -104,6 +103,20 @@ test("schema identities, offers and unreviewed business data are guarded", () =>
     mutate(copy);
     assert.ok(schemaIssues(copy, page, schemaContext).length, `schema mutation ${index}`);
   });
+});
+
+test("titles and descriptions stay distinct across page families and languages", () => {
+  const pages = locales.flatMap((locale) => ["index", "features", "faq", "pricing", "download"].map((name) => {
+    const file = `${locale.prefix.slice(1) || "."}/${name}.html`;
+    const head = readHead(read(file));
+    return { file, title: head.titles[0], description: head.meta("description")[0] };
+  }));
+  assert.deepEqual(uniqueMetadataIssues(pages), []);
+  for (const key of ["title", "description"]) {
+    const copy = structuredClone(pages);
+    copy[1][key] = copy[0][key];
+    assert.ok(uniqueMetadataIssues(copy).some((issue) => issue.includes(`duplicate ${key}`)));
+  }
 });
 
 test("discovery summaries retain registry facts and channel confirmation independently of FAQs", () => {
@@ -119,7 +132,7 @@ test("discovery summaries retain registry facts and channel confirmation indepen
 });
 
 test("known unsupported claims fail in three languages while evidence boundaries remain valid", () => {
-  for (const text of ["Industry-leading messaging", "SOC 2 certified", "99.99% uptime SLA", "Trusted by 5000 customers", "全球最佳平台", "已获 ISO 27001 认证", "服务 5000 家企业", "الأفضل عالمياً", "معتمد من ISO", "نخدم 5000 عميل", "消息延迟下降 37%", "故障定位时长下降 42%", "交付周期：6 周", "24h 内响应", "官方签名", "稳定发布中", "基于真实交付结果", "支持与企业系统深度集成", "Latency reduced by 37%", "انخفاض زمن الاستجابة 37٪"]) {
+  for (const text of ["MCP Native", "原生支持MCP", "دعم بروتوكول سياق النموذج أصلي", "Industry-leading messaging", "SOC 2 certified", "99.99% uptime SLA", "Trusted by 5000 customers", "全球最佳平台", "已获 ISO 27001 认证", "服务 5000 家企业", "الأفضل عالمياً", "معتمد من ISO", "نخدم 5000 عميل", "消息延迟下降 37%", "故障定位时长下降 42%", "交付周期：6 周", "24h 内响应", "官方签名", "稳定发布中", "基于真实交付结果", "支持与企业系统深度集成", "Latency reduced by 37%", "انخفاض زمن الاستجابة 37٪"]) {
     assert.ok(publicClaimIssues(text).length, text);
   }
   for (const [lang, text] of [
@@ -131,7 +144,10 @@ test("known unsupported claims fail in three languages while evidence boundaries
     assert.equal(salesConfirmation(text, lang), true);
     assert.equal(salesConfirmation("Confirmed", lang), false);
   }
-  assert.deepEqual(publicClaimIssues("Unlimited messages; unlimited members. 无限消息；无限成员。"), []);
+  for (const text of ["Unlimited messages", "Unlimited members", "无限消息", "无限成员", "رسائل غير محدودة", "أعضاء غير محدودين"]) {
+    assert.ok(publicClaimIssues(text).length, text);
+  }
+  assert.deepEqual(publicClaimIssues("Message and member limits require sales confirmation."), []);
   for (const text of ["沉淀交付治理经验", "很多项目只迁了聊天", "关键行为日志可追踪、可检索、可审计"]) {
     assert.ok(publicClaimIssues(text).length, text);
   }

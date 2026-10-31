@@ -9,7 +9,7 @@ export const faqItems = [
   ["Can we deploy Aliao in our own infrastructure?", "Enterprise deployment options include Aliao Cloud, dedicated regional hosting, private VPC and on-premise deployment. Confirm availability, implementation scope, security and compliance requirements and contract terms with Aliao sales."],
   ["How should buyers evaluate AI data controls?", "Confirm model routing, data residency, retention, human approval, audit requirements, certification evidence, availability and SLA terms for the selected implementation with Aliao sales."],
   ["Can developers build custom agents and integrations?", "Agent Studio, APIs, webhooks, tool calling, plugins and MCP are documented extension surfaces for custom agents and workflows. Confirm specific integrations and implementation scope with Aliao sales."],
-  ["What is included in Starter and Growth?", "Starter includes up to 10 members, unlimited messages, 100 AI actions per month and 3 integrations. Growth includes unlimited members, 5,000 AI actions per month, customer CRM and segments, AI campaign automation and Agent Studio access. Integration allowances do not confirm any specific channel connection."],
+  ["What is included in Starter and Growth?", "Starter includes up to 10 members, 100 AI actions per month and 3 integrations; message limits require sales confirmation. Growth includes 5,000 AI actions per month, customer CRM and segments, AI campaign automation and Agent Studio access; member limits require sales confirmation. Integration allowances do not confirm any specific channel connection. Confirm current plan limits and commercial terms with sales."],
   ["Do demonstrations establish customer results or integration availability?", "Interface examples illustrate workflows. They do not establish customer counts, measured results, live third-party integrations, certifications or SLA commitments. Confirm supporting evidence and contractual scope with Aliao sales."],
 ];
 
@@ -73,7 +73,7 @@ export const renderCoreHeader = () => `<header class="site-header" id="siteHeade
             <a href="/ar/" hreflang="ar-AE" data-locale-link="ar-AE"><span>العربية</span><small>دبي</small></a>
           </div>
         </div>
-        <a class="button button-nav" href="/#cta" data-track-id="aliao_hero_start">Start free <i data-lucide="arrow-up-right"></i></a>
+        <a class="button button-nav" href="/download.html" data-track-id="aliao_hero_start">Explore product <i data-lucide="arrow-up-right"></i></a>
         <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileNav">
           <span></span><span></span>
         </button>
@@ -87,7 +87,7 @@ export const renderCoreHeader = () => `<header class="site-header" id="siteHeade
       <a href="/faq">FAQ</a>
       <a href="/cases/">Evaluation examples</a>
       <a href="/blog/">Technical articles</a>
-      <a href="/#cta">Start free <i data-lucide="arrow-up-right"></i></a>
+      <a href="/download.html">Explore product <i data-lucide="arrow-up-right"></i></a>
       <div class="mobile-languages" role="group" aria-label="Choose language">
         <a href="/" hreflang="en" data-locale-link="en">EN</a>
         <a href="/zh/" hreflang="zh-CN" data-locale-link="zh-CN">中文</a>
@@ -135,10 +135,10 @@ export const renderPricingPlans = () => `<section class="pricing section-light" 
             <h2>Starter</h2>
             <p>For small teams getting started with intelligent communication.</p>
             <div class="price"><b>$0</b> <span>/ user / month</span></div>
-            <a class="button price-button" href="/#cta">Start free</a>
+            <a class="button price-button" href="/download.html">Explore product</a>
             <ul class="pricing-features">
               <li><i class="icon-check"></i>Up to 10 members</li>
-              <li><i class="icon-check"></i>Unlimited messages</li>
+              <li><i class="icon-check"></i>Message limits: confirm with sales</li>
               <li><i class="icon-check"></i>100 AI actions / month</li>
               <li><i class="icon-check"></i>3 integrations</li>
             </ul>
@@ -148,9 +148,9 @@ export const renderPricingPlans = () => `<section class="pricing section-light" 
             <h2>Growth</h2>
             <p>For modern teams connecting work, customers and AI.</p>
             <div class="price"><b data-monthly="$18" data-annual="$14">$18</b> <span>/ user / month</span></div>
-            <a class="button button-white" href="/#cta">Start free</a>
+            <a class="button button-white" href="/download.html">Explore product</a>
             <ul class="pricing-features">
-              <li><i class="icon-check"></i>Unlimited members</li>
+              <li><i class="icon-check"></i>Member limits: confirm with sales</li>
               <li><i class="icon-check"></i>5,000 AI actions / month</li>
               <li><i class="icon-check"></i>Customer CRM &amp; segments</li>
               <li><i class="icon-check"></i>AI campaign automation</li>
@@ -225,17 +225,6 @@ export const buildStructuredData = ({ canonicalUrl, description, lang, pageKey, 
         "AI campaign automation",
         "Private Deployment",
       ].map((feature) => translate(feature).replaceAll("&amp;", "&")),
-      offers: {
-        "@type": "Offer",
-        name: translate("Starter"),
-        url: `${siteUrl}pricing`,
-        price: "0",
-        priceCurrency: "USD",
-        description: [
-          "Starter includes up to 10 members, unlimited messages, 100 AI actions per month and 3 integrations.",
-          "Integration allowances do not confirm specific channel availability; confirm current commercial terms with sales.",
-        ].map(translate).join(lang === "zh-CN" ? "" : " "),
-      },
     },
   ];
 

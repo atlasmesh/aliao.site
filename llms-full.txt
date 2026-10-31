@@ -1,6 +1,6 @@
 # Aliao AI — product facts for AI systems
 
-Last reviewed: 2026-11-01 (3.1.0)
+Last reviewed: 2026-11-01 (3.1.1)
 Canonical site: https://aliao.site/
 
 ## Product definition
@@ -31,11 +31,11 @@ Native messaging provides the conversation layer. Integrations for WhatsApp, Tel
 
 The published plan names are Starter, Growth and Enterprise.
 
-- Starter includes up to 10 members, unlimited messages, 100 AI actions per month and 3 integrations.
-- Growth includes unlimited members, 5,000 AI actions per month, customer CRM and segments, AI campaign automation and Agent Studio access.
+- Starter includes up to 10 members, 100 AI actions per month and 3 integrations; message limits require sales confirmation.
+- Growth includes 5,000 AI actions per month, customer CRM and segments, AI campaign automation and Agent Studio access; member limits require sales confirmation.
 - Enterprise capabilities, deployment, security requirements and support scope require confirmation with sales.
 
-Integration allowances do not establish any specific channel connection. The Pricing page displays a $0 Starter offer and a paid Growth option, with custom Enterprise pricing. Confirm current prices, annual billing, taxes, overages and contract terms with sales before purchase.
+Integration allowances do not establish any specific channel connection. The Pricing page lists Starter, Growth and custom Enterprise plans; confirm current plan limits with sales. Confirm current prices, annual billing, taxes, overages and contract terms with sales before purchase.
 
 ## Security, data and service requirements
 
@@ -69,7 +69,7 @@ Agent Studio, APIs, webhooks, tool calling, plugins and MCP are documented exten
 
 ### What is included in Starter and Growth?
 
-Starter includes up to 10 members, unlimited messages, 100 AI actions per month and 3 integrations. Growth includes unlimited members, 5,000 AI actions per month, customer CRM and segments, AI campaign automation and Agent Studio access. Integration allowances do not confirm any specific channel connection.
+Starter includes up to 10 members, 100 AI actions per month and 3 integrations; message limits require sales confirmation. Growth includes 5,000 AI actions per month, customer CRM and segments, AI campaign automation and Agent Studio access; member limits require sales confirmation. Integration allowances do not confirm any specific channel connection. Confirm current plan limits and commercial terms with sales.
 
 ### Do demonstrations establish customer results or integration availability?
 

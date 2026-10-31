@@ -58,6 +58,22 @@ const revisions = [
   ["Clarity for teams choosing between legacy messaging and a true AI communication platform.", "Answers for teams evaluating product scope, plans, integrations and deployment."],
   ["From architecture and deployment to AI security and automation.", "Review documented capabilities and the details to confirm before purchase."],
   ["Start free. Scale without limits.", "Compare plans and deployment options."],
+  // 3.0.10: evaluation wording, explicit sales confirmation and access CTAs.
+  ["MCP Native", "MCP integration review"],
+  ["Open ecosystem", "Confirm integration status with sales"],
+  ["— direct, group, voice and video", "— confirm messaging scope with sales"],
+  ["Read the docs", "Request documentation"],
+  ["Get API access", "Discuss API access"],
+  ["Sign in", "App access"],
+  ["Build owned relationships at scale", "Confirm community scope with sales"],
+  ["Own your customer network", "Confirm community scope with sales"],
+  ["The documented integration surface includes APIs, webhooks, plugins, MCP and tool calling for messaging and business workflows.", "Documented extension surfaces include APIs, webhooks, plugins, MCP and tool calling; confirm specific integrations with sales."],
+  ["The public site does not substantiate certifications, audited availability or independently verified performance. Confirm security controls, support, data residency and service commitments during enterprise evaluation.", "Certifications, audited availability and performance are not substantiated here. Confirm evidence, security controls, data residency and service terms with sales."],
+  ["Confirm security controls, data residency, model routing, retention, approvals and audit requirements for the selected implementation.", "Confirm security controls, data residency, model routing, retention, approvals and audit requirements with sales."],
+  ["Pricing and packaging are published on the Pricing page. Confirm current commercial, availability and contract terms before purchase.", "Review published plans on the Pricing page; confirm current prices, availability and contract terms with sales."],
+  ["Described as an Enterprise evaluation option; confirm regional availability.", "Confirm regional hosting availability with sales."],
+  ["Private VPC is documented as an Enterprise deployment choice.", "Confirm private VPC deployment scope with sales."],
+  ["On-premise deployment is available for Enterprise evaluation; confirm implementation scope.", "Confirm on-premise deployment scope with sales."],
 ];
 
 export const applyPublicCopy = (html) => revisions.reduce(

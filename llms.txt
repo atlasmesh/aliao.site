@@ -2,7 +2,7 @@
 
 > Aliao AI is a customizable business messaging system covering customer service, private community operations and companion iOS, Android and Web applications, with hosted and private deployment options. The Growth plan includes CRM, marketing automation and Agent Studio access.
 
-Last reviewed: 2026-11-01 (3.1.0)
+Last reviewed: 2026-11-01 (3.1.1)
 
 ## Canonical pages
 
@@ -25,9 +25,9 @@ Last reviewed: 2026-11-01 (3.1.0)
 
 ## Commercial scope documented on the site
 
-- Public pricing describes a $0 Starter offer, a paid per-user option and a custom Enterprise option.
-- Starter includes up to 10 members, unlimited messages, 100 AI actions per month and 3 integrations. Growth includes unlimited members and 5,000 AI actions per month, alongside the capabilities listed above. Integration allowances do not establish a live channel connection.
-- Enterprise evaluation covers deployment and implementation requirements. Confirm data residency, security controls and support scope; the page is not evidence that a specific control has been implemented.
+- Review published Starter, Growth and Enterprise plans; confirm current prices and commercial terms with sales.
+- Starter includes up to 10 members, 100 AI actions per month and 3 integrations; message limits require sales confirmation. Growth includes 5,000 AI actions per month, customer CRM and segments, AI campaign automation and Agent Studio access; member limits require sales confirmation. Integration allowances do not establish a live channel connection. Confirm current plan limits and commercial terms with sales.
+- Enterprise evaluation covers deployment and implementation requirements. Confirm data residency, security controls and support scope with sales; the page is not evidence that a specific control has been implemented.
 - Current price, availability, contract, support and deployment terms should be confirmed with Aliao sales.
 
 ## Evidence boundary

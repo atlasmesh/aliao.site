@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { faqItems, renderFaqMarkdown } from "./lib/core-components.mjs";
-import { attributes, readHead, metadataIssues, schemaIssues, salesConfirmation, publicClaimIssues, factSummaryIssues } from "./lib/seo-geo-checks.mjs";
+import { attributes, readHead, metadataIssues, uniqueMetadataIssues, schemaIssues, salesConfirmation, publicClaimIssues, factSummaryIssues } from "./lib/seo-geo-checks.mjs";
 import { localizationIssues, plainText } from "./lib/localization-checks.mjs";
 import { secondaryPages, secondaryLocales, secondarySchemaIssues, secondaryFaqPairs } from "./lib/secondary-pages.mjs";
 
@@ -105,9 +105,8 @@ for (const page of pages) {
 
   const localeRoot = page.lang === "en" ? "" : page.lang === "zh-CN" ? "zh/" : "ar/";
   const homeHtml = fs.readFileSync(path.join(projectDir, `${localeRoot}index.html`), "utf8");
-  const pricingHtml = fs.readFileSync(path.join(projectDir, `${localeRoot}pricing.html`), "utf8");
   failures.push(...schemaIssues(data, page, {
-    homeDescription: readHead(homeHtml).meta("description")[0], pricingHtml, faqPairs: visibleFaq(homeHtml),
+    homeDescription: readHead(homeHtml).meta("description")[0],
   }).map((issue) => `${page.file}: ${issue}`));
   failures.push(...publicClaimIssues(JSON.stringify(data)).map((issue) => `${page.file}: JSON-LD ${issue}`));
 
@@ -147,7 +146,7 @@ for (const page of pages) {
     if (faq?.inLanguage !== page.lang) failures.push(`${page.file}: FAQ language mismatch`);
     const expected = page.lang === "en" ? faqItems : faqByLanguage.get(page.lang);
     if (expected && JSON.stringify(visiblePairs) !== JSON.stringify(expected)) failures.push(`${page.file}: FAQ differs from shared source or locale homepage`);
-    for (const index of [2, 3, 4, 5, 7]) {
+    for (const index of [2, 3, 4, 5, 6, 7]) {
       if (!salesConfirmation(visiblePairs[index]?.[1] || "", page.lang)) failures.push(`${page.file}: FAQ #${index + 1} missing sales confirmation`);
     }
     const expectedNumbers = ["pricing-starter-package", "pricing-growth-package"].flatMap((id) => facts.find((fact) => fact.id === id)?.claim.match(/\d[\d,]*/g) || []);
@@ -178,6 +177,10 @@ for (const page of secondaryPages) {
 }
 
 // No indexable routes may silently escape the metadata/content audit.
+failures.push(...uniqueMetadataIssues([...pages, ...secondaryPages].map(({ file }) => {
+  const head = readHead(fs.readFileSync(path.join(projectDir, file), "utf8"));
+  return { file, title: head.titles[0], description: head.meta("description")[0] };
+})));
 const indexable = fs.readFileSync(path.join(projectDir, "scripts/seo-pages.txt"), "utf8").split("\n").filter((line) => line && !line.startsWith("#")).map((line) => line.split("|")[1]);
 if (JSON.stringify([...indexable].sort()) !== JSON.stringify([...pages, ...secondaryPages].map((page) => page.file).sort())) failures.push("SEO inventory differs from audited page inventory");
 for (const file of ["js/main.js", "js/shared-header.js"]) {
@@ -249,4 +252,4 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log(`SEO + GEO passed: ${pages.length + secondaryPages.length} metadata sets, schema identities/offers, 48 core + ${comparisonPairs} comparison FAQ pairs, registry summaries and site-wide evidence boundaries.`);
+console.log(`SEO + GEO passed: ${pages.length + secondaryPages.length} unique metadata sets, schema identities without unconfirmed offers, 48 core + ${comparisonPairs} comparison FAQ pairs, registry summaries and site-wide evidence boundaries.`);

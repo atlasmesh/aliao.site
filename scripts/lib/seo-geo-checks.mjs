@@ -81,13 +81,12 @@ export const metadataIssues = (html, page, locales, imageExists) => {
 };
 
 // New schema facts require a deliberate review. This prevents ratings, customer
-// counts, certifications, locations or extra offers being added silently.
+// counts, certifications, locations or unconfirmed offers being added silently.
 const schemaKeys = {
   Organization: ["@type", "@id", "name", "url", "email", "description"],
   WebSite: ["@type", "@id", "url", "name", "inLanguage", "publisher"],
   WebPage: ["@type", "@id", "url", "name", "description", "inLanguage", "isPartOf", "about"],
-  SoftwareApplication: ["@type", "@id", "name", "alternateName", "url", "inLanguage", "applicationCategory", "operatingSystem", "description", "brand", "featureList", "offers"],
-  Offer: ["@type", "name", "url", "price", "priceCurrency", "description"],
+  SoftwareApplication: ["@type", "@id", "name", "alternateName", "url", "inLanguage", "applicationCategory", "operatingSystem", "description", "brand", "featureList"],
   FAQPage: ["@type", "@id", "url", "inLanguage", "mainEntity"],
   Question: ["@type", "name", "acceptedAnswer"],
   Answer: ["@type", "text"],
@@ -95,7 +94,7 @@ const schemaKeys = {
   ListItem: ["@type", "position", "name", "item"],
 };
 
-export const schemaIssues = (data, page, { homeDescription, pricingHtml, faqPairs }) => {
+export const schemaIssues = (data, page, { homeDescription }) => {
   const issues = [];
   const graph = Array.isArray(data?.["@graph"]) ? data["@graph"] : [];
   if (data?.["@context"] !== "https://schema.org") issues.push("schema context mismatch");
@@ -122,20 +121,26 @@ export const schemaIssues = (data, page, { homeDescription, pricingHtml, faqPair
   expect("WebPage references", [webPage?.["@id"], webPage?.isPartOf, webPage?.about], [`${page.canonical}#webpage`, { "@id": `${home}#website` }, { "@id": `${base}#software` }]);
   expect("Application identity", [app?.["@id"], app?.name, app?.url, app?.brand, app?.applicationCategory, app?.operatingSystem], [`${base}#software`, "Aliao AI", home, { "@id": `${base}#organization` }, "BusinessApplication", "Web, iOS, Android"]);
   if (!app?.alternateName?.trim() || !Array.isArray(app?.featureList) || app.featureList.length !== 6 || app.featureList.some((feature) => typeof feature !== "string" || !feature.trim())) issues.push("missing application name/features");
-  const cards = [...pricingHtml.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)];
-  const starter = cards[0]?.[1] || "";
-  const planName = plainText(starter.match(/<h2>([\s\S]*?)<\/h2>/)?.[1] || "");
-  const price = starter.match(/<div class="price"><b>\$(\d+)<\/b>/)?.[1];
-  expect("Offer matches visible Starter", [app?.offers?.["@type"], app?.offers?.name, app?.offers?.price, app?.offers?.priceCurrency, app?.offers?.url], ["Offer", planName, price, "USD", `${home}pricing`]);
-  const starterAnswer = faqPairs?.[6]?.[1]?.split(/[.!。]/u)[0];
-  if (!starterAnswer || !app?.offers?.description?.startsWith(starterAnswer)) issues.push("Offer allowances differ from visible FAQ");
-  if (!salesConfirmation(app?.offers?.description || "", page.lang)) issues.push("Offer missing sales confirmation");
+  // Visible prices require sales confirmation; they are not verified Offer data.
   if (page.faq) expect("FAQ URL", [get("FAQPage")?.["@id"], get("FAQPage")?.url], [`${page.canonical}#faq`, `${page.canonical}#faq`]);
   if (page.breadcrumb) {
     const crumb = get("BreadcrumbList");
     expect("Breadcrumb ID", crumb?.["@id"], `${page.canonical}#breadcrumb`);
     expect("Breadcrumb targets", crumb?.itemListElement?.map((item) => [item?.["@type"], item?.position, item?.item]), [["ListItem", 1, home], ["ListItem", 2, page.canonical]]);
     if (crumb?.itemListElement?.some((item) => !item?.name?.trim())) issues.push("empty breadcrumb name");
+  }
+  return issues;
+};
+
+export const uniqueMetadataIssues = (pages) => {
+  const issues = [];
+  for (const key of ["title", "description"]) {
+    const seen = new Map();
+    for (const page of pages) {
+      const value = plainText(page[key] || "").toLowerCase();
+      if (seen.has(value)) issues.push(`${page.file}: duplicate ${key} with ${seen.get(value)}`);
+      seen.set(value, page.file);
+    }
   }
   return issues;
 };
@@ -149,6 +154,8 @@ export const salesConfirmation = (text, lang = "en") => lang === "zh-CN"
 // remain valid. This is a regression guard, not a semantic/legal certification.
 export const publicClaimIssues = (text) => {
   const patterns = [
+    /\bMCP Native\b|原生支持MCP|دعم بروتوكول سياق النموذج أصلي/u,
+    /\bunlimited (?:messages|members)\b|无限(?:消息|成员)|رسائل غير محدودة|أعضاء غير محدودين/iu,
     /Acme Inc\.|NORTHSTAR|HELIO|Formless|PARALLEL|continuum/i,
     /\b(?:world['’]s best|industry.leading|best (?:platform|messaging|service)|guaranteed|100% secure|zero downtime|SOC\s*2 certified|ISO\s*27001 certified|GDPR\s*ready|HIPAA\s*ready|24\/7 dedicated support)\b/i,
     /(?:99\.9+\s*%|99[٫.]9+\s*٪)/u,

@@ -29,15 +29,15 @@
   },
   {
     "id": "pricing-starter-package",
-    "claim": "Starter includes up to 10 members, unlimited messages, 100 AI actions per month and 3 integrations.",
-    "evidence": "pricing.html",
+    "claim": "Starter includes up to 10 members, 100 AI actions per month and 3 integrations; message limits require sales confirmation.",
+    "evidence": "faq.html",
     "pages": ["pricing.html"],
     "status": "verified-in-repo"
   },
   {
     "id": "pricing-growth-package",
-    "claim": "Unlimited members; 5,000 AI actions per month; Customer CRM and segments; AI campaign automation; Agent Studio access.",
-    "evidence": "pricing.html",
+    "claim": "5,000 AI actions per month; Customer CRM and segments; AI campaign automation; Agent Studio access; member limits require sales confirmation.",
+    "evidence": "faq.html",
     "pages": ["pricing.html"],
     "status": "verified-in-repo"
   },
