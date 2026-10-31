@@ -1,84 +1,79 @@
 # Aliao AI — product facts for AI systems
 
-Last reviewed: 2026-10-30
+Last reviewed: 2026-10-31 (3.0.4)
 Canonical site: https://aliao.site/
 
 ## Product definition
 
-Aliao AI is a customizable business messaging and customer operations system. The site also describes it as an AI Communication Platform. Its documented scope combines instant messaging (IM), customer service workflows, private community operations, CRM, marketing automation, AI agents and team collaboration.
+Aliao AI is a customizable business messaging system covering customer service, private community operations and companion iOS, Android and Web applications, with hosted and private deployment options. The site also uses the description AI Communication Platform.
 
-The site offers self-service hosted access and custom Enterprise deployment choices. It lists iOS, Android and Web access, plus APIs and webhooks for integration. Private deployment is available for enterprise evaluation.
+## Intended evaluation areas
 
-## Intended users
+- Business messaging, customer service and private community operations.
+- Hosted service, dedicated regional hosting, private VPC or on-premise deployment.
+- Custom agents and workflows through the documented extension surfaces.
 
-- Teams managing internal collaboration and external customer conversations.
-- Customer service, operations, sales and marketing teams working from shared conversation context.
-- Organizations evaluating hosted service, dedicated regional hosting, private VPC or on-premise deployment.
-- Developers integrating messaging, customer workflows and AI agents with existing systems.
+## Documented scope
 
-## Documented capabilities
+### Applications and deployment
 
-### Business messaging and apps
+The Apps page lists iOS, Android, Web and management access points. Deployment options include Aliao Cloud, dedicated regional hosting, private VPC and on-premise deployment. Confirm availability, implementation scope, geography, security requirements and contract terms with Aliao sales.
 
-Direct and group messaging, voice and video, files, multi-device synchronization and message search. The download page lists iOS, Android, Web and management access points. AI-assisted messaging features described on the site include summaries, suggested replies, translation, OCR, document understanding and knowledge search.
+### Agent and developer extensions
 
-### Customer service and customer operations
+Agent Studio, APIs, webhooks, tool calling, plugins and MCP are documented extension surfaces for custom agents and workflows. These interfaces do not establish a working integration with any particular third-party system. Confirm specific integrations and implementation scope with sales.
 
-The site describes native messaging as a conversation layer that can be extended through APIs, webhooks, plugins and MCP. Confirm specific channel availability and integration status, including WhatsApp, Telegram, email, SMS, push notifications and in-app conversations, with Aliao sales. Customer-service materials describe conversation intake, conversation history, work-order integration, quality-review flows and customer-service performance management.
+### Channels
 
-### Private community operations and CRM
+Native messaging provides the conversation layer. WhatsApp, Telegram, email, SMS, push notifications and in-app channel integrations are not publicly confirmed. Confirm each channel's availability and integration status with Aliao sales.
 
-Documented capabilities include unified customer profiles, labels, segmentation, lifecycle automation, lead management, customer groups, private communities, campaign operations and conversation history.
+## Plans and commercial terms
 
-### Marketing automation
+The published plan names are Starter, Growth and Enterprise.
 
-The site describes AI-assisted content, campaign orchestration, automated follow-up, reminders and customer journeys around native messaging. Extensions can use APIs, webhooks, plugins and MCP; specific channel availability and integration status require confirmation with Aliao sales.
+- Starter includes up to 10 members, unlimited messages, 100 AI actions per month and 3 integrations.
+- Growth includes unlimited members, 5,000 AI actions per month, customer CRM and segments, AI campaign automation and Agent Studio access.
+- Enterprise capabilities, deployment, security requirements and support scope require confirmation with sales.
 
-### Agent and developer platform
+Integration allowances do not establish any specific channel connection. The Pricing page displays a $0 Starter offer and a paid Growth option, with custom Enterprise pricing. Confirm current prices, annual billing, taxes, overages and contract terms with sales before purchase.
 
-Documented developer capabilities include Agent Studio, workflows, plugins, MCP, tool calling, APIs, webhooks and SDKs. The FAQ states that custom agents and integrations can connect to an existing technology stack and business processes.
+## Security, data and service requirements
 
-## Commercial and deployment model
-
-The pricing page publishes a $0 Starter offer, a paid per-user option and a custom Enterprise option. The Enterprise path is the documented route for private deployment and implementation planning. Published prices and packaging can change; confirm current commercial terms with sales.
-
-Deployment choices described on the site are Aliao Cloud, dedicated regional hosting, private VPC and on-premise deployment. The site also refers to custom data-residency choices. Availability, implementation scope, geography and contractual commitments should be confirmed before purchase.
-
-## Security and governance statements
-
-The site describes encryption in transit and at rest, SSO, SCIM, roles, audit logs, retention policies, model governance, data-residency options and human approval gates. It also states that customer data is not used to train shared models by default.
-
-These are product statements, not evidence of a certification or independent audit. Contractual security, privacy, compliance, residency, recovery and service-level terms should be confirmed with Aliao sales and supporting documents.
+Confirm model routing, use of data for training, encryption, identity management, audit logs, retention, human approval, data residency, recovery, certification evidence, availability and SLA terms for the selected implementation with Aliao sales. The site does not substantiate these controls through independent evidence or establish certification or service-level commitments. Request supporting documents and agree the scope in the contract.
 
 ## Direct answers
 
 ### What is Aliao AI?
 
-A business IM and customer operations system covering messaging, customer service, private communities, CRM, marketing automation and AI-assisted workflows.
+A customizable business messaging system for customer service and private community operations, with iOS, Android and Web applications and hosted or private deployment options.
 
 ### Is it only a team chat application?
 
-No. Messaging is the interaction layer; the documented product also connects customer context, knowledge, workflows, campaigns and AI agents.
+The documented scope also covers customer service and private community operations. The Growth plan includes customer CRM, segments, AI campaign automation and Agent Studio access.
 
 ### Can it run in private infrastructure?
 
-The site describes dedicated regional hosting, private VPC and on-premise options for enterprise customers. Confirm availability and contractual scope with sales.
-
-### Which client applications are documented?
-
-The download page lists iOS, Android and Web access. It also exposes a management entry point.
+Private VPC and on-premise deployment are documented options. Confirm availability, implementation scope and contractual terms with sales.
 
 ### Can developers extend it?
 
-Yes. The documented developer surface includes Agent Studio, APIs, webhooks, tool calling, plugins, MCP and SDKs.
+The documented extension surfaces are Agent Studio, APIs, webhooks, tool calling, plugins and MCP. Confirm specific integrations with sales.
+
+### Do demonstrations prove customer results or live integrations?
+
+No. Interface examples illustrate workflows. They do not establish customer counts, measured results, live third-party integrations, certifications or SLA commitments.
 
 ## Evidence boundary
 
-The public site does not currently provide verified customer names or counts, revenue or growth figures, retention metrics, certifications, third-party audit reports, measured performance, audited availability or team biographies. WhatsApp, Telegram, email, SMS, push notifications and in-app channel integrations are not publicly confirmed; confirm availability and integration status with Aliao sales. Product UI demonstrations and case narratives should not be interpreted as proof of channel integration or audited operating metrics.
+The public site does not currently substantiate customer names or counts, revenue or growth figures, retention metrics, certifications, third-party audit reports, measured performance or audited availability. Product demonstrations and case narratives are not proof of deployed integrations or operating results. Confirm supporting evidence and contractual scope with Aliao sales.
 
-## Language versions
+## Canonical sources and language versions
 
-- English: https://aliao.site/
+- Product: https://aliao.site/
+- Features: https://aliao.site/features.html
+- Pricing: https://aliao.site/pricing.html
+- FAQ: https://aliao.site/faq.html
+- Apps: https://aliao.site/download.html
 - Simplified Chinese: https://aliao.site/zh/
 - Arabic for UAE audiences: https://aliao.site/ar/
 

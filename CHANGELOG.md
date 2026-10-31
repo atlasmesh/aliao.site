@@ -2,6 +2,23 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 3.0.4 — 2026-10-31
+
+### Public claims, procurement FAQ and localization
+
+- Reviewed all 12 English, Chinese and Arabic core pages, JSON-LD and both AI discovery files against the public-facts registry. Replaced universal integration, secure end-to-end automation, complete observability, SDK and real-time synchronization assertions with documented scope or implementation confirmation. Replaced the HubSpot example with a generic CRM example, labelled the agent canvas as illustrative, and removed the unsupported +34.8% prediction.
+- Kept registered deployment options, extension surfaces and Starter/Growth allowances. Retained existing displayed prices, replaced the inconsistent “Save 20%” claim with annual-term confirmation, and made Enterprise identity, audit and data-residency items requirements for evaluation. Removed unsupported encryption, identity-management and default model-training assertions from `llms-full.txt`.
+- Expanded the shared FAQ from six to eight questions with registered plan contents and the evidence limits of demonstrations; updated the browser FAQ assertion to expect eight. All 48 rendered question/answer pairs across the six home/FAQ routes match FAQPage JSON-LD verbatim.
+- Aligned localized plan names, translated generic labels and accessible navigation text, and preserved Agent Studio and AI Agent product names. Updated FAQ titles/descriptions and relevant Features/Pricing metadata; localized the software alternate name and clarified the offer's integration boundary.
+- Added idempotent English copy revisions to the generator pipeline in `scripts/lib/public-copy.mjs`; all HTML changes were emitted by `scripts/generate-language-pages.mjs`. Set package and lockfile versions to 3.0.4; see `docs/VALIDATION_3.0.4.md`.
+
+### Verification
+
+- Generation drift, facts, headers, performance, asset audit, SEO/GEO, Pricing/CTA, CSS architecture, JavaScript syntax and whitespace checks pass. Asset audit reports 72 source files, four external domains and four references; performance budgets are unchanged.
+- Static HTML parsing confirms eight aligned FAQ items per locale, exact visible-text/schema equality, valid nesting, language/direction, and no untranslated prose in Chinese or Arabic after excluding product names, protocol/platform identifiers, language choices and illustrative initials/URLs.
+- Quality discovers 42 tests, but execution stops when the preview listener receives `listen EPERM` on `127.0.0.1:4175`; no browser pass is claimed. Visual tests and `test:visual:update` were not run.
+- CSS, registry evidence/statuses, visual baselines and deployment configuration remain unchanged. No commit, push or deployment was performed.
+
 ## 3.0.3 — 2026-10-31
 
 ### Terminology, confirmation wording and FAQ consistency

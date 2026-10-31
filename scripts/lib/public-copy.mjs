@@ -1,0 +1,42 @@
+// Idempotent copy revisions for the English source pages consumed by the generator.
+// Keep these outside the HTML outputs so every locale is generated from the same wording.
+const revisions = [
+  ["Connect any system", "Confirm system support with sales"],
+  ["HubSpot · Create deal", "Example CRM · Create record"],
+  ["</span> Live <button", "</span> Illustrative workflow <button"],
+  ["Give every team an AI workforce that can reason across conversations, call tools and complete entire workflows — securely.", "Explore Agent Studio, tool calling and workflow extensions. Confirm integration scope and security requirements with Aliao sales."],
+  ["Build agents that don’t just answer.", "Explore custom agents."],
+  ["They get work done.", "Define the workflow scope."],
+  ["Build without code", "Discuss workflow requirements"],
+  ["Approval when needed", "Confirm approval requirements"],
+  ["Approval and visibility", "Confirm approval requirements"],
+  ["Full Observability", "Audit requirements"],
+  ["Trace every decision", "Confirm logging scope"],
+  ["Predicted lift", "Workflow review"],
+  ["+34.8%", "Example"],
+  ["Aliao suggests better timing and channel mix based on historical data.", "Illustrative suggestions for review; no measured or forecast performance is shown."],
+  ["Campaigns that think, adapt and convert.", "Plan campaigns and follow-up."],
+  ["Campaigns that think,", "Plan campaigns,"],
+  ["adapt and", "content and"],
+  ["convert.", "follow-up."],
+  ["Agents that work across messaging, CRM and operations.", "Custom agents for business workflows."],
+  ["Build and deploy agents with tools, MCP, webhooks and policy controls.", "Explore Agent Studio, tool calling, MCP and webhooks; confirm implementation scope and control requirements with sales."],
+  ["Customer profiles that update continuously from conversation intelligence.", "Customer CRM and segments are included in the published Growth plan."],
+  ["Dynamic groups that update themselves", "Define customer segments"],
+  ["Move every customer toward the next step", "Plan customer follow-up"],
+  ["Build a living CRM, segments and lifecycle actions from every conversation and behavior signal.", "Review customer CRM, segments and AI campaign automation in the Growth plan; confirm workflow requirements with sales."],
+  ["From direct messages to shared workspaces, every interaction becomes a context-rich signal for teams and agents.", "Explore business messaging and customer service; confirm the messaging and AI workflow scope for your implementation."],
+  ["— real-time sync across all devices", "— iOS, Android and Web applications"],
+  ["— sync across web, mobile and API", "— iOS, Android and Web applications"],
+  ["APIs, webhooks, plugins and MCP connect messaging and workflows with other systems.", "APIs, webhooks, plugins and MCP are extension surfaces; confirm specific system integrations with sales."],
+  ["One API. Infinite", "APIs and tools for"],
+  ["possibilities.", "custom workflows."],
+  ["Embed AI messaging and automation into products with APIs, webhooks and SDKs.", "Explore APIs, webhooks, plugins, MCP and tool calling. Confirm specific integrations and implementation scope with sales."],
+  ["Clarity for teams choosing between legacy messaging and a true AI communication platform.", "Answers for teams evaluating product scope, plans, integrations and deployment."],
+  ["From architecture and deployment to AI security and automation.", "Review documented capabilities and the details to confirm before purchase."],
+  ["Start free. Scale without limits.", "Compare plans and deployment options."],
+];
+
+export const applyPublicCopy = (html) => revisions.reduce(
+  (output, [previous, current]) => output.replaceAll(previous, current), html,
+);

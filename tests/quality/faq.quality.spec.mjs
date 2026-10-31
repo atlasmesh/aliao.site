@@ -15,7 +15,7 @@ for (const route of faqRoutes) {
     expect(faqPages[0].inLanguage).toBe(await page.locator("html").getAttribute("lang"));
 
     const items = page.locator(".faq-list details");
-    await expect(items).toHaveCount(6);
+    await expect(items).toHaveCount(8);
     const visiblePairs = [];
     for (const item of await items.all()) {
       const question = item.locator("summary");

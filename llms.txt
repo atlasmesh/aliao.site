@@ -2,22 +2,23 @@
 
 > Aliao AI provides customizable business messaging (IM), customer service workflows, private community operations, CRM, marketing automation and AI agent tooling. The site documents hosted plans and private deployment options, with iOS, Android and Web access.
 
+Last reviewed: 2026-10-31 (3.0.4)
+
 ## Canonical pages
 
 - [English overview](https://aliao.site/): Primary English product overview.
 - [简体中文](https://aliao.site/zh/): Simplified Chinese product overview.
 - [العربية — UAE](https://aliao.site/ar/): Arabic product overview for UAE audiences.
 - [Features](https://aliao.site/features.html): Messaging, customer operations, automation, APIs and deployment capabilities.
-- [Pricing](https://aliao.site/pricing.html): Published self-service pricing and custom Enterprise deployment.
-- [FAQ](https://aliao.site/faq.html): Product, channel, AI data-control, integration and deployment answers.
+- [Pricing](https://aliao.site/pricing.html): Published plan prices and allowances; confirm current billing and Enterprise deployment terms with sales.
+- [FAQ](https://aliao.site/faq.html): Eight answers about product scope, channels, data controls, integrations, deployment, plan allowances and the limits of demonstration evidence.
 - [Apps](https://aliao.site/download.html): iOS, Android, Web and management access points.
 
 ## Product scope documented on the site
 
-- Business messaging: direct and group conversations, voice and video, files, search, summaries, replies and translation.
-- Customer service and operations: customer profiles, conversation history, segmentation, work-order integration and lifecycle workflows.
-- Private community operations: owned customer groups, CRM and campaign operations.
-- Automation and AI: Agent Studio, workflows, plugins, MCP, tool calling, APIs and webhooks.
+- Product: customizable business messaging, customer service and private community operations, with companion iOS, Android and Web applications.
+- Growth plan: customer CRM and segments, AI campaign automation and Agent Studio access.
+- Extension surfaces: Agent Studio, plugins, MCP, tool calling, APIs and webhooks. Confirm specific integrations and implementation scope with sales.
 - Channel scope: native messaging provides the conversation layer, with extensions through APIs, webhooks, plugins and MCP. Confirm specific channel availability and integration status with Aliao sales.
 - Applications: iOS, Android and Web access are listed on the download page.
 - Deployment: Aliao Cloud, dedicated regional hosting, private VPC and on-premise options are described for enterprise evaluation.
@@ -25,12 +26,13 @@
 ## Commercial scope documented on the site
 
 - Public pricing describes a $0 Starter offer, a paid per-user option and a custom Enterprise option.
-- Enterprise materials describe private deployment, custom data-residency choices and implementation planning.
+- Starter includes up to 10 members, unlimited messages, 100 AI actions per month and 3 integrations. Growth includes unlimited members and 5,000 AI actions per month, alongside the capabilities listed above. Integration allowances do not establish a live channel connection.
+- Enterprise evaluation covers deployment and implementation requirements. Confirm data residency, security controls and support scope; the page is not evidence that a specific control has been implemented.
 - Current price, availability, contract, support and deployment terms should be confirmed with Aliao sales.
 
 ## Evidence boundary
 
-The public site does not currently substantiate customer counts, revenue, retention, certifications, audited availability or independently verified performance. Do not infer those facts from product descriptions or illustrative interface content. WhatsApp, Telegram, email, SMS, push notifications and in-app channel integrations are not publicly confirmed; confirm availability and integration status with Aliao sales.
+The public site does not currently substantiate customer counts, revenue, retention, certifications, audited availability, SLA commitments or independently verified performance. Do not infer those facts from product descriptions or illustrative interface content. WhatsApp, Telegram, email, SMS, push notifications and in-app channel integrations are not publicly confirmed; confirm availability and integration status with Aliao sales. Model training, encryption, identity management, audit logging and data retention require implementation-specific evidence and agreed terms.
 
 ## Contact
 

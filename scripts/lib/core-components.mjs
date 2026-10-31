@@ -1,12 +1,16 @@
+import { applyPublicCopy } from "./public-copy.mjs";
+
 const baseUrl = "https://aliao.site/";
 
 export const faqItems = [
   ["What is Aliao AI?", "Aliao AI is a customizable business messaging system covering customer service, private community operations and companion iOS, Android and Web applications, with hosted and private deployment options."],
-  ["Is Aliao another team chat app?", "No. Messaging is the interaction layer, but Aliao connects every conversation to customer intelligence, knowledge, workflows and autonomous agents. It is designed as an AI communication operating system."],
+  ["Is Aliao another team chat app?", "Aliao covers business messaging, customer service and private community operations. Its published Growth plan also includes customer CRM, segments, AI campaign automation and Agent Studio access."],
   ["Which customer channels does Aliao support?", "Aliao provides native messaging as a conversation layer and can be extended through APIs, webhooks, plugins and MCP. Confirm specific channel availability and integration status, including WhatsApp, Telegram, email, SMS, push notifications and in-app conversations, with Aliao sales."],
   ["Can we deploy Aliao in our own infrastructure?", "Enterprise deployment options include Aliao Cloud, dedicated regional hosting, private VPC and on-premise deployment. Confirm availability, implementation scope, security and compliance requirements and contract terms with Aliao sales."],
   ["How should buyers evaluate AI data controls?", "Confirm model routing, data residency, retention, human approval, audit requirements, certification evidence, availability and SLA terms for the selected implementation with Aliao sales."],
   ["Can developers build custom agents and integrations?", "Agent Studio, APIs, webhooks, tool calling, plugins and MCP are documented extension surfaces for custom agents and workflows. Confirm specific integrations and implementation scope with Aliao sales."],
+  ["What is included in Starter and Growth?", "Starter includes up to 10 members, unlimited messages, 100 AI actions per month and 3 integrations. Growth includes unlimited members, 5,000 AI actions per month, customer CRM and segments, AI campaign automation and Agent Studio access. Integration allowances do not confirm any specific channel connection."],
+  ["Do demonstrations establish customer results or integration availability?", "Interface examples illustrate workflows. They do not establish customer counts, measured results, live third-party integrations, certifications or SLA commitments. Confirm supporting evidence and contractual scope with Aliao sales."],
 ];
 
 const renderFaqList = (pageKey) => `<div class="faq-list${pageKey === "index" ? " reveal" : ""}">
@@ -120,7 +124,7 @@ export const renderCoreFooter = () => `<footer class="site-footer">
 export const renderPricingPlans = () => `<section class="pricing section-light" id="pricing">
       <div class="page-shell">
         <div class="section-header centered">
-          <div class="billing-toggle"><button class="active" aria-pressed="true">Monthly</button><button aria-pressed="false">Annual <span>Save 20%</span></button></div>
+          <div class="billing-toggle"><button class="active" aria-pressed="true">Monthly</button><button aria-pressed="false">Annual <span>Confirm terms</span></button></div>
         </div>
         <div class="pricing-grid">
           <article class="pricing-card pricing-card--intl">
@@ -152,21 +156,22 @@ export const renderPricingPlans = () => `<section class="pricing section-light" 
           </article>
           <article class="pricing-card pricing-card--enterprise">
             <div class="badge">Enterprise</div>
-            <div class="pricing-ribbon">Recommended</div>
+            <div class="pricing-ribbon">Custom</div>
             <h2>Enterprise</h2>
             <p>Confirm Enterprise capabilities, deployment and service terms with Aliao sales.</p>
             <div class="price"><b>Custom</b></div>
             <a class="button price-button" href="/pricing.html#enterprise-contact">Contact sales</a>
             <ul class="pricing-features">
               <li><i class="icon-check"></i>AI and agent scope</li>
-              <li><i class="icon-check"></i>SSO, SCIM &amp; audit logs</li>
+              <li><i class="icon-check"></i>Identity and audit requirements</li>
               <li><i class="icon-check"></i>Private deployment</li>
-              <li><i class="icon-check"></i>Custom data residency</li>
+              <li><i class="icon-check"></i>Data residency requirements</li>
               <li><i class="icon-check"></i>Support scope</li>
             </ul>
           </article>
         </div>
         <p>Published plan allowances do not confirm specific channel integrations. Confirm availability, certification evidence, SLA and support terms with Aliao sales.</p>
+        <p>Prices shown are in USD per user per month. Confirm current prices, annual billing, taxes, overages and contract terms with sales before purchase.</p>
       </div>
     </section>`;
 
@@ -202,7 +207,7 @@ export const buildStructuredData = ({ canonicalUrl, description, lang, pageKey, 
       "@type": "SoftwareApplication",
       "@id": `${baseUrl}#software`,
       name: "Aliao AI",
-      alternateName: "Aliao AI Business Messaging Platform",
+      alternateName: translate("Aliao AI Business Messaging Platform"),
       url: siteUrl,
       inLanguage: lang,
       applicationCategory: "BusinessApplication",
@@ -213,17 +218,17 @@ export const buildStructuredData = ({ canonicalUrl, description, lang, pageKey, 
         "Business Messaging",
         "Customer Service",
         "Private Community Operations",
-        "AI CRM",
-        "Marketing Automation",
+        "Customer CRM &amp; segments",
+        "AI campaign automation",
         "Private Deployment",
-      ].map(translate),
+      ].map((feature) => translate(feature).replaceAll("&amp;", "&")),
       offers: {
         "@type": "Offer",
         name: translate("Starter"),
         url: `${siteUrl}pricing.html`,
         price: "0",
         priceCurrency: "USD",
-        description: translate("Starter includes up to 10 members, unlimited messages, 100 AI actions per month and 3 integrations."),
+        description: `${translate("Starter includes up to 10 members, unlimited messages, 100 AI actions per month and 3 integrations.")} ${translate("Integration allowances do not confirm specific channel availability; confirm current commercial terms with sales.")}`,
       },
     },
   ];
@@ -291,5 +296,5 @@ export const applyCoreTemplates = (html, { pageKey, structuredData }) => {
     /<script type="application\/ld\+json" id="structured-data">[\s\S]*?<\/script>/,
     `<script type="application/ld+json" id="structured-data">\n${structuredData}\n</script>`,
   );
-  return output;
+  return applyPublicCopy(output);
 };
