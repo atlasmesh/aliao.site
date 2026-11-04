@@ -2,6 +2,30 @@ import { applyPublicCopy } from "./public-copy.mjs";
 
 const baseUrl = "https://www.aliao.ai/";
 
+const matomoSnippet = `<!-- Matomo -->
+<script>
+  var _paq = window._paq = window._paq || [];
+  /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="https://tongji.atlasmesh.io/";
+    _paq.push(['setTrackerUrl', u+'collect']);
+    _paq.push(['setSiteId', '1']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src=u+'s.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<!-- End Matomo Code -->`;
+
+export const applySharedHead = (html) => {
+  if (!/<head\b[^>]*>[\s\S]*?<\/head>/i.test(html)) throw new Error("Public HTML is missing its head");
+  // Root and secondary pages also serve as sources. Replace any previous block
+  // before appending so repeated generation keeps exactly one verbatim snippet.
+  return html.replace(/<!-- Matomo -->[\s\S]*?<!-- End Matomo Code -->\r?\n?/g, "")
+    .replace(/<\/head>/i, () => `${matomoSnippet}\n</head>`);
+};
+
 export const faqItems = [
   ["What is Aliao AI?", "Aliao AI is a customizable business messaging system covering customer service, private community operations and companion iOS, Android and Web applications, with hosted and private deployment options."],
   ["Is Aliao another team chat app?", "Aliao covers business messaging, customer service and private community operations. Its published Growth plan also includes customer CRM, segments, AI campaign automation and Agent Studio access."],

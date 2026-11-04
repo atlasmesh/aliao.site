@@ -4,10 +4,11 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
-import { applyCoreTemplates, buildStructuredData, renderFaqMarkdown } from "./lib/core-components.mjs";
+import { applyCoreTemplates, applySharedHead, buildStructuredData, renderFaqMarkdown } from "./lib/core-components.mjs";
 import { canonicalPath, canonicalUrl, normalizeHtmlUrls, normalizeDiscoveryUrls, siteOrigin } from "./lib/canonical-urls.mjs";
 import { localizedTextIssues } from "./lib/localization-checks.mjs";
 import { applySecondaryMetadata, secondaryPages } from "./lib/secondary-pages.mjs";
+import { publicHtmlFiles } from "./lib/static-preview.mjs";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const projectDir = path.resolve(scriptDir, "..");
@@ -336,6 +337,8 @@ for (const localeKey of Object.keys(locales)) {
         .replace(/([\p{Script=Han}，。！？；：、]) +(?=<(?:strong|b|em)>[\p{Script=Han}\p{L}\p{N}])/gu, "$1");
     }
 
+    html = applySharedHead(html);
+
     const outputDir = path.join(projectDir, locale.root ? locale.root : ".");
     const outputPath = path.join(outputDir, page.source);
     const route = locale.root ? `/${locale.root}${page.relPath}` : page.relPath;
@@ -353,7 +356,7 @@ for (const localeKey of Object.keys(locales)) {
 for (const page of secondaryPages) {
   const outputPath = path.join(projectDir, page.file);
   const source = fs.readFileSync(outputPath, "utf8");
-  const output = applySecondaryMetadata(normalizeHtmlUrls(source, page.canonical), page);
+  const output = applySharedHead(applySecondaryMetadata(normalizeHtmlUrls(source, page.canonical), page));
   if (checkMode) {
     if (source !== output) drift.push(page.file);
   } else {
@@ -362,7 +365,7 @@ for (const page of secondaryPages) {
   }
 }
 
-// These files are also maintained by generation so URL fixes cannot drift.
+// These files are also maintained by generation so shared content cannot drift.
 const updateFile = (file, transform) => {
   const target = path.join(projectDir, file);
   const source = fs.readFileSync(target, "utf8");
@@ -371,7 +374,7 @@ const updateFile = (file, transform) => {
     if (source !== output) drift.push(file);
   } else if (source !== output) {
     fs.writeFileSync(target, output);
-    console.log(`Generated URLs: ${file}`);
+    console.log(`Updated shared content: ${file}`);
   }
 };
 
@@ -388,6 +391,12 @@ if (fs.existsSync(obsoletePricingIndex)) {
 
 for (const file of ["403.html", "404.html", "405.html"]) {
   updateFile(file, (source) => normalizeHtmlUrls(source, `${siteOrigin}${canonicalPath(`/${file}`)}`));
+}
+
+// Cover every deployed HTML file, including error pages and future pages that
+// do not use a template. Respect the same publication exclusions as the audits.
+for (const file of publicHtmlFiles(projectDir)) {
+  updateFile(file, applySharedHead);
 }
 
 // Runtime navigation has both HTML hrefs and quoted route literals. Keep its

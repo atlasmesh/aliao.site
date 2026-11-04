@@ -2,6 +2,19 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 3.1.4 — 2026-11-04
+
+### 全站接入 Matomo 统计代码
+
+- Add the supplied Matomo snippet verbatim immediately before `</head>` through the shared generator, exactly once in every published HTML page, including all locales, sitemap resources and 403/404/405 pages.
+- Use `https://tongji.atlasmesh.io/`, tracker endpoint `collect`, script `s.js` and site ID `1`. Keep package, lockfile and discovery review versions at 3.1.4.
+- Remove the legacy Matomo loader from the download template to prevent duplicate tracking in all three locales.
+
+### Verification
+
+- Asset, facts, headers, generation-drift and SEO/GEO checks pass. All 35 public pages contain the exact snippet once at the end of the head; unrelated HTML, GSC verification tags, 48 core + 28 comparison FAQ/schema pairs and all six pending founder-evidence entries are preserved. Legal/privacy text is unchanged.
+- Canonical regression tests and static checks pass for all 32 sitemap URLs and 35 public pages. The HTTP phase is blocked by the sandbox's `listen EPERM` restriction on local ports.
+
 ## 3.1.3 — 2026-11-01
 
 ### Contact details

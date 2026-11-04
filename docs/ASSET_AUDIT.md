@@ -8,7 +8,7 @@ This is a source-reference inventory; the audit makes no network requests. It sc
 
 - Source files scanned: 83
 - External asset domains: 4
-- Source references: 4
+- Source references: 40
 - Public HTML files checked for excluded links: 35 (none found)
 - IndexNow verification: `ba5767052a903be1a8d8545029a4c479.txt` contains the exact key and is public.
 - Publication checks preserve `_headers`, `imges`, AI discovery files and the canonical sitemap declaration in `robots.txt`.
@@ -17,14 +17,14 @@ This is a source-reference inventory; the audit makes no network requests. It sc
 | --- | --- | ---: | --- | --- |
 | `12.168.2.200` | Third-party script | 1 | HTTP | External JavaScript loaded by a page or runtime loader. |
 | `hm.baidu.com` | Analytics | 1 | HTTPS | Baidu Analytics loaded after window load during an idle callback. |
-| `tongji.atlasmesh.io` | Analytics | 1 | protocol-relative | Matomo analytics script and collection endpoint. |
+| `tongji.atlasmesh.io` | Analytics | 37 | HTTPS, protocol-relative | Matomo analytics script and collection endpoint. |
 | `unpkg.com` | Third-party script | 1 | HTTPS | Pinned Lucide icon runtime loaded asynchronously after HTML parsing. |
 
 ## Referencing files
 
 - **12.168.2.200:** `test.html`
 - **hm.baidu.com:** `js/baidu-init.js`
-- **tongji.atlasmesh.io:** `js/matomo-init.js`
+- **tongji.atlasmesh.io:** `403.html`, `404.html`, `405.html`, `ar/download.html`, `ar/faq.html`, `ar/features.html`, `ar/index.html`, `ar/pricing.html`, `blog/capacity-planning-cto-playbook.html`, `blog/index.html`, `blog/no-vendor-lockin-governance.html`, `blog/private-deployment-7-steps.html`, `blog/recall-and-audit-design.html`, `blog/upgrade-and-rollback-policy.html`, `cases/customer-service.html`, `cases/group-collaboration.html`, `cases/index.html`, `cases/regional-platform.html`, `compare/blu-ying-rongyun-huanxin.html`, `compare/customer-message-migration.html`, `compare/haiou-wildfire-xiaotian.html`, `compare/index.html`, `compare/lanxin-qiananxin-qiliantong.html`, `compare/secret-message-suite.html`, `compare/workplus-lansin-360.html`, `download.html`, `faq.html`, `features.html`, `index.html`, `js/matomo-init.js`, `pricing.html`, `scripts/lib/core-components.mjs`, `zh/download.html`, `zh/faq.html`, `zh/features.html`, `zh/index.html`, `zh/pricing.html`
 - **unpkg.com:** `js/aliao-ai.js`
 
 ## Self-hosting and fallback recommendations
