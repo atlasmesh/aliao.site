@@ -86,7 +86,7 @@ export const renderCoreHeader = () => `<header class="site-header" id="siteHeade
         <a href="/blog/">Technical articles</a>
       </nav>
       <div class="nav-actions">
-        <a class="nav-signin" href="/download">Sign in</a>
+        <a class="nav-signin" href="/download">App access</a>
         <div class="language-switcher">
           <button class="language-toggle" type="button" aria-label="Choose language" aria-expanded="false" aria-controls="languageMenu">
             <i data-lucide="globe-2"></i><span data-current-language>EN</span><i data-lucide="chevron-down"></i>
