@@ -2,6 +2,14 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 3.1.10 中阿合规措辞与三语 SEO 元数据一致性复查 — 2026-11-05
+
+- Review the ten Chinese/Arabic core pages, all 17 Chinese-only resources, auxiliary pages and active runtime copy for unsupported absolute claims, certifications, customer counts and availability figures. Restore the shared resource navigation CTA from `免费开始` to the already agreed `了解产品` in its runtime source, `js/shared-header.js`; preserve its destination. No other public wording correction is needed. The two resource uses of `最好` are evaluation suggestions, not product-ranking claims.
+- Independently parse all 15 en/zh/ar core pages: titles are 18–53 characters, Chinese descriptions 68–70 and English/Arabic descriptions 144–160. Search, Open Graph and Twitter copy match; language/direction, self-canonicals on `https://www.aliao.ai` and reciprocal `en`/`zh-CN`/`ar-AE`/`x-default` links are correct. No metadata changes are needed; Chinese-only resources retain their existing alternate sets.
+- Verify all 48 core and 28 secondary visible FAQ/FAQPage pairs match verbatim and in order. No FAQs are added or rewritten. All six `needs-founder-evidence` entries and the complete facts registry remain unchanged.
+- Bump package/lockfile versions to 3.1.10 and regenerate discovery markers from the package source. All 35 public HTML files remain byte-identical to HEAD, preserving commercial terms, canonical/contact/app/docs links, exact Matomo site ID 4 snippets, GSC verification, legal/privacy text, 3.1.7 FAQ extraction and 3.1.8 Arabic RTL arrows. The llms product definition is unchanged; competitor-proposal content is untouched.
+- Verification: generation drift, facts, headers, SEO/GEO, CTA, both pricing checks, CSS architecture, static performance, changed-JavaScript syntax and whitespace checks pass; all 14 SEO/GEO and six canonical regression tests pass. Execute the shared navigation for all 17 resource routes to verify the approved CTA and unchanged destinations. Regenerate `docs/ASSET_AUDIT.md`; its content remains unchanged and current. Canonical static checks pass for 32 sitemap URLs and 35 public pages; HTTP verification and Playwright quality stop at sandbox `listen EPERM`. No browser pass, commit, push or deployment is claimed.
+
 ## 3.1.9 英文合规措辞与三语 FAQ 一致性复查 — 2026-11-05
 
 - Review all five English core pages, shared navigation/runtime copy, metadata and structured data for unsupported absolute claims, certifications, customer counts and uptime figures. The public inventory contains no English secondary pages; no further wording corrections are needed. All six `needs-founder-evidence` entries remain unchanged.

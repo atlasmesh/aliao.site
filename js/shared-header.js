@@ -38,7 +38,7 @@
       '<a href="/zh/faq">常见问题</a>' +
       "</nav>" +
       '<div class="nav-actions">' +
-      '<a class="btn btn-outline" href="/zh/#cta">免费开始</a>' +
+      '<a class="btn btn-outline" href="/zh/#cta">了解产品</a>' +
       '<a class="btn btn-primary" href="mailto:sales@aliao.ai">联系销售</a>' +
       "</div>" +
       '<button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>' +
