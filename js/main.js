@@ -114,10 +114,10 @@
           demoHub: true,
           content: '<div class="modal-doc-content demo-hub-grid">' +
             '<a class="demo-hub-card" data-download="0" href="' + BIZ_LINKS.webDemo + '" target="_blank" rel="noopener noreferrer">' +
-            '<span class="demo-hub-icon demo-logo demo-logo--demo">DEMO</span>' +
+            '<span class="demo-hub-icon demo-logo demo-logo--demo">演示</span>' +
             '<h3>网页端访问</h3><p>网页访问需向销售确认</p></a>' +
             '<a class="demo-hub-card" data-download="0" href="' + BIZ_LINKS.consoleDemo + '" target="_blank" rel="noopener noreferrer">' +
-            '<span class="demo-hub-icon demo-logo demo-logo--demo">DEMO</span>' +
+            '<span class="demo-hub-icon demo-logo demo-logo--demo">演示</span>' +
             '<h3>管理端访问</h3><p>管理访问需向销售确认</p></a>' +
             '<a class="demo-hub-card" data-download="1" href="' + BIZ_LINKS.iosDownload + '" target="_blank" rel="noopener noreferrer">' +
             '<span class="demo-hub-icon demo-logo demo-logo--apple">A</span><h3>iOS访问咨询</h3></a>' +
