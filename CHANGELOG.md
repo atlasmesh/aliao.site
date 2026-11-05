@@ -2,6 +2,14 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 3.1.17 合规措辞与三语 FAQ/核心页一致性复查 — 2026-11-05
+
+- Review public prose, accessible names, metadata, schema, discovery summaries and runtime copy for promotional, absolute-ranking, customer-count and measured-result claims. Inspect candidates in context; no public wording correction is needed. Keep existing sales-confirmation boundaries, commercial posture and the llms product definition; no public FAQs are added or rewritten.
+- Independently parse all 35 public HTML files: all 48 core and 28 Chinese resource FAQ/FAQPage pairs remain verbatim-identical and in order. Compare the five en/zh-CN/ar-AE core families for matching structure, CTA destinations, numeric facts and billing attributes; verify translated FAQ source parity and schema identities. About remains mailto-only. Sitemap contains exactly 32 indexable self-canonicals, with 403/404/405 noindex and excluded; reciprocal hreflang, English core x-default, OG locale alternates and all 17 visible resource breadcrumbs remain consistent.
+- Execute the i18n and dialog source checks without a browser. Preserve Chinese download labels `应用范围` / `访问要求`, both `演示` badges, six dialog h3 subheadings, Arabic RTL arrow rules and brand-first error metadata. Retain the Security-link/canonical runtime and secondary FAQ extraction regressions. Preserve canonical/contact/app/docs URLs, Matomo site ID 4 exactly once before `</head>`, GSC metas, legal/privacy text and all six `needs-founder-evidence` entries. Competitor-proposal is untouched.
+- Bump package/lockfile versions and regenerate both discovery review markers to 3.1.17; no public HTML or runtime source changes are required.
+- Verification: generation drift, refreshed asset audit, facts, headers, both SEO/GEO checks, CTA, both pricing checks, CSS architecture, static performance, seven reviewed JavaScript syntax checks and whitespace checks pass; all 14 SEO/GEO and six canonical regression tests pass. Canonical static checks pass for 32 sitemap URLs and 35 public pages. Canonical HTTP and Playwright quality stop at sandbox `listen EPERM`; no browser/visual pass is claimed. `docs/ASSET_AUDIT.md` was regenerated and remains unchanged and current. No commit, push or deployment was performed.
+
 ## 3.1.16 三语 lang/dir、hreflang 与无障碍标签本地化复查 — 2026-11-05
 
 - Correct two stale Chinese download accessible names in `js/i18n.js`: `Application scope` becomes `应用范围`, and `Access requirements` becomes `访问要求`, removing the misleading official-download-status label. Regenerate `zh/download.html`. Localize the two `DEMO` badges in the Chinese download dialog to `演示` in `js/main.js`; destinations and the h2/h3 dialog outline stay unchanged.
