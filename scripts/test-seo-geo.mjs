@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { test } from "node:test";
 import { metadataIssues, uniqueMetadataIssues, readHead, schemaIssues, publicClaimIssues, factSummaryIssues, salesConfirmation } from "./lib/seo-geo-checks.mjs";
-import { secondaryPages, secondaryLocales, secondarySchema, secondarySchemaIssues } from "./lib/secondary-pages.mjs";
+import { secondaryPages, secondaryLocales, secondaryFaqPairs, secondarySchema, secondarySchemaIssues } from "./lib/secondary-pages.mjs";
 import { localizationIssues } from "./lib/localization-checks.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -187,8 +187,18 @@ test("17 Chinese resources have honest alternates and schema derived from visibl
     assert.ok(secondarySchemaIssues(fakeCase, source, page).length);
     const faq = data["@graph"].find((node) => node["@type"] === "FAQPage");
     if (faq) {
-      faq.mainEntity[0].acceptedAnswer.text = "Unrelated legacy schema answer";
-      assert.ok(secondarySchemaIssues(data, source, page).length);
+      for (const mutate of [
+        (node) => { node.mainEntity[0].acceptedAnswer.text = "Unrelated legacy schema answer"; },
+        (node) => { node.mainEntity.pop(); },
+        (node) => { node.mainEntity.push(structuredClone(node.mainEntity[0])); },
+        (node) => { node.mainEntity.reverse(); },
+        (node) => { node.mainEntity[0]["@type"] = "Answer"; },
+        (node) => { node.mainEntity[0].acceptedAnswer["@type"] = "Question"; },
+      ]) {
+        const copy = structuredClone(data);
+        mutate(copy["@graph"].find((node) => node["@type"] === "FAQPage"));
+        assert.ok(secondarySchemaIssues(copy, source, page).length, page.file);
+      }
     }
   }
 });
@@ -202,7 +212,7 @@ test("blog and scenario FAQs use visible text and cannot silently lose malformed
       '<article data-example="true" class="example compare-faq"><h3>接口&amp;部署？</h3><p>具体范围需向<strong>销售</strong>确认。</p></article>',
       '<details><summary>接口&amp;部署？</summary><p>具体范围需向<strong>销售</strong>确认。</p></details>',
     ]) {
-      const source = original.replace("</body>", `<section id="faq">${markup}</section></body>`);
+      const source = original.replace("</body>", `<article class="resource"><section id="faq">${markup}</section></article></body>`);
       const data = secondarySchema(source, page);
       const faq = data["@graph"].find((node) => node["@type"] === "FAQPage");
       assert.deepEqual(faq.mainEntity, [{ "@type": "Question", name: "接口&部署？", acceptedAnswer: { "@type": "Answer", text: "具体范围需向销售确认。" } }]);
@@ -213,6 +223,21 @@ test("blog and scenario FAQs use visible text and cannot silently lose malformed
       faq.mainEntity[0].acceptedAnswer.text = "已上线集成";
       assert.ok(secondarySchemaIssues(data, source, page).length);
     }
+  }
+});
+
+test("resource FAQs reject duplicate or incomplete items and ignore non-visible markup", () => {
+  for (const [tag, attrs, heading] of [["article", ' class="compare-faq"', "h3"], ["details", "", "summary"]]) {
+    const markup = `<${tag}${attrs}><${heading}>部署范围？</${heading}><p>需向销售确认。</p></${tag}>`;
+    assert.deepEqual(secondaryFaqPairs(`<!-- ${markup} --><script>${JSON.stringify(markup)}</script>${markup}`), [["部署范围？", "需向销售确认。"]]);
+    assert.deepEqual(secondaryFaqPairs(markup.replace("需向销售确认。", "确认<strong>范围</strong>。<br>确认费用。")), [["部署范围？", "确认范围。 确认费用。"]]);
+    for (const broken of [
+      markup + markup,
+      markup.replace(`</${tag}>`, ""),
+      markup.replace("<p>需向销售确认。</p>", ""),
+      markup.replace("需向销售确认。", "&nbsp;"),
+      markup.replace("</p>", "</p><p>额外段落不能静默拼接。</p>"),
+    ]) assert.throws(() => secondaryFaqPairs(broken), /secondary FAQ/i);
   }
 });
 

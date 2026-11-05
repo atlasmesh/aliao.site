@@ -33,15 +33,30 @@ export const secondaryPages = [
 export const secondaryLocales = [{ lang: "zh-CN", prefix: "", hreflang: "zh-CN", ogLocale: "zh_CN" }];
 
 // Both existing FAQ layouts are supported on any resource, including blog/cases.
-// Fail on an incomplete item instead of silently dropping it from the schema.
-export const secondaryFaqPairs = (html) => [...html.matchAll(/<(article|details)\b([^>]*)>([\s\S]*?)<\/\1>/g)]
-  .filter(([, tag, attrs]) => tag === "details" || attributes(attrs).class?.split(/\s+/).includes("compare-faq"))
-  .map(([, tag, , body]) => {
+// Scan openings so a surrounding article cannot swallow its FAQ descendants.
+// Fail on incomplete/duplicate items instead of silently omitting schema data.
+export const secondaryFaqPairs = (html) => {
+  const source = html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
+  const openings = [...source.matchAll(/<(article|details)\b([^>]*)>/gi)]
+    .filter(([, tag, attrs]) => tag.toLowerCase() === "details" || attributes(attrs).class?.split(/\s+/).includes("compare-faq"));
+  const questions = new Set();
+  return openings.map((opening) => {
+    const tag = opening[1].toLowerCase();
     const heading = tag === "details" ? "summary" : "h3";
-    const match = body.match(new RegExp(`^\\s*<${heading}\\b[^>]*>([\\s\\S]*?)<\\/${heading}>\\s*<p\\b[^>]*>([\\s\\S]*?)<\\/p>\\s*$`));
-    if (!match || match.slice(1).some((text) => !plainText(text))) throw new Error("Incomplete secondary FAQ: expected a question and paragraph answer");
-    return match.slice(1).map(plainText);
+    const rest = source.slice(opening.index + opening[0].length);
+    const end = rest.search(new RegExp(`</${tag}\\s*>`, "i"));
+    const body = end < 0 ? "" : rest.slice(0, end);
+    const match = body.match(new RegExp(`^\\s*<${heading}\\b[^>]*>([\\s\\S]*?)<\\/${heading}>\\s*<p\\b[^>]*>([\\s\\S]*?)<\\/p>\\s*$`, "i"));
+    if (!match || match.slice(1).some((text) => /<\/?(?:article|details|summary|h[1-6]|p)\b/i.test(text))) {
+      throw new Error("Incomplete secondary FAQ: expected one question and one paragraph answer");
+    }
+    const pair = match.slice(1).map((text) => plainText(text.replace(/<br\b[^>]*>/gi, " ")));
+    if (pair.some((text) => !text)) throw new Error("Incomplete secondary FAQ: empty question or answer");
+    if (questions.has(pair[0])) throw new Error("Duplicate secondary FAQ question");
+    questions.add(pair[0]);
+    return pair;
   });
+};
 
 export const secondaryBreadcrumbs = (html, page) => {
   const nav = [...html.matchAll(/<nav\b([^>]*)>([\s\S]*?)<\/nav>/g)]
@@ -97,6 +112,12 @@ export const applySecondaryMetadata = (html, page) => {
   // Keep the outcome qualifier in the source transformation across regeneration.
   if (page.file === "blog/upgrade-and-rollback-policy.html") {
     html = html.replace("升级后有复盘闭环，确保每次变更都能沉淀为可复用经验。", "升级后有复盘闭环，有助于沉淀可复用经验。");
+  }
+  if (page.file === "blog/capacity-planning-cto-playbook.html") {
+    html = html.replace("通过压测与分阶段扩容策略验证容量模型，让上线节奏可预测。", "通过压测与分阶段扩容策略验证容量模型，为上线节奏评估提供依据。");
+  }
+  if (page.file === "blog/no-vendor-lockin-governance.html") {
+    html = html.replace("通过年度治理计划和交付审查机制，让系统演进持续可控。", "通过年度治理计划和交付审查机制，评估系统演进中的可控性与风险。");
   }
   const image = "https://www.aliao.ai/assets/og-aliao-ai.png";
   const alt = "Aliao AI企业通讯评估参考";

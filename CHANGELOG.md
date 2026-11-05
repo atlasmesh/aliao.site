@@ -2,6 +2,14 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 3.1.7 中文资源 FAQ 对齐与合规措辞二次复查 — 2026-11-05
+
+- Audit all 17 Chinese-only comparison, scenario and blog resources and the in-repo security/evidence wording. The existing 28 resource and 48 core FAQ pairs match visible text verbatim; no public FAQs were added. Independent HTML parsing verifies 798 internal links, including 225 fragment targets, with no broken destinations.
+- Fix resource FAQ extraction so surrounding articles cannot hide nested FAQ items and comments/scripts cannot create phantom questions. Reject duplicate questions, empty or incomplete items and unsupported extra paragraphs; preserve inline text and line-break separation. Extend regression checks for missing, extra, reordered and malformed Question/Answer data.
+- Soften two deterministic outcome statements in the capacity-planning and dependency-governance articles through the shared generator source. Recheck en/zh/ar navigation/footer labels, CTA destinations, canonical/hreflang pairs and Arabic lang/dir; no core-page corrections were needed.
+- Bump package, lockfile and discovery markers to 3.1.7. Preserve 3.1.1 commercial wording, all six pending founder-evidence entries, production/contact/app/docs links, Matomo site ID 4, GSC tags and legal/privacy text. Competitor-proposal content is untouched.
+- Verification: generation drift, asset audit, facts, headers, SEO/GEO, CTA, both pricing checks, CSS architecture, changed-JavaScript syntax and whitespace checks pass; all 14 SEO/GEO and six canonical regression tests pass. Regenerated `docs/ASSET_AUDIT.md` is unchanged and current. Canonical static checks pass; HTTP verification and Playwright quality stop at sandbox `listen EPERM`. No commit, push or deployment was performed.
+
 ## 3.1.6 三语一致性与 FAQ 对齐、合规措辞复查 — 2026-11-05
 
 - Audit all 15 en/zh/ar core pages and 17 Chinese-only comparison, scenario and blog resources. All 48 core and 28 comparison FAQ pairs already match visible text and FAQPage data; canonical/hreflang pairs and Arabic language/direction are consistent. Security content is within the core pages; documentation links point to the external docs site.
