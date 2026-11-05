@@ -31,7 +31,7 @@
       '<a href="/zh/features#agents">AI 智能体</a>' +
       '<a href="/zh/features#developers">开发者</a>' +
       '<a href="/zh/download">下载</a>' +
-      '<a href="/zh/#security">安全</a>' +
+      '<a href="/zh/features#security">安全</a>' +
       '<a href="/zh/pricing">价格</a>' +
       '<a href="/compare/"' + compareCurrent + ">对比</a>" +
       '<a href="/cases/"' + casesCurrent + ">场景示例</a>" +

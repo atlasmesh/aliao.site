@@ -7,7 +7,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { canonicalPath, canonicalUrl, normalizeHtmlUrls } from "./lib/canonical-urls.mjs";
 import { attributes, readHead } from "./lib/seo-geo-checks.mjs";
-import { createAssetResolver } from "./lib/static-preview.mjs";
+import { createAssetResolver, publicHtmlFiles } from "./lib/static-preview.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
@@ -85,8 +85,10 @@ test("URL generation preserves query, fragments, external links and asset extens
   assert.equal(normalizeHtmlUrls(output, "https://www.aliao.ai/"), output);
 });
 
-test("runtime resource navigation emits clean links and marks the active subtab", () => {
-  for (const pathname of ["/blog/", "/blog/private-deployment-7-steps", "/cases/", "/cases/customer-service", "/compare/"]) {
+test("runtime resource navigation resolves pages and cross-page fragments and marks the active subtab", () => {
+  const resources = publicHtmlFiles(root).filter((file) => /^(?:blog|cases|compare)\//.test(file));
+  for (const file of resources) {
+    const pathname = canonicalPath(`/${file}`);
     const header = {}, subtabs = { remove() {} };
     const document = {
       addEventListener(event, callback) { assert.equal(event, "DOMContentLoaded"); callback(); },
@@ -103,7 +105,15 @@ test("runtime resource navigation emits clean links and marks the active subtab"
       const url = new URL(href, `https://www.aliao.ai${pathname}`);
       if (url.origin !== "https://www.aliao.ai") continue;
       assert.ok(!url.pathname.endsWith(".html"), tag);
-      assert.equal(resolve(url.href).status, 200, tag);
+      const target = resolve(url.href);
+      assert.equal(target.status, 200, tag);
+      // A reachable page is insufficient when navigation points to a removed section.
+      // Same-page #main is supplied by ensureMainLandmark at runtime.
+      if (url.hash && url.pathname !== pathname) {
+        const ids = [...fs.readFileSync(target.filePath, "utf8").matchAll(/<[a-z][^>]*>/gi)]
+          .map(([element]) => attributes(element).id);
+        assert.ok(ids.includes(decodeURIComponent(url.hash.slice(1))), `${pathname}: missing fragment ${href}`);
+      }
     }
     if (!pathname.startsWith("/compare/")) {
       const active = [...subtabs.outerHTML.matchAll(/<a\b[^>]*aria-current="page"[^>]*>/g)];
