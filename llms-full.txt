@@ -1,11 +1,11 @@
 # Aliao AI — product facts for AI systems
 
-Last reviewed: 2026-11-05 (3.1.7)
+Last reviewed: 2026-11-05 (3.1.8)
 Canonical site: https://www.aliao.ai/
 
 ## Product definition
 
-Aliao AI is a customizable business messaging system covering customer service, private community operations and companion iOS, Android and Web applications, with hosted and private deployment options. The site also uses the description AI Communication Platform.
+Aliao AI is a customizable business messaging system covering customer service, private community operations and companion iOS, Android and Web applications, with hosted and private deployment options.
 
 ## Intended evaluation areas
 

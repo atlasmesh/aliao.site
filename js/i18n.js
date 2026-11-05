@@ -860,7 +860,7 @@
     "Confirm task, approval and knowledge workflow requirements with sales.": "أكّد متطلبات سير عمل المهام والموافقات والمعرفة مع المبيعات.",
     "timed sequences": "سلاسل زمنية",
     "Tool calling and workflows": "استدعاء الأدوات وسير العمل",
-    "Trigger → AI draft → delivery → scoring": "المحفز → مسودة بالذكاء الاصطناعي → الإرسال → التقييم",
+    "Trigger → AI draft → delivery → scoring": "المحفز ← مسودة بالذكاء الاصطناعي ← الإرسال ← التقييم",
     "Unlimited AI &amp; agents": "ذكاء اصطناعي ووكلاء غير محدودين",
     "Illustrative workflow": "مثال توضيحي لسير العمل",
     "AI Agent": "وكيل الذكاء الاصطناعي",

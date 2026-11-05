@@ -2,6 +2,14 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 3.1.8 llms 与结构化数据同步、阿拉伯语复查 — 2026-11-05
+
+- Generate the full AI-discovery product definition from the shared FAQ source, removing the stale AI Communication Platform description. Align the SEO assertion with the current definition and generate both discovery review markers from the package version and an explicit review date. Both discovery files retain all 15 core canonical URLs and the existing evidence boundaries.
+- Audit Organization, WebSite, WebPage, BreadcrumbList, FAQPage and SoftwareApplication data across all 15 en/zh/ar core pages. The 78 schema nodes, language values and 48 visible FAQ/schema pairs are consistent; no JSON-LD changes are needed.
+- Correct the Arabic workflow's text arrows through `js/i18n.js` and regenerate the feature page. Check Arabic language/direction, untranslated prose, punctuation and unsupported absolute claims; no further wording changes are needed. Preserve the 3.1.7 secondary FAQ extraction behavior and all six pending founder-evidence entries.
+- Bump package, lockfile and discovery markers to 3.1.8. Preserve 3.1.1 commercial wording, canonical/contact/app/docs links, exact Matomo site ID 4 snippets, GSC verification and legal/privacy text. Competitor-proposal content is untouched.
+- Verification: generation drift, asset audit, facts, headers, SEO/GEO, CTA, both pricing checks, CSS architecture, static performance, changed-JavaScript syntax and whitespace checks pass; all 14 SEO/GEO and six canonical regression tests pass. Regenerated `docs/ASSET_AUDIT.md` is unchanged and current. Independent HTML parsing verifies all core FAQ pairs; comparison with HEAD confirms that only the Arabic arrows changed across the 35 public HTML pages. Canonical static checks pass; HTTP verification and Playwright quality stop at sandbox `listen EPERM`, so no browser/visual pass is claimed. No commit, push or deployment was performed.
+
 ## 3.1.7 中文资源 FAQ 对齐与合规措辞二次复查 — 2026-11-05
 
 - Audit all 17 Chinese-only comparison, scenario and blog resources and the in-repo security/evidence wording. The existing 28 resource and 48 core FAQ pairs match visible text verbatim; no public FAQs were added. Independent HTML parsing verifies 798 internal links, including 225 fragment targets, with no broken destinations.

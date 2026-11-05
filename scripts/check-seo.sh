@@ -87,7 +87,7 @@ must_have "$ROOT_DIR/robots.txt" 'User-agent: OAI-SearchBot' "OAI-SearchBot rule
 must_have "$ROOT_DIR/robots.txt" 'User-agent: Claude-SearchBot' "Claude-SearchBot rule"
 must_have "$ROOT_DIR/robots.txt" 'User-agent: PerplexityBot' "PerplexityBot rule"
 must_have "$ROOT_DIR/llms.txt" '^# Aliao AI' "llms.txt brand heading"
-must_have "$ROOT_DIR/llms-full.txt" 'AI Communication Platform' "full AI-readable product definition"
+must_have "$ROOT_DIR/llms-full.txt" '^Aliao AI is a customizable business messaging system' "full AI-readable product definition"
 
 node "$ROOT_DIR/scripts/check-seo-geo.mjs" || errors=$((errors + 1))
 

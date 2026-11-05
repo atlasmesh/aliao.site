@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
-import { applyCoreTemplates, applySharedHead, buildStructuredData, renderFaqMarkdown } from "./lib/core-components.mjs";
+import { applyCoreTemplates, applySharedHead, buildStructuredData, faqItems, renderFaqMarkdown } from "./lib/core-components.mjs";
 import { canonicalPath, canonicalUrl, normalizeHtmlUrls, normalizeDiscoveryUrls, siteOrigin } from "./lib/canonical-urls.mjs";
 import { localizedTextIssues } from "./lib/localization-checks.mjs";
 import { applySecondaryMetadata, secondaryPages } from "./lib/secondary-pages.mjs";
@@ -12,6 +12,9 @@ import { publicHtmlFiles } from "./lib/static-preview.mjs";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const projectDir = path.resolve(scriptDir, "..");
+const { version } = JSON.parse(fs.readFileSync(path.join(projectDir, "package.json"), "utf8"));
+// Explicit review date: regeneration alone does not constitute a new review.
+const discoveryReviewDate = "2026-11-05";
 // js/i18n.js owns the zh/ar catalogue, including homepage demonstration copy.
 // createTranslator evaluates that same source for static HTML and FAQ JSON-LD.
 const i18nSource = fs.readFileSync(path.join(projectDir, "js", "i18n.js"), "utf8");
@@ -422,8 +425,12 @@ for (const file of ["js/shared-header.js", "js/main.js", "js/pricingd-redirect.j
 
 for (const file of ["llms.txt", "llms-full.txt"]) {
   updateFile(file, (source) => {
-    let output = normalizeDiscoveryUrls(source);
+    let output = normalizeDiscoveryUrls(source).replace(/^Last reviewed: .*$/m,
+      `Last reviewed: ${discoveryReviewDate} (${version})`);
     if (file === "llms-full.txt") {
+      const definition = /## Product definition\n[\s\S]*?(?=\n## Intended evaluation areas)/;
+      if (!definition.test(output)) throw new Error("llms-full.txt: missing Product definition section");
+      output = output.replace(definition, () => `## Product definition\n\n${faqItems[0][1]}\n`);
       const section = /## Direct answers\n[\s\S]*?(?=\n## Evidence boundary)/;
       if (!section.test(output)) throw new Error("llms-full.txt: missing Direct answers section");
       output = output.replace(section, () => `## Direct answers\n\n${renderFaqMarkdown()}\n`);
