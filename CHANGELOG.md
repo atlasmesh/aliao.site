@@ -2,6 +2,13 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 3.1.9 英文合规措辞与三语 FAQ 一致性复查 — 2026-11-05
+
+- Review all five English core pages, shared navigation/runtime copy, metadata and structured data for unsupported absolute claims, certifications, customer counts and uptime figures. The public inventory contains no English secondary pages; no further wording corrections are needed. All six `needs-founder-evidence` entries remain unchanged.
+- Independently parse all 15 en/zh/ar core pages: all 48 visible FAQ/FAQPage pairs match verbatim, and the eight questions and answers follow the same translated source order and meaning in each language. The other nine core pages have neither visible FAQs nor FAQPage data. Both discovery summaries remain consistent with the shared FAQ; the full direct answers and product definition match their source exactly. No public FAQs were added or rewritten.
+- Bump the package and lockfile versions to 3.1.9 and regenerate discovery review markers from the package source. Preserve 3.1.1 commercial wording, production/contact/app/docs links, Matomo site ID 4, GSC verification, legal/privacy text, 3.1.7 secondary FAQ extraction and 3.1.8 Arabic RTL arrows and product definition. Competitor-proposal content is untouched.
+- Verification: generation drift, asset audit, facts, headers, SEO/GEO, CTA, both pricing checks, CSS architecture, static performance and whitespace checks pass; all 14 SEO/GEO and six canonical regression tests pass. Canonical static checks pass for 32 sitemap URLs and 35 public pages; HTTP verification stops at sandbox `listen EPERM`. Regenerated `docs/ASSET_AUDIT.md` is unchanged and current. All 35 public HTML files and the facts registry remain byte-identical to HEAD. Playwright was not run because public page output is unchanged. No commit, push or deployment was performed.
+
 ## 3.1.8 llms 与结构化数据同步、阿拉伯语复查 — 2026-11-05
 
 - Generate the full AI-discovery product definition from the shared FAQ source, removing the stale AI Communication Platform description. Align the SEO assertion with the current definition and generate both discovery review markers from the package version and an explicit review date. Both discovery files retain all 15 core canonical URLs and the existing evidence boundaries.
