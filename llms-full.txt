@@ -1,6 +1,6 @@
 # Aliao AI — product facts for AI systems
 
-Last reviewed: 2026-11-04 (3.1.5)
+Last reviewed: 2026-11-05 (3.1.6)
 Canonical site: https://www.aliao.ai/
 
 ## Product definition

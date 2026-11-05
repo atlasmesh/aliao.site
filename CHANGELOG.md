@@ -2,6 +2,14 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 3.1.6 三语一致性与 FAQ 对齐、合规措辞复查 — 2026-11-05
+
+- Audit all 15 en/zh/ar core pages and 17 Chinese-only comparison, scenario and blog resources. All 48 core and 28 comparison FAQ pairs already match visible text and FAQPage data; canonical/hreflang pairs and Arabic language/direction are consistent. Security content is within the core pages; documentation links point to the external docs site.
+- Translate the remaining Chinese feature label `AI CRM`; align English/Arabic feature and pricing metadata with the Chinese sales-confirmation boundary. Soften one unconditional outcome statement in the upgrade article through the generator source.
+- Preserve 3.1.1 CTAs, plan limits and sales confirmation, absence of schema offers, all founder-evidence entries, production/contact/app/docs URLs, Matomo site ID 4, GSC verification and legal/privacy text. Bump package, lockfile and discovery review markers to 3.1.6.
+- Verification: generation drift, assets, facts, headers, SEO/GEO, CTA, both pricing checks, CSS architecture and whitespace checks pass, along with 13 SEO/GEO and 6 canonical regression tests. Independent HTML parsing confirms FAQ parity and reciprocal alternates; all 35 public pages retain their links, GSC tags and exact Matomo block. Bodies differ only in the two reviewed text fixes; schema differs only in the four reviewed descriptions.
+- Canonical static checks pass; canonical HTTP verification and the additional Playwright quality run are blocked by sandbox `listen EPERM`. No commit, push or deployment was performed.
+
 ## 3.1.5 — 2026-11-04
 
 - Change Matomo site ID from `1` to `4` on all pages.

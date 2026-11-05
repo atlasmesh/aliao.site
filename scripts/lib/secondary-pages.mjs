@@ -94,6 +94,10 @@ export const secondarySchemaIssues = (data, html, page) => {
 };
 
 export const applySecondaryMetadata = (html, page) => {
+  // Keep the outcome qualifier in the source transformation across regeneration.
+  if (page.file === "blog/upgrade-and-rollback-policy.html") {
+    html = html.replace("升级后有复盘闭环，确保每次变更都能沉淀为可复用经验。", "升级后有复盘闭环，有助于沉淀可复用经验。");
+  }
   const image = "https://www.aliao.ai/assets/og-aliao-ai.png";
   const alt = "Aliao AI企业通讯评估参考";
   const meta = (key, value) => `  <meta ${key.startsWith("og:") ? "property" : "name"}="${key}" content="${escape(value)}">`;

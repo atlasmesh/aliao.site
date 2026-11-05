@@ -308,7 +308,7 @@
     "AI Agent Platform": "AI 智能体平台",
     "AI Agent": "AI 智能体",
     "AI Copilot": "AI助手",
-    "AI CRM": "AI CRM",
+    "AI CRM": "AI客户管理",
     "Adaptive by audience intent": "按受众意图自动优化",
     "Illustrative suggestions for review; no measured or forecast performance is shown.": "建议仅供示意与审阅，不代表实测或预测效果。",
     "Custom agents for business workflows.": "面向业务工作流的自定义智能体。",

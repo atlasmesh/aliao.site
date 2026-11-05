@@ -90,8 +90,8 @@ const pages = {
         description: locale === "zh"
           ? "Aliao AI功能概览，涵盖企业IM、客服系统与私域运营、成长版客户管理和营销自动化，以及扩展接口与部署选项；具体实施范围需向销售确认。"
           : locale === "ar"
-            ? "Aliao AI يعرض مراسلة الأعمال وخدمة العملاء والمجتمعات الخاصة وإدارة علاقات العملاء وأتمتة الحملات ضمن باقة النمو، مع واجهات التوسعة وخيارات النشر."
-            : "Aliao AI covers business messaging, customer service, private communities, Growth plan CRM and campaign automation, extension surfaces and deployment options.",
+            ? "Aliao AI يعرض مراسلة الأعمال وخدمة العملاء والمجتمعات الخاصة وإدارة العملاء وأتمتة الحملات في باقة النمو؛ أكّد التوسعات وخيارات النشر ونطاق التنفيذ مع المبيعات."
+            : "Aliao AI covers IM, customer service, private communities, Growth CRM and automation, extensions and deployment; confirm implementation scope with sales.",
         imageAlt: locale === "zh" ? "Aliao AI企业IM与客户运营功能" : locale === "ar" ? "ميزات مراسلة الأعمال وعمليات العملاء في Aliao AI" : "Aliao AI business IM and customer operations features",
         schemaPath: "features",
       };
@@ -122,8 +122,8 @@ const pages = {
         description: locale === "zh"
           ? "Aliao AI入门版、成长版与定制企业版方案比较，涵盖企业IM、AI工具、客户管理与私有化部署；具体集成、实施范围与服务条款需向销售确认。"
           : locale === "ar"
-            ? "Aliao AI يعرض مقارنة باقات البداية والنمو والمؤسسات المخصصة لمراسلة الأعمال وأدوات الذكاء الاصطناعي وإدارة علاقات العملاء، مع خيارات النشر الخاص."
-            : "Aliao AI Starter, Growth and custom Enterprise options cover business messaging, AI tools, customer CRM and private deployment; compare plan scope.",
+            ? "Aliao AI يقارن باقات البداية والنمو والمؤسسات المخصصة لمراسلة الأعمال والذكاء الاصطناعي وإدارة العملاء والنشر الخاص؛ أكّد النطاق وشروط الخدمة مع المبيعات."
+            : "Aliao AI Starter, Growth and custom Enterprise plans cover business IM, AI tools, CRM and private deployment; confirm scope and service terms with sales.",
         imageAlt: locale === "zh" ? "Aliao AI企业IM价格与部署方案" : locale === "ar" ? "أسعار Aliao AI وخيارات النشر" : "Aliao AI business IM pricing and deployment options",
         schemaPath: "pricing",
       };
