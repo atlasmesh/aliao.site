@@ -392,8 +392,14 @@ if (fs.existsSync(obsoletePricingIndex)) {
   }
 }
 
-for (const file of ["403.html", "404.html", "405.html"]) {
-  updateFile(file, (source) => normalizeHtmlUrls(source, `${siteOrigin}${canonicalPath(`/${file}`)}`));
+for (const [file, title, description] of [
+  ["403.html", "Aliao AI｜403 访问受限", "Aliao AI 403 访问受限页面，请联系客服。"],
+  ["404.html", "Aliao AI｜404 页面未找到", "Aliao AI页面不存在或已被移动，请返回首页。"],
+  ["405.html", "Aliao AI｜405 方法不允许", "Aliao AI 405 方法不允许页面。"],
+]) {
+  updateFile(file, (source) => normalizeHtmlUrls(source, `${siteOrigin}${canonicalPath(`/${file}`)}`)
+    .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+    .replace(/(<meta name="description" content=")[^"]*(")/, `$1${description}$2`));
 }
 
 // Cover every deployed HTML file, including error pages and future pages that

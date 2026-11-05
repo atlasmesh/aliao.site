@@ -655,7 +655,7 @@ body .modal .btn-outline:hover {
   padding: 14px;
 }
 
-.contact-item h4 {
+.contact-item h3 {
   margin-bottom: 10px;
   color: var(--color-ink);
   font-size: 16px;
@@ -765,7 +765,7 @@ body .modal .btn-outline:hover {
 .demo-logo--vivo { background: #4b61f2; color: white; font-size: 15px; }
 .demo-logo--honor { background: #40a9c2; color: white; font-size: 14px; }
 
-.demo-hub-card h4 {
+.demo-hub-card h3 {
   margin-bottom: 4px;
   font-size: 16px;
   font-weight: 650;
