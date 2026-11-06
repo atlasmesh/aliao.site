@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import vm from "node:vm";
 import { test } from "node:test";
-import { metadataIssues, uniqueMetadataIssues, readHead, schemaIssues, publicClaimIssues, factSummaryIssues, salesConfirmation } from "./lib/seo-geo-checks.mjs";
+import { attributes, metadataIssues, uniqueMetadataIssues, readHead, schemaIssues, publicClaimIssues, factSummaryIssues, salesConfirmation } from "./lib/seo-geo-checks.mjs";
 import { secondaryPages, secondaryLocales, secondaryFaqPairs, secondarySchema, secondarySchemaIssues } from "./lib/secondary-pages.mjs";
 import { localizationIssues } from "./lib/localization-checks.mjs";
 
@@ -276,6 +277,44 @@ test("localized page families retain matching structure, CTA destinations and si
         const href = tag.match(/href="([^"]+)"/)[1];
         assert.ok(name === "index" ? /\/$/.test(href) : href.endsWith(`/${name}`), tag);
       }
+    }
+  }
+});
+
+test("comparison consultation buttons open the sales contact dialog", () => {
+  let click;
+  const body = {
+    appendChild() {},
+    addEventListener(event, handler) { if (event === "click") click = handler; },
+  };
+  const sandbox = {
+    window: { matchMedia: () => ({ matches: true }) },
+    document: {
+      body, documentElement: { classList: { add() {} } },
+      querySelector: () => null, createElement: () => ({}), addEventListener() {},
+    },
+    setTimeout() {},
+  };
+  // Expose the class only in this VM; exercise its actual delegated click handler.
+  vm.runInNewContext(read("js/main.js").replace("  // ============== Initialize ==============",
+    "  window.TestModalManager = ModalManager;\n  // ============== Initialize =============="), sandbox);
+  const manager = new sandbox.window.TestModalManager();
+  let destination;
+  manager.open = (key) => { destination = key; };
+  assert.match(manager.modals.get("contact_panel").content, /href="mailto:sales@aliao\.ai"/);
+
+  for (const page of secondaryPages.filter(({ file }) => file.startsWith("compare/"))) {
+    const buttons = [...read(page.file).matchAll(/<button\b([^>]*)>(联系销售|咨询方案)<\/button>/g)];
+    assert.equal(buttons.length, 6, page.file);
+    for (const [markup, attrs] of buttons) {
+      const values = attributes(attrs);
+      const button = { dataset: { modalId: values["data-modal-id"], action: values["data-action"] } };
+      destination = undefined;
+      click({
+        target: { closest: (selector) => selector === "[data-modal-id], [data-action]" ? button : null },
+        preventDefault() {}, stopPropagation() {},
+      });
+      assert.equal(destination, "contact_panel", `${page.file}: ${markup}`);
     }
   }
 });

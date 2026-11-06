@@ -109,6 +109,12 @@ export const secondarySchemaIssues = (data, html, page) => {
 };
 
 export const applySecondaryMetadata = (html, page) => {
+  if (page.file.startsWith("compare/")) {
+    // Consultation CTAs use the contact dialog, not the legacy download action.
+    html = html.replace(/<button\b[^>]*>咨询方案<\/button>/g, (button) => button
+      .replace('data-action="trial"', 'data-action="sales"')
+      .replace('data-modal-id="idx_header_trial"', 'data-modal-id="idx_header_custom"'));
+  }
   // Keep the outcome qualifier in the source transformation across regeneration.
   if (page.file === "blog/upgrade-and-rollback-policy.html") {
     html = html.replace("升级后有复盘闭环，确保每次变更都能沉淀为可复用经验。", "升级后有复盘闭环，有助于沉淀可复用经验。");
