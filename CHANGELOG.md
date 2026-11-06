@@ -2,6 +2,13 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 3.1.25 博客与案例页合规措辞、Article/FAQPage 与面包屑一致性复查 — 2026-11-06
+
+- Review all six blog and four case pages, their metadata and shared resource copy against the facts registry. Existing technical-evaluation, hypothetical-scenario and sales-confirmation wording does not require correction; no unsupported promotional, ranking, customer-count, measured-result, trial, feature-availability or absolute security claim is found. Preserve commercial posture and avoid stylistic rewrites.
+- Independently parse all 35 public HTML files: 48 core and 28 Chinese resource FAQ pairs match FAQPage verbatim and in order; all 14 Article headlines and identities match visible headings and canonicals, and all 17 resource BreadcrumbList trails match visible navigation. Keep the 32 indexable sitemap canonicals, reciprocal core hreflang/OG locale alternates, consistent x-default and Chinese-only resource alternates; 403/404/405 remain noindex and excluded. No content, schema or indexing correction is needed.
+- Bump package/lockfile versions and regenerate both discovery review markers from the package source. All 35 public HTML files remain byte-identical to 3.1.24. Preserve `/js/chatwoot.js?v=3.1.24`, `desk.relaynet.io` and token `bUbKF2bBRrJyhLmgKnVyRWyZ`, exactly once immediately after Matomo site ID 4 before `</head>`; keep the retired floaters and aikf-launcher absent. Canonical/contact/app/docs links, GSC metas, legal/privacy text, prior localization/runtime baselines, all six `needs-founder-evidence` entries and the llms product definition are unchanged; competitor-proposal is untouched.
+- Verification: generation and drift check, refreshed asset audit, facts, headers, both SEO/GEO checks, CTA, both pricing checks, CSS architecture, static performance, seven reviewed JavaScript syntax checks and whitespace check pass; all 14 SEO/GEO and six canonical regression tests pass. `docs/ASSET_AUDIT.md` was regenerated and remains unchanged and current. Canonical static checks pass; its HTTP stage stops at sandbox `listen EPERM`. No JavaScript changed; Playwright was not run because public HTML is unchanged, and no browser pass is claimed. No commit, push or deployment was performed.
+
 ## 3.1.24 更换可用的 Chatwoot website token — 2026-11-06
 
 - Replace the website token in `js/chatwoot.js` with the owner-provided `bUbKF2bBRrJyhLmgKnVyRWyZ`. The previous token `V3AK5EC3uvL6joSR1hwJFW1f` returns `web widget does not exist` (404) from `https://desk.relaynet.io/widget`, which also caused the browser to refuse framing `https://desk.relaynet.io/` because that error page sends `X-Frame-Options: sameorigin`.
