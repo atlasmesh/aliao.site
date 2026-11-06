@@ -30,7 +30,8 @@ a { color: inherit; }
 .nav-menu > button { display: flex; align-items: center; gap: 4px; }
 .nav-menu > button svg { width: 12px; }
 .nav-dropdown { width: 330px; position: absolute; top: 30px; left: -20px; display: grid; gap: 4px; padding: 10px; border: 1px solid var(--dark-line); border-radius: 16px; background: rgba(17,17,21,.97); box-shadow: 0 30px 70px rgba(0,0,0,.35); opacity: 0; visibility: hidden; transform: translateY(-5px); transition: .2s var(--ease); }
-.nav-menu:hover .nav-dropdown, .nav-menu:focus-within .nav-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+.nav-menu:not([data-navigation-ready]):hover .nav-dropdown, .nav-menu:not([data-navigation-ready]):focus-within .nav-dropdown,
+.nav-menu > button[aria-expanded="true"] + .nav-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
 .nav-dropdown a { display: flex; gap: 12px; padding: 11px; border-radius: 10px; text-decoration: none; }
 .nav-dropdown a:hover { background: rgba(255,255,255,.06); }
 .nav-dropdown a > svg { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 2px; color: var(--violet-2); }

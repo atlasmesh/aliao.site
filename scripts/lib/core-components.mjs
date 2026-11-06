@@ -320,5 +320,5 @@ export const applyCoreTemplates = (html, { pageKey, structuredData }) => {
     /<script type="application\/ld\+json" id="structured-data">[\s\S]*?<\/script>/,
     `<script type="application/ld+json" id="structured-data">\n${structuredData}\n</script>`,
   );
-  return applyPublicCopy(output);
+  return applyPublicCopy(output).replace(/\/css\/aliao-ai\.css\?v=[^"\s]+/g, "/css/aliao-ai.css?v=3.1.38");
 };

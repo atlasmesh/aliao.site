@@ -318,3 +318,132 @@ test("resource consultation buttons open the sales contact dialog", () => {
     }
   }
 });
+
+// Minimal event surfaces for executing the real navigation handlers without HTTP.
+class NavElement {
+  constructor(attrs = {}) {
+    this.attrs = { ...attrs };
+    this.handlers = {};
+    this.style = {};
+    this.hidden = false;
+    const classes = new Set();
+    this.classList = {
+      add: (...values) => values.forEach((value) => classes.add(value)),
+      remove: (...values) => values.forEach((value) => classes.delete(value)),
+      contains: (value) => classes.has(value),
+      toggle: (value, on = !classes.has(value)) => on ? classes.add(value) : classes.delete(value),
+    };
+  }
+  setAttribute(name, value) { this.attrs[name] = String(value); }
+  getAttribute(name) { return this.attrs[name] ?? null; }
+  addEventListener(event, handler) { (this.handlers[event] ||= []).push(handler); }
+  fire(event, values = {}) { (this.handlers[event] || []).forEach((handler) => handler({ preventDefault() {}, stopPropagation() {}, ...values })); }
+  focus() { this.focused = true; }
+  querySelectorAll() { return []; }
+}
+
+test("core navigation keeps Escape, pointer/focus and translated mobile states consistent", () => {
+  for (const locale of locales) {
+    const document = new NavElement();
+    const window = new NavElement();
+    document.body = new NavElement();
+    document.documentElement = { dataset: {}, classList: document.body.classList };
+    document.createTreeWalker = () => ({ nextNode: () => false });
+    document.querySelector = () => null;
+    const sandbox = { document, window, location: { pathname: `${locale.prefix}/` }, localStorage: { setItem() {} }, NodeFilter: { SHOW_TEXT: 4 } };
+    vm.runInNewContext(read("js/i18n.js"), sandbox);
+    const t = window.AliaoI18n.t;
+    const mobile = new NavElement();
+    const mobileLink = new NavElement();
+    const toggle = new NavElement({ "aria-expanded": "false", "aria-label": t("Open navigation") });
+    const product = new NavElement();
+    const button = new NavElement({ "aria-expanded": "false" });
+    const productLink = new NavElement();
+    product.querySelector = () => button;
+    product.contains = (node) => node === button || node === productLink;
+    product.matches = () => product.hovered;
+    button.focus = () => { document.activeElement = button; product.fire("focusin"); };
+    mobile.querySelectorAll = () => [mobileLink];
+    const elements = { ".menu-toggle": toggle, "#mobileNav": mobile, ".nav-menu": product };
+    document.querySelector = (selector) => elements[selector] || null;
+    document.createElement = () => new NavElement();
+    document.head = { append() {} };
+    window.matchMedia = () => ({ matches: true });
+    window.innerWidth = 390;
+    sandbox.queueMicrotask = (callback) => callback();
+    vm.runInNewContext(read("js/aliao-ai.js"), sandbox);
+
+    product.hovered = true;
+    product.fire("pointerenter");
+    assert.equal(button.getAttribute("aria-expanded"), "true");
+    document.activeElement = productLink;
+    document.fire("keydown", { key: "Escape" });
+    assert.equal(document.activeElement, button);
+    assert.equal(button.getAttribute("aria-expanded"), "false", `${locale.lang}: Escape closes after restoring focus`);
+    button.fire("click");
+    assert.equal(button.getAttribute("aria-expanded"), "true", "keyboard activation reopens after Escape");
+    document.activeElement = null;
+    product.fire("focusout");
+    assert.equal(button.getAttribute("aria-expanded"), "true", "pointer still within the dropdown");
+    product.hovered = false;
+    product.fire("pointerleave");
+    assert.equal(button.getAttribute("aria-expanded"), "false");
+
+    const expectMobile = (open) => {
+      assert.equal(toggle.getAttribute("aria-expanded"), String(open));
+      assert.equal(toggle.getAttribute("aria-label"), t(open ? "Close navigation" : "Open navigation"));
+      assert.equal(mobile.hidden, !open);
+      assert.equal(document.body.classList.contains("menu-open"), open);
+    };
+    for (const close of [() => toggle.fire("click"), () => mobileLink.fire("click"), () => document.fire("keydown", { key: "Escape" }), () => { window.innerWidth = 1280; window.fire("resize"); }]) {
+      toggle.fire("click"); expectMobile(true);
+      close(); expectMobile(false);
+    }
+    assert.equal(toggle.focused, true);
+  }
+  assert.match(read("css/aliao-ai.css"), /\.nav-menu > button\[aria-expanded="true"\] \+ \.nav-dropdown\s*\{[^}]*visibility: visible/);
+  assert.doesNotMatch(read("css/aliao-ai.css"), /\.nav-menu:(?:hover|focus-within) \.nav-dropdown/);
+});
+
+test("download/resource navigation stays accessible on desktop and resets at the CSS breakpoint", () => {
+  const document = new NavElement();
+  document.body = new NavElement();
+  document.documentElement = { classList: document.body.classList };
+  const media = new NavElement();
+  media.matches = false;
+  const window = { matchMedia(query) { return query === "(prefers-reduced-motion: reduce)" ? { matches: true } : media; } };
+  const nav = new NavElement();
+  const toggle = new NavElement();
+  const close = new NavElement();
+  const mask = new NavElement();
+  const link = new NavElement();
+  const elements = { ".nav": nav, "#navToggle": toggle, ".nav-close": close, ".nav-mask": mask };
+  nav.querySelector = (selector) => elements[selector] || null;
+  document.querySelector = (selector) => elements[selector] || null;
+  document.querySelectorAll = () => [link];
+  const sandbox = { document, window, Element: NavElement, setTimeout() {} };
+  vm.runInNewContext(read("js/main.js").replace("  // ============== Initialize ==============", "  window.TestNavManager = NavManager;\n  // ============== Initialize =============="), sandbox);
+  new window.TestNavManager();
+  assert.notEqual(nav.getAttribute("aria-hidden"), "true", "visible desktop navigation must not be hidden from assistive technology");
+  assert.match(read("js/main.js"), /matchMedia\("\(max-width: 900px\)"\)/);
+  assert.match(read("css/components/runtime.css"), /@media \(max-width: 900px\)/);
+  media.matches = true;
+  media.fire("change", { matches: true });
+  const expectMenu = (open) => {
+    assert.equal(toggle.getAttribute("aria-expanded"), String(open));
+    assert.equal(nav.classList.contains("open"), open);
+    assert.equal(mask.classList.contains("show"), open);
+    assert.equal(document.body.classList.contains("nav-open"), open);
+    if (open) assert.notEqual(nav.getAttribute("aria-hidden"), "true");
+  };
+  expectMenu(false);
+  for (const dismiss of [() => close.fire("click"), () => mask.fire("click"), () => link.fire("click"), () => document.fire("keydown", { key: "Escape" })]) {
+    toggle.fire("click"); expectMenu(true);
+    dismiss(); expectMenu(false);
+  }
+  toggle.fire("click");
+  media.matches = false;
+  media.fire("change", { matches: false });
+  expectMenu(false);
+  assert.notEqual(nav.getAttribute("aria-hidden"), "true");
+});

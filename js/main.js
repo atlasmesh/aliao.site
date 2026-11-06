@@ -230,7 +230,6 @@
       body.classList.remove("nav-open");
       nav?.classList.remove("open");
       navMask?.classList.remove("show");
-      if (nav) nav.setAttribute("aria-hidden", "true");
       const navToggle = $("#navToggle");
       if (navToggle) navToggle.setAttribute("aria-expanded", "false");
 
@@ -404,7 +403,7 @@
       this.nav = $(".nav");
       this.navToggle = $("#navToggle");
       this.navClose = $(".nav-close", this.nav || document);
-      this.breakpointDesktop = window.matchMedia("(min-width: 960px)");
+      this.breakpointMobile = window.matchMedia("(max-width: 900px)");
       this.handleOutsidePointer = (e) => {
         if (!this.nav || !this.nav.classList.contains("open")) return;
         const target = e.target;
@@ -419,7 +418,6 @@
 
     init() {
       if (!this.nav || !this.navToggle) return;
-      this.nav.setAttribute("aria-hidden", "true");
 
       let mask = $(".nav-mask");
       if (!mask) {
@@ -449,9 +447,7 @@
       document.addEventListener("pointerdown", this.handleOutsidePointer, true);
       document.addEventListener("click", this.handleOutsidePointer, true);
       document.addEventListener("touchend", this.handleOutsidePointer, true);
-      this.breakpointDesktop.addEventListener("change", (e) => {
-        if (e.matches) this.close();
-      });
+      this.breakpointMobile.addEventListener("change", () => this.close());
 
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && this.nav.classList.contains("open")) this.close(true);
@@ -472,7 +468,6 @@
       mask.classList.add("show");
       mask.style.pointerEvents = "";
       this.navToggle.setAttribute("aria-expanded", "true");
-      this.nav.setAttribute("aria-hidden", "false");
       this.navClose?.focus();
     }
 
@@ -485,7 +480,7 @@
         mask.style.pointerEvents = "";
       }
       this.navToggle.setAttribute("aria-expanded", "false");
-      this.nav.setAttribute("aria-hidden", "true");
+      // CSS display:none owns mobile visibility; desktop navigation stays exposed.
       if (restoreFocus) this.navToggle.focus();
     }
   }

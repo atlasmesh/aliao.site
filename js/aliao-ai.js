@@ -50,9 +50,11 @@
   });
   window.addEventListener("resize", () => window.innerWidth > 1120 && closeMenu());
 
+  productMenu?.setAttribute("data-navigation-ready", "");
+  productToggle?.addEventListener("click", () => productToggle.setAttribute("aria-expanded", "true"));
   productMenu?.addEventListener("focusin", () => productToggle?.setAttribute("aria-expanded", "true"));
   productMenu?.addEventListener("focusout", () => queueMicrotask(() => {
-    if (!productMenu.contains(document.activeElement)) productToggle?.setAttribute("aria-expanded", "false");
+    if (!productMenu.contains(document.activeElement) && !productMenu.matches(":hover")) productToggle?.setAttribute("aria-expanded", "false");
   }));
   productMenu?.addEventListener("pointerenter", () => productToggle?.setAttribute("aria-expanded", "true"));
   productMenu?.addEventListener("pointerleave", () => {
@@ -85,8 +87,8 @@
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
     if (productToggle?.getAttribute("aria-expanded") === "true") {
-      productToggle.setAttribute("aria-expanded", "false");
       productToggle.focus();
+      productToggle.setAttribute("aria-expanded", "false");
     }
     if (languageToggle?.getAttribute("aria-expanded") === "true") closeLanguageMenu(true);
   });
