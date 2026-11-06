@@ -38,6 +38,10 @@ const knownPurposes = new Map([
     kind: "Remote media",
     purpose: "Placeholder MP4 used by the product-demo video modal.",
   }],
+  ["desk.relaynet.io", {
+    kind: "Support widget",
+    purpose: "Self-hosted Chatwoot customer-service widget SDK and inbox.",
+  }],
   ["tongji.atlasmesh.io", {
     kind: "Analytics",
     purpose: "Matomo analytics script and collection endpoint.",
@@ -242,6 +246,9 @@ function recommendationsFor(hostnames) {
   }
   if (hostnames.includes("hm.baidu.com") || hostnames.includes("tongji.atlasmesh.io")) {
     recommendations.push("**Analytics:** document the data purpose and retention, load analytics only after the applicable consent decision, and prefer the self-hosted Matomo origin. Keep the site functional when either tracker is blocked.");
+  }
+  if (hostnames.includes("desk.relaynet.io")) {
+    recommendations.push("**Support widget:** keep the Chatwoot launcher optional and the site usable if desk.relaynet.io is blocked. Do not restore the retired aikf-launcher button.");
   }
   if (hostnames.includes("interactive-examples.mdn.mozilla.net")) {
     recommendations.push("**Demo media:** replace the MDN placeholder with an owned, compressed video plus a local poster; retain a text fallback and avoid autoplay when the asset is unavailable or reduced motion is requested.");

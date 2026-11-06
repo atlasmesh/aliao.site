@@ -2,6 +2,13 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 3.1.22 全站接入 Chatwoot 客服组件 — 2026-11-06
+
+- Add the owner-provided Chatwoot widget for `https://desk.relaynet.io` (website token `V3AK5EC3uvL6joSR1hwJFW1f`) to every public HTML page. Load it from `js/chatwoot.js` through the shared head injector, once per page immediately after the Matomo snippet. Correct the pasted base URL to `https://desk.relaynet.io`; the parenthetical duplicate was markdown link text, not part of the origin.
+- The previous `aikf-launcher` / "AI service" button is not present in this repository or on the live site; do not add it.
+- Preserve Matomo site ID 4 exactly once before `</head>`, GSC metas, canonical domain, legal/privacy text, commercial posture, all six `needs-founder-evidence` entries and the llms product definition. Skip the remote Chatwoot SDK when `navigator.webdriver` is set so Playwright quality, accessibility and visual checks remain deterministic.
+- Register `desk.relaynet.io` in the external-asset inventory and regenerate `docs/ASSET_AUDIT.md`. Bump package/lockfile versions and both discovery markers to 3.1.22.
+
 ## 3.1.21 首页/功能页合规与 CTA、WebSite/SoftwareApplication/Organization 结构化数据一致性复查 — 2026-11-06
 
 - Review en/zh/ar homepage and features copy, interface illustrations, metadata and schema against the facts registry and shared FAQ. No unsupported promotional, ranking, customer-count, measured-result, trial, feature-availability or absolute security claim needs correction. Preserve existing sales-confirmation wording, commercial posture and all six `needs-founder-evidence` entries; no public FAQ is added or rewritten.

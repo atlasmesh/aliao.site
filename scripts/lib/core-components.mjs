@@ -18,12 +18,17 @@ const matomoSnippet = `<!-- Matomo -->
 </script>
 <!-- End Matomo Code -->`;
 
+const chatwootSnippet = `<!-- Chatwoot -->
+<script src="/js/chatwoot.js" defer></script>
+<!-- End Chatwoot Code -->`;
+
 export const applySharedHead = (html) => {
   if (!/<head\b[^>]*>[\s\S]*?<\/head>/i.test(html)) throw new Error("Public HTML is missing its head");
   // Root and secondary pages also serve as sources. Replace any previous block
   // before appending so repeated generation keeps exactly one verbatim snippet.
   return html.replace(/<!-- Matomo -->[\s\S]*?<!-- End Matomo Code -->\r?\n?/g, "")
-    .replace(/<\/head>/i, () => `${matomoSnippet}\n</head>`);
+    .replace(/<!-- Chatwoot -->[\s\S]*?<!-- End Chatwoot Code -->\r?\n?/g, "")
+    .replace(/<\/head>/i, () => `${matomoSnippet}\n${chatwootSnippet}\n</head>`);
 };
 
 export const faqItems = [
