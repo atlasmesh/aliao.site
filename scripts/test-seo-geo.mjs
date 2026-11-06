@@ -281,7 +281,7 @@ test("localized page families retain matching structure, CTA destinations and si
   }
 });
 
-test("comparison consultation buttons open the sales contact dialog", () => {
+test("resource consultation buttons open the sales contact dialog", () => {
   let click;
   const body = {
     appendChild() {},
@@ -303,9 +303,9 @@ test("comparison consultation buttons open the sales contact dialog", () => {
   manager.open = (key) => { destination = key; };
   assert.match(manager.modals.get("contact_panel").content, /href="mailto:sales@aliao\.ai"/);
 
-  for (const page of secondaryPages.filter(({ file }) => file.startsWith("compare/"))) {
+  for (const page of secondaryPages) {
     const buttons = [...read(page.file).matchAll(/<button\b([^>]*)>(联系销售|咨询方案)<\/button>/g)];
-    assert.equal(buttons.length, 6, page.file);
+    assert.equal(buttons.length, page.file.startsWith("compare/") ? 6 : 4, page.file);
     for (const [markup, attrs] of buttons) {
       const values = attributes(attrs);
       const button = { dataset: { modalId: values["data-modal-id"], action: values["data-action"] } };
