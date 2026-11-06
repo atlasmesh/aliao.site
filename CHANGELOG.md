@@ -2,6 +2,13 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 3.1.23 移除旧的微信/通知/Telegram 浮动按钮 — 2026-11-06
+
+- Remove the leftover `.floating-btns` cluster (green WeChat consult, yellow notice, blue Telegram) now that Chatwoot is the on-site support widget.
+- Delete the hardcoded markup from `403.html` and `405.html`, and stop `js/shared-header.js` from injecting the same buttons on blog, cases and compare pages.
+- Do not restore `aikf-launcher` or this floating cluster. Keep Chatwoot (`js/chatwoot.js`, `https://desk.relaynet.io`, website token `V3AK5EC3uvL6joSR1hwJFW1f`) once immediately after Matomo, Matomo site ID 4 once before `</head>`, GSC metas, canonical domain, legal/privacy text, commercial posture, all six `needs-founder-evidence` entries and the llms product definition.
+- Bump package/lockfile versions and both discovery markers to 3.1.23.
+
 ## 3.1.22 全站接入 Chatwoot 客服组件 — 2026-11-06
 
 - Add the owner-provided Chatwoot widget for `https://desk.relaynet.io` (website token `V3AK5EC3uvL6joSR1hwJFW1f`) to every public HTML page. Load it from `js/chatwoot.js` through the shared head injector, once per page immediately after the Matomo snippet. Correct the pasted base URL to `https://desk.relaynet.io`; the parenthetical duplicate was markdown link text, not part of the origin.
