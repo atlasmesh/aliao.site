@@ -2,6 +2,12 @@
 
 All material Aliao AI website upgrades are recorded here.
 
+## 3.1.24 更换可用的 Chatwoot website token — 2026-11-06
+
+- Replace the website token in `js/chatwoot.js` with the owner-provided `bUbKF2bBRrJyhLmgKnVyRWyZ`. The previous token `V3AK5EC3uvL6joSR1hwJFW1f` returns `web widget does not exist` (404) from `https://desk.relaynet.io/widget`, which also caused the browser to refuse framing `https://desk.relaynet.io/` because that error page sends `X-Frame-Options: sameorigin`.
+- Verified the new token returns HTTP 200 for the website widget. The inbox brand is AliaoChat and the widget brand URL is `https://www.aliao.ai`. Keep the existing loader, `position: right` / `type: standard` / `launcherTitle: ""` settings, Matomo-then-Chatwoot injection and the webdriver short-circuit. Do not restore `aikf-launcher` or `.floating-btns`.
+- Bump package/lockfile versions and both discovery markers to 3.1.24. Load the widget as `/js/chatwoot.js?v=3.1.24` so cached copies of the previous token are not reused.
+
 ## 3.1.23 移除旧的微信/通知/Telegram 浮动按钮 — 2026-11-06
 
 - Remove the leftover `.floating-btns` cluster (green WeChat consult, yellow notice, blue Telegram) now that Chatwoot is the on-site support widget.

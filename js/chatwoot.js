@@ -17,7 +17,7 @@
   script.async = true;
   script.onload = function () {
     window.chatwootSDK.run({
-      websiteToken: "V3AK5EC3uvL6joSR1hwJFW1f",
+      websiteToken: "bUbKF2bBRrJyhLmgKnVyRWyZ",
       baseUrl: baseUrl
     });
   };

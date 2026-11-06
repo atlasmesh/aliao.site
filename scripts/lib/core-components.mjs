@@ -19,7 +19,7 @@ const matomoSnippet = `<!-- Matomo -->
 <!-- End Matomo Code -->`;
 
 const chatwootSnippet = `<!-- Chatwoot -->
-<script src="/js/chatwoot.js" defer></script>
+<script src="/js/chatwoot.js?v=3.1.24" defer></script>
 <!-- End Chatwoot Code -->`;
 
 export const applySharedHead = (html) => {
