@@ -14,7 +14,7 @@ const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const projectDir = path.resolve(scriptDir, "..");
 const { version } = JSON.parse(fs.readFileSync(path.join(projectDir, "package.json"), "utf8"));
 // Explicit review date: regeneration alone does not constitute a new review.
-const discoveryReviewDate = "2026-11-06";
+const discoveryReviewDate = "2026-11-07";
 // js/i18n.js owns the zh/ar catalogue, including homepage demonstration copy.
 // createTranslator evaluates that same source for static HTML and FAQ JSON-LD.
 const i18nSource = fs.readFileSync(path.join(projectDir, "js", "i18n.js"), "utf8");
