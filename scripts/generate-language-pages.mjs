@@ -267,7 +267,7 @@ const translateHtml = (html, translate) => {
 
   return (html.match(/<!--[\s\S]*?-->|<![^>]*>|<[^>]+>|[^<]+/g) || []).map((token) => {
     if (!token.startsWith("<")) {
-      if (stack.some((tag) => protectedTags.has(tag))) return token;
+      if (stack.some(({ tag, localeLink }) => protectedTags.has(tag) || localeLink)) return token;
       const normalized = token.replace(/\s+/g, " ").trim();
       const translated = normalized ? translate(normalized) : normalized;
       return translated !== normalized ? token.replace(normalized, translated) : token;
@@ -276,13 +276,15 @@ const translateHtml = (html, translate) => {
     const closing = token.match(/^<\s*\/\s*([a-zA-Z0-9-]+)/);
     if (closing) {
       const tag = closing[1].toLowerCase();
-      const index = stack.lastIndexOf(tag);
+      const index = stack.findLastIndex((entry) => entry.tag === tag);
       if (index >= 0) stack.splice(index, 1);
       return token;
     }
 
     const opening = token.match(/^<\s*([a-zA-Z0-9-]+)/);
-    const translatedToken = token.replace(/\s(aria-label|title|placeholder|alt|content)=("([^"]*)"|'([^']*)')/g, (match, attribute, quoted, doubleValue, singleValue) => {
+    // Keep template autonyms and their accessible text, just like runtime i18n.
+    const localeLink = /\sdata-locale-link\s*=/.test(token) || stack.some((entry) => entry.localeLink);
+    const translatedToken = localeLink ? token : token.replace(/\s(aria-label|title|placeholder|alt|content)=("([^"]*)"|'([^']*)')/g, (match, attribute, quoted, doubleValue, singleValue) => {
       // Technical meta values (URLs, locales, robots) are not prose.
       if (attribute === "content" && !/<meta\b[^>]*name=["']keywords["']/i.test(token)) return match;
       const value = doubleValue ?? singleValue;
@@ -292,7 +294,7 @@ const translateHtml = (html, translate) => {
       return ` ${attribute}=${quote}${translated}${quote}`;
     });
     if (opening && !/\/\s*>$/.test(token) && !/^<\s*(meta|link|img|input|br|hr|source|area|base|col|embed|param|track|wbr)\b/i.test(token)) {
-      stack.push(opening[1].toLowerCase());
+      stack.push({ tag: opening[1].toLowerCase(), localeLink });
     }
     return translatedToken;
   }).join("");

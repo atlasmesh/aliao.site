@@ -57,6 +57,8 @@ export const localizationIssues = (html, lang) => {
   };
 
   const prose = html.replace(/<!--[\s\S]*?-->|<(script|style|pre|code)\b[^>]*>[\s\S]*?<\/\1>/gi, "")
+    // English autonyms with matching language metadata are intentional; still check attributes.
+    .replace(/(<a\b(?=[^>]*\sdata-locale-link=["']en["'])(?=[^>]*\slang=["']en["'])[^>]*>)(?:English|EN|<span>English<\/span><small>EN<\/small>)(<\/a>)/g, "$1$2")
     .replace(/<\/?(?:strong|b|em)\b[^>]*>/gi, "");
   for (const token of prose.match(/<[^>]+>|[^<]+/g) || []) {
     if (!token.startsWith("<")) checkText(token, "prose");

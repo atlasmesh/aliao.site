@@ -1063,7 +1063,8 @@
   const textNodes = [];
   while (walker.nextNode()) textNodes.push(walker.currentNode);
   textNodes.forEach((node) => {
-    if (node.parentElement?.closest("script, style, pre, code, [data-i18n-skip]")) return;
+    // Keep language choices as generated, including target-language autonyms.
+    if (node.parentElement?.closest("script, style, pre, code, [data-i18n-skip], [data-locale-link]")) return;
     const raw = node.nodeValue;
     const normalized = raw.replace(/\s+/g, " ").trim();
     if (!normalized || !dictionary[normalized]) return;
@@ -1071,6 +1072,7 @@
   });
 
   document.querySelectorAll('[aria-label], [title], [placeholder], [alt], meta[name="keywords"]').forEach((element) => {
+    if (element.closest("[data-locale-link]")) return;
     ["aria-label", "title", "placeholder", "alt", "content"].forEach((attribute) => {
       if (attribute === "content" && !element.matches('meta[name="keywords"]')) return;
       const value = element.getAttribute(attribute);

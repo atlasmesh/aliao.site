@@ -97,9 +97,9 @@ export const renderCoreHeader = () => `<header class="site-header" id="siteHeade
             <i data-lucide="globe-2"></i><span data-current-language>EN</span><i data-lucide="chevron-down"></i>
           </button>
           <div class="language-menu" id="languageMenu" hidden>
-            <a href="/" hreflang="en" data-locale-link="en"><span>English</span><small>EN</small></a>
-            <a href="/zh/" hreflang="zh-CN" data-locale-link="zh-CN"><span>简体中文</span><small>中文</small></a>
-            <a href="/ar/" hreflang="ar-AE" data-locale-link="ar-AE"><span>العربية</span><small>دبي</small></a>
+            <a href="/" hreflang="en" data-locale-link="en" lang="en"><span>English</span><small>EN</small></a>
+            <a href="/zh/" hreflang="zh-CN" data-locale-link="zh-CN" lang="zh-CN"><span>简体中文</span><small>中文</small></a>
+            <a href="/ar/" hreflang="ar-AE" data-locale-link="ar-AE" lang="ar" dir="rtl"><span>العربية</span><small>دبي</small></a>
           </div>
         </div>
         <a class="button button-nav" href="/download.html" data-track-id="aliao_hero_start">Explore product <i data-lucide="arrow-up-right"></i></a>
@@ -118,9 +118,9 @@ export const renderCoreHeader = () => `<header class="site-header" id="siteHeade
       <a href="/blog/">Technical articles</a>
       <a href="/download.html">Explore product <i data-lucide="arrow-up-right"></i></a>
       <div class="mobile-languages" role="group" aria-label="Choose language">
-        <a href="/" hreflang="en" data-locale-link="en">EN</a>
-        <a href="/zh/" hreflang="zh-CN" data-locale-link="zh-CN">中文</a>
-        <a href="/ar/" hreflang="ar-AE" data-locale-link="ar-AE">العربية</a>
+        <a href="/" hreflang="en" data-locale-link="en" lang="en">EN</a>
+        <a href="/zh/" hreflang="zh-CN" data-locale-link="zh-CN" lang="zh-CN">中文</a>
+        <a href="/ar/" hreflang="ar-AE" data-locale-link="ar-AE" lang="ar" dir="rtl">العربية</a>
       </div>
     </nav>
   </header>`;
@@ -150,7 +150,7 @@ export const renderCoreFooter = () => `<footer class="site-footer">
       <div class="footer-brand"><a class="brand" href="/" aria-label="Aliao AI home"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span><span>Aliao<sup>AI</sup></span></a><p>Customizable business communication systems.</p></div>
       <div class="footer-links"><div><b>Product</b><a href="/features">Features</a><a href="/features#communication">Business IM</a><a href="/features#growth">Customer operations</a><a href="/download">Apps</a><a href="/pricing">Pricing</a><a href="/features#enterprise">Deployment</a></div><div><b>Resources</b><a href="/faq">FAQ</a><a href="/cases/">Evaluation examples</a><a href="/blog/">Technical articles</a><a href="/compare/">Comparisons</a></div><div><b>Company</b><a href="mailto:hello@aliao.ai">About</a><a href="mailto:hello@aliao.ai">Contact</a><a href="mailto:sales@aliao.ai">Enterprise sales</a></div></div>
     </div>
-    <div class="page-shell footer-bottom"><span>© 2026 Aliao AI. All rights reserved.</span><div><a href="mailto:legal@aliao.ai">Privacy</a><a href="mailto:legal@aliao.ai">Terms</a><a href="mailto:legal@aliao.ai">Cookies</a><nav class="footer-language" aria-label="Choose language"><i data-lucide="globe-2"></i><a href="/" hreflang="en" data-locale-link="en">EN</a><a href="/zh/" hreflang="zh-CN" data-locale-link="zh-CN">中文</a><a href="/ar/" hreflang="ar-AE" data-locale-link="ar-AE">العربية</a></nav></div></div>
+    <div class="page-shell footer-bottom"><span>© 2026 Aliao AI. All rights reserved.</span><div><a href="mailto:legal@aliao.ai">Privacy</a><a href="mailto:legal@aliao.ai">Terms</a><a href="mailto:legal@aliao.ai">Cookies</a><nav class="footer-language" aria-label="Choose language"><i data-lucide="globe-2"></i><a href="/" hreflang="en" data-locale-link="en" lang="en">EN</a><a href="/zh/" hreflang="zh-CN" data-locale-link="zh-CN" lang="zh-CN">中文</a><a href="/ar/" hreflang="ar-AE" data-locale-link="ar-AE" lang="ar" dir="rtl">العربية</a></nav></div></div>
   </footer>`;
 
 export const renderPricingPlans = () => `<section class="pricing section-light" id="pricing">

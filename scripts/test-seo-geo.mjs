@@ -261,6 +261,22 @@ test("Arabic prose cannot retain generic English but permits brands and technica
   assert.deepEqual(localizationIssues('<script type="application/ld+json">{"operatingSystem":"Web, iOS, Android"}</script>', "ar-AE"), []);
 });
 
+test("English switcher autonyms require explicit matching language metadata without exempting other copy", () => {
+  for (const label of ["English", "EN", "<span>English</span><small>EN</small>"]) {
+    const link = `<a data-locale-link="en" lang="en">${label}</a>`;
+    assert.deepEqual(localizationIssues(link, "ar-AE"), []);
+    assert.deepEqual(localizationIssues(`<a lang='en' data-locale-link='en'>${label}</a>`, "ar-AE"), []);
+    for (const source of [
+      `<p>${label}</p>`,
+      link.replace(' lang="en"', ""),
+      link.replace('lang="en"', 'lang="ar"'),
+      link.replace('data-locale-link="en"', 'data-locale-link="ar-AE"'),
+      link.replace(label, "Contact sales"),
+      link.replace('lang="en"', 'lang="en" aria-label="Contact sales"'),
+    ]) assert.ok(localizationIssues(source, "ar-AE").length, source);
+  }
+});
+
 test("localized page families retain matching structure, CTA destinations and sibling language routes", () => {
   const body = (html) => html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/)[1].replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
   const tags = (html) => [...body(html).matchAll(/<\/?([a-z][\w-]*)\b/gi)].map(([tag]) => tag);
